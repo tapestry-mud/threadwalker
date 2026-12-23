@@ -4,7 +4,7 @@ role: player
 category: world
 brief: The first dance in Brackenford.
 body: |
-  Win the archery ribbon and choose an apprenticeship in either order.
+  Finish the wolf hunt, visit the market, earn the ribbon and take a trade.
   <tw.command>TRADECRAFT</tw.command> shows what you still need. Wearing the ribbon is optional.
   From the green go south twice to the Bent Spoon, then east.
   Type <tw.command>REEL</tw.command> to dance. You can return to the forest afterward.

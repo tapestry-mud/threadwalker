@@ -1,6 +1,6 @@
 # Assemble the village only. Leave the earlier playtest and both save trees alone.
 # -Dest stages somewhere else (a test boot, say). -Core picks which core pack to copy:
-# the default is the previous build's core with this repo's quests command laid over it.
+# use the current core build for quest, Peek and group credit events.
 param(
     [string]$Dest,
     [string]$Core,
@@ -18,16 +18,10 @@ foreach ($path in $world,"$world/scripts/commands","$world/scripts/hooks","$worl
     New-Item -ItemType Directory -Path $path -Force | Out-Null
 }
 $repoCore = Join-Path (Split-Path -Parent $source) 'tapestry-packs/packages/@tapestry/core'
-if ($Core) {
-    $staged = Join-Path $dest 'packs/@tapestry/core'
-    if (Test-Path -LiteralPath $staged) { Remove-Item -LiteralPath $staged -Recurse -Force }
-    Copy-Item -LiteralPath $Core -Destination "$dest/packs/@tapestry" -Recurse -Force
-} else {
-    Copy-Item -LiteralPath "$base/night/packs/@tapestry/core" -Destination "$dest/packs/@tapestry" -Recurse -Force
-    foreach ($path in 'scripts/commands/quests.ts','dist/scripts/commands/quests.js') {
-        Copy-Item -LiteralPath "$repoCore/$path" -Destination "$dest/packs/@tapestry/core/$path" -Force
-    }
-}
+if (!$Core) { $Core = $repoCore }
+$staged = Join-Path $dest 'packs/@tapestry/core'
+if (Test-Path -LiteralPath $staged) { Remove-Item -LiteralPath $staged -Recurse -Force }
+Copy-Item -LiteralPath $Core -Destination "$dest/packs/@tapestry" -Recurse -Force
 foreach ($path in 'pack.yaml','properties.yml','scripts','quests','help','areas') {
     Copy-Item -LiteralPath "$PSScriptRoot/$path" -Destination $world -Recurse -Force
 }

@@ -1,0 +1,45 @@
+id: first-echo
+name: The Other Hand
+type: main
+stages:
+  - id: warning
+    description: Something at the old gate is asking for the rider by name. Pella can outfit you on Market Row.
+    hint: Three steps north of the green. Bring healing draughts and a friend. You can practice counters east twice from the green.
+    objectives:
+      - id: bolt
+        type: act
+        room: gate
+        verb: slide bolt
+        description: SLIDE BOLT at the Old Forest Gate.
+  - id: stand
+    description: A toll keeper in river mud has stepped out of the old road. Hold the arch until your sister gets the flock inside.
+    tell:
+      - "A hand comes through the split. A long hook follows. 'One fare unpaid. Send out the boy in the black coat.'"
+      - "Your sister is out in the lane. You hear her counting under her breath."
+      - "Beyond the east post the old road runs down to the river. A second voice comes out of your mouth. 'I know this crossing.'"
+    hint: EAST from the gate, EAST across the ford, NORTH to the arch. Sidestep a low hook and brace against the pole. Wait for the opening.
+    objectives:
+      - id: keeper
+        type: milestone
+        description: Defeat the toll keeper at the Ferry Arch. ATTACK KEEPER. Group up here for shared credit. KNOCK when he turns on a friend.
+  - id: return
+    description: The road is clear. Your left hand still remembers holding the hook.
+    tell:
+      - "For a moment you are looking through the slits in his helm. You see your own face on the other end of the pole."
+      - "You remember collecting the fare. A copper penny. A wedding ring. The name of a child."
+      - "Your left hand closes on an empty palm. Your father is calling from the barn."
+    hint: From the green go west twice, then south twice. Tell your father what you remember.
+    objectives:
+      - id: home
+        type: respond
+        npc: father
+        say: fare
+        description: At your father's barn, SAY FARE.
+rewards:
+  tell:
+    - "Your father sits on the step beside you. You get as far as the wedding ring before he takes your hand."
+    - "'When you were little you used to wake up crying because you couldn't give it back.'"
+    - "The bell in your pocket rings. Out of the dark comes a small, indignant bleat. Your sister counts to twelve."
+    - "In your left pocket you find half a winter apple. The mare has been waiting very patiently."
+    - "<tw.heading>End of the harvest playtest</tw.heading>   The forest and the ferry road remain open."
+  xp: { combat: 145 }

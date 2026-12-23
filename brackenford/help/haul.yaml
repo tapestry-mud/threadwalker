@@ -1,0 +1,6 @@
+id: haul
+title: Haul Rope
+role: player
+category: world
+brief: Use HAUL ROPE on the bank of the Mill Pond.
+body: Use <tw.command>HAUL ROPE</tw.command> on the bank of the Mill Pond when the story calls for it. <tw.command>QUESTS</tw.command> shows the current step.

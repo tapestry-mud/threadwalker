@@ -1,0 +1,56 @@
+id: rider
+name: The Loose Rail
+type: main
+stages:
+  - id: fence
+    description: Hooves hammer the Northern Road. That loose rail is sticking straight out into the lane.
+    hint: From the pond go east three times, then north. Get the loose rail out of the way.
+    objectives:
+      - id: rail
+        type: act
+        room: road
+        verb: lift rail
+        description: LIFT RAIL on the Northern Road.
+  - id: mare
+    description: Your father cannot get near the panicked mare. The rider is slipping sideways.
+    tell:
+      - "The rail comes away in your hands. A bay mare skids to a stop where the broken end would have caught her in the chest."
+      - "Your father reaches for the reins. She strikes sparks off the road."
+      - "You make two little clicks with your tongue. You have no idea why."
+    objectives:
+      - id: hand
+        type: act
+        room: road
+        verb: offer palm
+        description: Stand still on the Northern Road. OFFER PALM to the mare.
+  - id: rider
+    description: The rider has a hand clamped over a hole in his coat.
+    tell:
+      - "She blows warm air across your empty hand, then noses your left pocket. She seems quite put out to find it empty."
+      - "'Well,' your father says. 'How long have you two known each other?'"
+      - "The man in the saddle tries to laugh. Blood runs over his teeth."
+    objectives:
+      - id: catch
+        type: act
+        room: road
+        verb: catch rider
+        description: CATCH RIDER before he falls.
+  - id: witness
+    description: A black bird with a white needle through its wing is sewn inside the dead man's coat.
+    tell:
+      - "You take his weight. He catches your wrist. 'You have his eyes.'"
+      - "'Whose?'"
+      - "He looks past you. Your father takes off his cap."
+      - "Inside the man's cuff, in the same cramped hand as the lamp, someone has stitched a name. CAELEN."
+    objectives:
+      - id: bird
+        type: respond
+        npc: merrin
+        say: needle
+        description: Ask Merrin on the green about the badge. SAY NEEDLE.
+rewards:
+  tell:
+    - "Merrin gets out a copper penny. He rubs the green away with his sleeve. The same bird. The same needle."
+    - "'The last of that king's pennies were struck eight hundred years ago.'"
+    - "Three knocks come from the forest gate. Then a fourth that splits the wood."
+  xp: { combat: 95 }

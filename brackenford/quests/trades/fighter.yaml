@@ -39,8 +39,8 @@ stages:
       - "Your first bash barely stirs him. The second sends him backwards into the coal bin."
       - "For a long moment all you can see is his boots. Then you hear him laughing."
       - ""
-      - "'Back out to the fields with you, Crooked Nail. There's a lean wolf after the lambs up at the Windbreak. Give it that second one.'"
-      - "From the smithy, go <tw.command>WEST</tw.command> once, then <tw.command>NORTH</tw.command> five times. Try <tw.command>BASH WOLF</tw.command>."
+      - "'Back out to the fields with you, Crooked Nail. Next time a wolf comes down to the Windbreak, give it that second one.'"
+      - "From the yard, go <tw.command>WEST</tw.command> twice, then <tw.command>NORTH</tw.command> five times. Try <tw.command>BASH WOLF</tw.command>."
     objectives:
       - id: bash
         type: use

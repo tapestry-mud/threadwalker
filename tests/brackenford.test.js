@@ -15,11 +15,11 @@ const read = name => fs.readFileSync(path.join(base, name), "utf8");
 const doc = name => yaml.safeLoad(read(name));
 const full = id => id.includes(":") ? id : prefix + id;
 
-function files(dir, found = []) {
+function files(dir, found = [], extension = ".yaml") {
     for (const entry of fs.readdirSync(path.join(base, dir), { withFileTypes: true })) {
         const child = dir + "/" + entry.name;
-        if (entry.isDirectory()) { files(child, found); }
-        else if (entry.name.endsWith(".yaml")) { found.push(child); }
+        if (entry.isDirectory()) { files(child, found, extension); }
+        else if (entry.name.endsWith(extension)) { found.push(child); }
     }
     return found;
 }
@@ -96,7 +96,7 @@ test("an item a player must collect is carried by a mob that spawns", () => {
 });
 
 test("an objective a script must record names a milestone the script records", () => {
-    const script = read("scripts/harvest.js");
+    const script = files("scripts", [], ".js").map(read).join("\n");
     for (const quest of quests) {
         for (const goal of objectives(quest).filter(o => o.type === "milestone")) {
             expect(script).toContain('prefix + "' + quest.id + '","' + goal.id + '"');
@@ -104,18 +104,114 @@ test("an objective a script must record names a milestone the script records", (
     }
 });
 
+test("the minimap key fits the terminal, stays visual and toggles per player", () => {
+    const commands = {}, events = {}, props = new Map(), output = [];
+    const grid = "            [ ]\r\n             |\r\n[ ]-[ ]-[ ]-[*]-[^]-[v]\r\n             |\r\n            [%]";
+    let width = 80;
+    const tapestry = {
+        ui: {width: () => width},
+        commands: {register: def => commands[def.name] = def},
+        events: {on: (key, fn) => events[key] = fn},
+        interactions: {register() {}},
+        world: {
+            getProperty: (id,k) => k === "village_map_opened" || props.get(id+k),
+            setProperty: (id,k,v) => props.set(id+k,v),
+            renderAreaMap: () => grid + "\r\n ! builder note",
+            sendVisual: (_, text) => {
+                expect(text.startsWith("\r\n")).toBe(true);
+                expect(text.endsWith("\r\n\r\n")).toBe(true);
+                output.push(text.slice(2, -4).replace(/<[^>]+>/g, ""));
+            }
+        }
+    };
+    vm.runInNewContext(read("scripts/map.js").replace(/^import .*;$/gm, ""), {tapestry, prefix});
+    const actor = {entityId:"p", roomId:full("green"), send:jest.fn()};
+    const run = value => commands.minimap.handler(actor, {value});
+    run("on");
+    const wide = output.at(-1).split("\r\n");
+    expect(wide).toHaveLength(5);
+    expect(wide[2]).toContain("[v]     W --+-- E");
+    expect(wide[0]).toContain("[*] You");
+    for (width of [48, 40, 25]) {
+        events["room.described"]({sourceEntityId:"p", roomId:actor.roomId});
+        expect(output.at(-1)).toContain("W --+-- E");
+        expect(output.at(-1).split("\r\n").every(row => row.length < width)).toBe(true);
+    }
+    run("legend off");
+    expect(output.at(-1)).toBe(grid);
+    commands.minimap.handler({...actor, entityId:"friend"}, {value:"on"});
+    expect(output.at(-1)).toContain("[*] You");
+    run("legend");
+    expect(output.at(-1)).toContain("[*] You");
+    expect(actor.send.mock.calls.flat().join("")).not.toContain("[*]");
+});
+
+describe("local festival actions", () => {
+    function load(file) {
+        const actions = {}, events = {};
+        const tapestry = {
+            interactions: { register: a => { actions[a.verb || a.command] = a; } },
+            events: { on: (key, fn) => { events[key] = fn; } },
+            world: { sendToRoom: jest.fn(), sendToRoomExcept: jest.fn(), setProperty: jest.fn() },
+            quests: { recordMilestone: jest.fn(), isCompleted: () => false },
+            combat: { tryExtendWindow: jest.fn() }
+        };
+        const say = jest.fn();
+        vm.runInNewContext(read("scripts/" + file + ".js").replace(/^import .*;$/gm, ""),
+            { tapestry, prefix, say, cmd: s => s.toUpperCase() });
+        return { actions, events, tapestry, say };
+    }
+
+    test("only SHOOT is listed at the field, and two correct shots earn a ribbon", () => {
+        const {actions, tapestry, say} = load("harvest");
+        const player = { entityId: "archer" };
+        expect(actions.shoot.room).toBe(full("field"));
+        for (const side of ["left", "middle", "right"]) {
+            expect(actions["shoot " + side]).toMatchObject({room: full("field"), hint: "never"});
+        }
+        actions.shoot.handler(player);
+        for (let shot = 0; shot < 2; shot++) {
+            const side = say.mock.calls.at(-1)[1].match(/(left|middle|right) red/)[1];
+            actions["shoot " + side].handler(player);
+        }
+        expect(tapestry.quests.recordMilestone).toHaveBeenCalledWith("archer", full("archery"), "ribbon");
+        expect(actions.reel.room).toBe(full("dance"));
+        expect(actions.reel.when(player)).toContain("ribbon");
+        tapestry.quests.isCompleted = () => true;
+        tapestry.world.getProperty = () => "fighter";
+        expect(actions.reel.when(player)).toBe(true);
+    });
+
+    test("the keeper's target cannot knock for themselves during the wind-up", () => {
+        const {actions, events, tapestry} = load("ferry");
+        const roomId = full("arch");
+        expect(actions.knock).toMatchObject({room:roomId, pace:"free", hint:"never"});
+        tapestry.world.getEntityRoomId = () => roomId;
+        tapestry.world.getProperty = () => full("keeper");
+        tapestry.world.getEntity = () => ({name:"Mallek"});
+        events["combat.swell.telegraph"]({roomId, sourceEntityId:"boss", data:{firstBeat:true, targetId:"p"}});
+        actions.knock.handler({roomId, entityId:"p", send:jest.fn()});
+        expect(tapestry.combat.tryExtendWindow).not.toHaveBeenCalled();
+        actions.knock.handler({roomId, entityId:"friend", send:jest.fn()});
+        expect(tapestry.combat.tryExtendWindow).toHaveBeenCalledWith("boss", 20);
+    });
+});
+
 describe("the trades", () => {
     const tradeQuests = quests.filter(q => q.choice === "apprenticeship");
     const classes = {};
+    const events = {};
+    const send = jest.fn();
     let command;
     let options = [];
     const sent = [];
     const tapestry = {
         races: { register() {} },
+        events: { on: (name, handler) => { events[name] = handler; } },
         classes: { register: def => { classes[def.id] = def; } },
         commands: { register: def => { command = def; } },
         progression: { getLevel: () => 5 },
-        world: { getProperty: () => "villager", getRoomName: id => id },
+        world: { send, getProperty: () => "villager", getRoomName: id => id },
         quests: { getChoice: () => options, isCompleted: () => true }
     };
     const source = read("scripts/classes.js").replace(/^import .*;$/gm, "").replace(/^export /gm, "");
@@ -135,6 +231,38 @@ describe("the trades", () => {
             expect(quest.prereqs.level).toEqual({ combat: 5 });
             expect(quest.abandonable).toBe(false);
         }
+    });
+
+    test("only the local mentor offers an open apprenticeship to the player looking", () => {
+        options = tradeQuests.map(q => ({ id: full(q.id), say: q.offer.say, status: "open" }));
+        for (const trade of trades) {
+            send.mockClear();
+            events["room.described"]({ sourceEntityId: "p", roomId: full(trade.room) });
+            expect(send).toHaveBeenCalledTimes(1);
+            const [recipient, message] = send.mock.calls[0];
+            expect(recipient).toBe("p");
+            expect(message).toContain(trade.mentor);
+            expect(message).toContain("<tw.command>SAY ACCEPT " + trade.key.toUpperCase() + "</tw.command>");
+        }
+    });
+
+    test("Garrick offers work only before the errand and stops recruiting after a choice", () => {
+        const look = () => events["room.described"]({ sourceEntityId: "p", roomId: full("smithy") });
+        send.mockClear();
+        options = [{ id: full("fighter"), status: "locked" }];
+        const completed = jest.spyOn(tapestry.quests, "isCompleted").mockReturnValue(false);
+        tapestry.quests.getState = () => ({ active: [] });
+        look();
+        expect(send).toHaveBeenCalledWith("p", expect.stringContaining("SAY WORK"));
+        send.mockClear();
+        tapestry.quests.getState = () => ({ active: [{ questId: full("wheel") }] });
+        look();
+        completed.mockRestore();
+        for (const status of ["locked", "active", "done", "closed"]) {
+            options[0].status = status;
+            look();
+        }
+        expect(send).not.toHaveBeenCalled();
     });
 
     test("TRADECRAFT shows the words for an open trade and nothing for a closed one", () => {

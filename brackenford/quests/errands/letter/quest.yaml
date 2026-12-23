@@ -7,8 +7,8 @@ offer:
   after: "'That's enough work. Save your feet for the dance.'"
 stages:
   - id: errand
-    description: From the green go north, east twice. READ MARKER and RUB STONE.
-    hint: 'From the green go north, east twice. At the cemetery RUB STONE. GIVE RUBBING TO MERRIN.'
+    description: From the green go north twice, then east twice. READ MARKER and RUB STONE.
+    hint: 'From the green go north twice, then east twice. At the cemetery RUB STONE. GIVE RUBBING TO MERRIN.'
     objectives:
       - id: rubbing
         type: act
@@ -26,8 +26,9 @@ stages:
         description: GIVE RUBBING TO MERRIN
 rewards:
   tell:
-    - "'Just the last three letters.' Merrin opens a drawer full of older rubbings. 'That's one more than last year.' He slips you a slate charm. <tw.command>WEAR CHARM</tw.command>."
-    - "'There's a place here for you at level 5.' <tw.command>SAY ACCEPT SCHOLAR</tw.command> here chooses Scholar permanently for this playtest."
+    - "'Just the last three letters.' Merrin opens a drawer full of older rubbings."
+    - "'That's one more than last year.' He slips you a slate charm. <tw.command>WEAR CHARM</tw.command>."
+    - "\nAt level 5, <tw.command>SAY ACCEPT SCHOLAR</tw.command> here. Your choice is permanent."
   gold: 5
   items: [charm]
   xp: { combat: 90 }

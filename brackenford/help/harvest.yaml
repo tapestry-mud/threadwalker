@@ -6,9 +6,13 @@ keywords: [brackenford, village, apprentice, festival]
 brief: Find work, fight safely and choose a trade.
 body: |
   <tw.command>RECALL</tw.command> returns you to the green. <tw.command>MAP</tw.command> gives directions.
-  <tw.command>SAY WORK</tw.command> at the smithy, lodge, green, barn or inn.
+  <tw.command>LIFT SACK</tw.command> at the barn. <tw.command>SAY WORK</tw.command> at the smithy, lodge, green or inn.
   <tw.command>QUESTS</tw.command> tracks errands. <tw.command>TRADECRAFT</tw.command> shows your options.
-  Earn level 5 with errands, archery, sparring and hunting.
+  Earn level 3 with errands, archery and sparring. Check <tw.command>QUESTS</tw.command> for the hunt.
+  <tw.command>ATTACK WOLF</tw.command> at the Windbreak starts combat. You keep swinging automatically.
+  <tw.command>GET PELT FROM CORPSE</tw.command>, then <tw.command>RECALL</tw.command> and go south to Pella.
+  Sell spare hides with <tw.command>SELL PELT</tw.command>. Try <tw.command>BUY DRAUGHT</tw.command> for healing.
+  Keep hunting or helping the village to reach level 5.
   Win the red ribbon at archery and choose a trade in either order.
   From the green go south twice, then east. Type <tw.command>REEL</tw.command> to dance.
 

@@ -1,0 +1,6 @@
+id: catch
+title: Catch Rider
+role: player
+category: world
+brief: Use CATCH RIDER beside the mare on the Northern Road.
+body: Use <tw.command>CATCH RIDER</tw.command> beside the mare on the Northern Road when the story calls for it. <tw.command>QUESTS</tw.command> shows the current step.

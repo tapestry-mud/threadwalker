@@ -3,8 +3,6 @@ area: brackenford
 name: The Training Yard
 description: A wooden soldier has your old winter coat on. <tw.command>ATTACK DUMMY</tw.command> to spar safely. Wait for An opening! before answering. A move during the wind-up costs the attempt.
 exits:
-  north: 'tapestry-mud-threadwalker:graves'
-  south: 'tapestry-mud-threadwalker:hut'
   west: 'tapestry-mud-threadwalker:smithy'
 properties:
   terrain: outdoors

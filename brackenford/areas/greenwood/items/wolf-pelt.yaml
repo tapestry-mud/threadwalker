@@ -1,0 +1,18 @@
+id: 'tapestry-mud-threadwalker:wolf-pelt'
+name: a white-ringed wolf pelt
+type: item
+tags:
+  - equippable
+keywords:
+  - pelt
+  - wolf
+  - hide
+properties:
+  weight: 1
+  value: 16
+  slot: cloak
+  description: A white ring marks the old snare. The thick underfur holds the warmth of your hand.
+  rarity: common
+modifiers:
+  - stat: maxHp
+    value: 8

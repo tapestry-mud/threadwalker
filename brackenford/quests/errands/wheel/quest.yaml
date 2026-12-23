@@ -27,7 +27,7 @@ stages:
 rewards:
   tell:
     - "Garrick lets you swing the hammer. The last nail bends. 'Leave it. It'll hold.' He gives you a short iron sword. <tw.command>REMOVE KNIFE</tw.command>, <tw.command>WEAR SWORD</tw.command>. Try the dummy east of here."
-    - "'There's a place here for you at level 5.' <tw.command>SAY ACCEPT FIGHTER</tw.command> here chooses Fighter permanently for this playtest."
+    - "\nAt level 5, <tw.command>SAY ACCEPT FIGHTER</tw.command> here. Your choice is permanent."
   gold: 5
   items: [sword]
   xp: { combat: 105 }

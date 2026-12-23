@@ -1,0 +1,6 @@
+id: offer
+title: Offer Palm
+role: player
+category: world
+brief: Use OFFER PALM to the mare on the Northern Road.
+body: Use <tw.command>OFFER PALM</tw.command> to the mare on the Northern Road when the story calls for it. <tw.command>QUESTS</tw.command> shows the current step.

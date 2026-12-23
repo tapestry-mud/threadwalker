@@ -1,4 +1,16 @@
 properties:
+  village_map_given:
+    description: Received the childhood drawing
+    type: bool
+    applies_to: [player]
+  village_map_opened:
+    description: Already seen the note on the childhood drawing
+    type: bool
+    applies_to: [player]
+  minimap_hide_legend:
+    description: Hide the compass and legend beside the minimap
+    type: bool
+    applies_to: [player]
   selvedge_minimap:
     description: Show nearby rooms on look
     type: bool

@@ -18,5 +18,10 @@ tapestry.combat.registerWindow("threadwalker-counter", ctx => {
     const damage = Math.floor(tapestry.stats.get(foe).maxHp * tapestry.world.getProperty(foe,"swell_chunk_pct") / 100);
     result.narration = style[verb === "sidestep" ? 0 : 1] + " Your counter " +
         tapestry.combat.formatDamageVerb(damage) + " " + tapestry.world.getEntity(foe).name + ".";
+    if (tapestry.world.getProperty(foe,"template_id") === "tapestry-mud-threadwalker:keeper") {
+        result.narration += verb === "sidestep"
+            ? " You remember the weight of the hook as it misses you."
+            : " For a heartbeat you feel both ends of the pole strike home.";
+    }
     return result;
 });

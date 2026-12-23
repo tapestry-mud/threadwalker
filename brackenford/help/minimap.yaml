@@ -3,4 +3,8 @@ title: Village diagram
 role: player
 category: world
 brief: Village diagram in Brackenford.
-body: <tw.command>MINIMAP ON</tw.command> shows a diagram below each room. <tw.command>MINIMAP OFF</tw.command> hides it. <tw.command>MAP</tw.command> gives spoken directions.
+body: |
+  <tw.command>MINIMAP ON</tw.command> shows nearby rooms. <tw.command>MINIMAP OFF</tw.command> hides the diagram.
+  <tw.command>MINIMAP LEGEND</tw.command> toggles the compass and key. You can also use
+  <tw.command>MINIMAP LEGEND ON</tw.command> or <tw.command>MINIMAP LEGEND OFF</tw.command>.
+  <tw.command>MAP LOCAL</tw.command> draws the map once. <tw.command>MAP</tw.command> gives spoken directions.

@@ -26,4 +26,4 @@ properties:
   damage_dice: 1d6+1
   combat_name: bite
 equipment:
-  - 'tapestry-mud-threadwalker:pelt'
+  - 'tapestry-mud-threadwalker:wolf-pelt'

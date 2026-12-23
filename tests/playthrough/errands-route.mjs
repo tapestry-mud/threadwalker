@@ -14,9 +14,9 @@ async function expectQuestDone(title, reward) {
 
 await step("a new character arrives and is handed the first chapter", arrive);
 
-await step("father hands over the sack on SAY WORK, and the miller pays for it", async () => {
-    await walk("w", "s", "w", "s");
-    await hero.say("say work", /New Quest: A Father's Favor/);
+await step("LIFT SACK starts the barley errand, and the miller pays for it", async () => {
+    await walk("w", "w", "s", "s");
+    await hero.say("lift sack", /New Quest: A Father's Favor/);
     if (!/You hoist the barley/.test(hero.recent)) { throw new Error("No sack handed over:\n" + hero.recent); }
     await walk("n", "n");
     hero.send("give sack to miller");
@@ -46,9 +46,9 @@ await step("Lysa refuses a Hunter below level 5", async () => {
 await step("RUB STONE at the cemetery, and Merrin pays for the rubbing", async () => {
     await walk("s", "s");
     await hero.say("say work", /New Quest: Three Letters/);
-    await walk("n", "e", "e");
+    await walk("n", "n", "e", "e");
     await hero.say("rub stone", /You pack the rubbing/);
-    await walk("w", "w", "s");
+    await walk("w", "w", "s", "s");
     hero.send("give rubbing to merrin");
     await expectQuestDone("Three Letters", /90 XP/);
 });
@@ -75,7 +75,7 @@ await step("SAY ACCEPT HUNTER makes a Hunter with Peek", async () => {
     const skills = await hero.ask("skills");
     if (!/peek/i.test(skills)) { throw new Error("Peek was not learned:\n" + skills); }
     const quests = await hero.ask("quests");
-    if (!/\[done\] Take an apprenticeship/.test(quests)) { throw new Error("The chapter did not notice the trade:\n" + quests); }
+    if (!/PEEK POACHER/.test(quests)) { throw new Error("The trade lesson is missing:\n" + quests); }
 });
 
 await step("Merrin turns away a Hunter who asks to be a Scholar", async () => {

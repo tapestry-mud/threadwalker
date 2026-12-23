@@ -27,7 +27,7 @@ stages:
 rewards:
   tell:
     - "'That nick there. That's my girl.' Lysa takes down the henhouse snare and ties a wrist wrap on your pack. <tw.command>WEAR WRAP</tw.command>."
-    - "'There's a place here for you at level 5.' <tw.command>SAY ACCEPT HUNTER</tw.command> here chooses Hunter permanently for this playtest."
+    - "\nAt level 5, <tw.command>SAY ACCEPT HUNTER</tw.command> here. Your choice is permanent."
   gold: 5
   items: [wrap]
   xp: { combat: 110 }

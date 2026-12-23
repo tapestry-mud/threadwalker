@@ -15,10 +15,13 @@ tapestry.races.register({
 // quests/trades: one quest per trade, sharing the "apprenticeship" choice.
 export const trades = [
     { key:"fighter", name:"Fighter", mentor:"Garrick", room:"smithy", task:"wheel", skill:"bash", passive:"parry",
+      invitation:"Garrick grins. 'Ready to trade that hammer for a sword, Crooked Nail?'",
       oath:"Garrick banks the fire and takes two ash swords down from the rafters." },
     { key:"hunter", name:"Hunter", mentor:"Lysa", room:"lodge", task:"trail", skill:"peek", passive:"dodge",
+      invitation:"Lysa nods at the woods. 'Time I showed you what the hound misses.'",
       oath:"Lysa whistles once. The hound comes to sit beside you." },
     { key:"scholar", name:"Scholar", mentor:"Merrin", room:"green", task:"letter", skill:"cure_light", passive:"shield",
+      invitation:"Merrin pats the bench. 'Three letters were enough. Come study with me.'",
       oath:"Merrin turns his notebook over. Half the pages are blank." }
 ];
 
@@ -32,6 +35,25 @@ for (const trade of [{key:"villager", name:"Villager"}, ...trades]) {
         path:trade.skill ? [{level:5,ability_id:trade.skill},{level:5,ability_id:trade.passive}] : []
     });
 }
+
+// Room descriptions are shared. Only the player looking gets their offer.
+tapestry.events.on("room.described", evt => {
+    const id = evt.sourceEntityId;
+    const trade = trades.find(t => prefix + t.room === evt.roomId);
+    if (!id || !trade) { return; }
+    for (const option of tapestry.quests.getChoice(id, prefix + "apprenticeship")) {
+        if (option.id !== prefix + trade.key) { continue; }
+        if (option.status === "open") {
+            say(id, trade.invitation + "\r\n" + cmd("say " + option.say) +
+                " to become a " + trade.name + ". This choice is permanent.");
+        } else if (option.status === "locked" && !tapestry.quests.isCompleted(id, prefix + trade.task)) {
+            if (!tapestry.quests.getState(id)?.active.some(q => q.questId === prefix + trade.task)) {
+                say(id, trade.mentor + " could use a hand. " + cmd("say work") + " to help.");
+            }
+        }
+        return;
+    }
+});
 
 tapestry.commands.register({
     name:"tradecraft",roles:["player"],args:{},
@@ -53,7 +75,7 @@ tapestry.commands.register({
                 "  " + t.skill.replace("_"," ") + " and " + t.passive + (status ? "   " + status : ""));
         }
         if (current === "villager") { lines.push("Try any job. Accepting at your teacher chooses one class permanently for this playtest."); }
-        lines.push("",cmd("quests") + " shows what is left before the dance.");
+        lines.push("",cmd("quests") + " shows your next step.");
         actor.send(lines.join("\r\n") + "\r\n");
     }
 });

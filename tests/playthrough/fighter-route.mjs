@@ -70,7 +70,7 @@ await step("two hits in a row at the archery field win the ribbon", async () => 
     }
     await hero.expect(/Quest Complete.*The Red Crow/s, { what: "the archery quest completing" });
     const quests = await hero.ask("quests");
-    if (!/\[done\] Win the ribbon/.test(quests)) { throw new Error("The chapter did not notice the ribbon:\n" + quests); }
+    if (!/A Place in the First Dance/.test(quests)) { throw new Error("The main chapter is missing after archery:\n" + quests); }
 });
 
 await step("Garrick refuses an apprentice below level 5", async () => {
@@ -88,11 +88,11 @@ await step("SAY ACCEPT FIGHTER makes a Fighter and starts the lesson", async () 
     hero.send("say accept fighter");
     await hero.settle(500);
     const quests = await hero.ask("quests");
-    if (!/\[done\] Take an apprenticeship/.test(quests)) { throw new Error("The chapter did not notice the trade:\n" + quests); }
+    if (!/Land one clean counter/.test(quests)) { throw new Error("The trade lesson is missing:\n" + quests); }
 });
 
 await step("a second trade is closed once one is taken", async () => {
-    await walk("w", "w", "s");
+    await walk("w", "n", "n");
     const lodge = await hero.ask("say accept hunter");
     if (!/already taken an apprenticeship/.test(lodge)) {
         // Lysa may be elsewhere on the map. The closed state still has to hold.
@@ -143,7 +143,7 @@ await step("a BASH on the wolf finishes the lesson, and the kill drops the pelt"
     await hero.settle(800);
     await hero.say("get pelt from corpse", /You get/i);
     const quests = await hero.ask("quests");
-    if (!/\[done\] Hunt the wolf/.test(quests)) { throw new Error("The chapter did not notice the pelt:\n" + quests); }
+    if (!/Visit Market Row/.test(quests)) { throw new Error("The chapter did not notice the pelt:\n" + quests); }
 });
 
 await step("selling the pelt on Market Row finishes the harvest list", async () => {
@@ -161,7 +161,7 @@ await step("REEL on the Lantern Floor completes the first chapter", async () => 
     await hero.say("reel", /Quest Complete.*A Place in the First Dance/s);
     if (!/You put my name down/.test(hero.recent)) { throw new Error("The reel scene is missing."); }
     const quests = await hero.ask("quests");
-    if (/First Dance/.test(quests)) { throw new Error("The finished chapter is still listed:\n" + quests); }
+    if (!/The Lamp Under the Flowers/.test(quests) || /First Dance/.test(quests)) { throw new Error("The main line did not advance to the lamp:\n" + quests); }
     const again = await hero.ask("reel");
     if (!/This time you know the steps/.test(again)) { throw new Error("A second reel did not get the short version:\n" + again); }
 });

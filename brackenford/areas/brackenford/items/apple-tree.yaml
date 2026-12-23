@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:apple-tree'
+name: a crooked apple tree heavy with red fruit
+type: item
+tags: [fixture, no_get]
+keywords: [tree, apple, apples, fruit, branch, branches]
+properties:
+  weight: 0
+  value: 0
+  description: The lowest branch bends almost to your shoulder. A single bite is missing from one apple. Someone has put it back. If Pip sent you, <tw.command>PICK APPLES</tw.command>.

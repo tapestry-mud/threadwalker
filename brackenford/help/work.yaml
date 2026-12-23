@@ -4,6 +4,5 @@ category: world
 role: player
 brief: Ask a local about their errand.
 body: |
-  Type <tw.command>WORK</tw.command> or <tw.command>SAY WORK</tw.command> by a villager.
-  Try the barn, inn, smithy, green or lodge. <tw.command>QUESTS</tw.command> shows your errands.
-  Asking again at the barn replaces a missing sack.
+  Try <tw.command>SAY WORK</tw.command> at the inn, smithy, green or lodge.
+  At the barn, <tw.command>LIFT SACK</tw.command> to help your father. <tw.command>QUESTS</tw.command> shows your errands.

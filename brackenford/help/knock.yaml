@@ -1,0 +1,6 @@
+id: knock
+title: The ferry signal
+role: player
+category: combat
+brief: Distract the keeper for a companion.
+body: At the Ferry Arch, <tw.command>KNOCK</tw.command> when the keeper winds up against someone else. The signal gives them two extra seconds to counter. Only one signal works per swing.

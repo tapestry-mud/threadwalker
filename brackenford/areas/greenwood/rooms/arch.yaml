@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:arch'
+area: greenwood
+name: The Ferry Arch
+description: Four knuckle marks dent the rail. Pennies stand on edge in the cracks between the stones. A row of small wet footprints leads under the arch and ends on the far side of the lintel.
+exits:
+  south: 'tapestry-mud-threadwalker:crossing'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:keeper'
+    count: 1

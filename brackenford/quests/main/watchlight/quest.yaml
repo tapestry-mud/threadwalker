@@ -1,0 +1,56 @@
+id: watchlight
+name: The Lamp Under the Flowers
+type: main
+stages:
+  - id: wick
+    description: Your sister saw the light stop at the one grave that faces the forest.
+    hint: RECALL to the green, then NORTH twice and EAST twice. READ MARKER, then part the flowers.
+    objectives:
+      - id: flowers
+        type: act
+        room: graves
+        verb: part flowers
+        description: PART FLOWERS at the low marker in the Old Cemetery.
+  - id: answer
+    description: Three short flashes and a long one. The light is coming up through the earth.
+    tell:
+      - "There is a thumbhole in the stone under the stems. Warm air comes through it, smelling of hot oil."
+      - "Three short flashes. One long. Across the village the mill wheel stops."
+      - "Your sister knows the tune. 'Three for the bank and one for the boat. Dad used to sing it when he washed our hair.'"
+    hint: The mill is two steps west of the green. Ask the miller about the boat.
+    objectives:
+      - id: boat
+        type: respond
+        npc: miller
+        say: boat
+        description: At the watermill, SAY BOAT.
+  - id: boat
+    description: The miller left a ferryman's lamp in the fourth boat. You know exactly where you left that boat.
+    tell:
+      - "The miller puts his cup down. 'My mother lit that lamp every harvest. Last crossing, she'd say. For anyone still on the wrong bank.'"
+      - "'I gave it up the year somebody sank my best boat.'"
+      - "Your sister takes a great interest in the flour bins."
+    hint: Go west to the pond. The fourth boat sank just off the bank.
+    objectives:
+      - id: rope
+        type: act
+        room: pond
+        verb: haul rope
+        description: HAUL ROPE at the Mill Pond.
+  - id: crossing
+    description: Something on the other bank is waiting for an answer.
+    tell:
+      - "The rope burns your palms. Up comes a brass lamp, packed with black mud. A flame burns inside it."
+      - "On the handle someone has scratched WREN in a child's hand."
+      - "From the far bank a voice calls, 'Is the road still open?'"
+    objectives:
+      - id: answer
+        type: act
+        room: pond
+        verb: signal crossing
+        description: SIGNAL CROSSING at the water's edge.
+rewards:
+  tell:
+    - "Three short flashes. One long. For a heartbeat the mill pond is a river full of horses."
+    - "One gets across."
+  xp: { combat: 90 }

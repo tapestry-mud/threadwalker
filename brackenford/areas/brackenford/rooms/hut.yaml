@@ -3,7 +3,6 @@ area: brackenford
 name: The Old Schoolhouse
 description: Merrin's pupils are long gone for the day. Up on the slate in a child's careful hand is a drawing of a flower with more roots than petals.
 exits:
-  north: 'tapestry-mud-threadwalker:yard'
   west: 'tapestry-mud-threadwalker:garden'
 properties:
   terrain: outdoors
