@@ -1,7 +1,6 @@
-id: 'tapestry-mud-threadwalker:first-dance'
+id: first-dance
 name: A Place in the First Dance
 type: main
-repeatable: false
 abandonable: false
 stages:
   - id: harvest
@@ -10,21 +9,24 @@ stages:
     objectives:
       - id: pelt
         type: collect
-        target: 'tapestry-mud-threadwalker:pelt'
+        target: pelt
         description: Hunt the wolf at the Windbreak and bring back its pelt. Wear your sword. From the green go NORTH five times. GET PELT FROM CORPSE.
       - id: market
         type: visit
-        target: 'tapestry-mud-threadwalker:market'
-        description: Sell the pelt to Pella on Market Row and look at her gear. From the green go NORTH, then EAST. SELL PELT and LIST.
+        target: market
+        description: Sell the pelt to Pella on Market Row and look at her gear. From the green go SOUTH. SELL PELT and LIST.
       - id: archery
-        type: milestone
+        type: check
+        if: { quest: { archery: done } }
         description: Win the ribbon. NORTH then WEST from the green. SHOOT and hit the red crow twice in a row.
       - id: trade
-        type: milestone
+        type: check
+        if: { choice: { apprenticeship: taken } }
         description: Take an apprenticeship at level 5. TRADECRAFT lists the teachers and their jobs.
   - id: invitation
     description: The fiddler is tuning up. Time to find out who signed your name.
     hint: From the green go SOUTH twice to the Bent Spoon, then EAST. Type REEL on the Lantern Floor.
+    tell: "You have your ribbon and your trade. From the green go <tw.command>SOUTH</tw.command> twice, then <tw.command>EAST</tw.command> to the Lantern Floor. Type <tw.command>REEL</tw.command>."
     objectives:
       - id: reel
         type: milestone

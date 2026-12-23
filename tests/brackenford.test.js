@@ -1,10 +1,59 @@
+// What the engine cannot check for Brackenford at boot.
+//
+// The engine's quest validator already stops a boot when a quest names an NPC, item,
+// room, quest or ability that does not exist. These tests cover what it cannot see:
+// whether a player can walk to the things a quest names, and whether the few lines of
+// script that remain agree with the quest files. Whether the village plays is checked
+// by the telnet routes in tests/playthrough.
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const yaml = require("js-yaml");
 const base = path.join(__dirname, "../brackenford");
-const read = name => fs.readFileSync(path.join(base,name), "utf8");
+const prefix = "tapestry-mud-threadwalker:";
+const read = name => fs.readFileSync(path.join(base, name), "utf8");
 const doc = name => yaml.safeLoad(read(name));
+const full = id => id.includes(":") ? id : prefix + id;
+
+function files(dir, found = []) {
+    for (const entry of fs.readdirSync(path.join(base, dir), { withFileTypes: true })) {
+        const child = dir + "/" + entry.name;
+        if (entry.isDirectory()) { files(child, found); }
+        else if (entry.name.endsWith(".yaml")) { found.push(child); }
+    }
+    return found;
+}
+
+const questFiles = files("quests").filter(name => !/\/(items|mobs|rooms)\//.test(name));
+const quests = questFiles.map(doc).filter(q => !q.kind || q.kind === "quest");
+const objectives = quest => (quest.stages || []).flatMap(stage => stage.objectives || []);
+
+function world() {
+    const entities = new Map(), rooms = new Map();
+    // Entities live in rooms, items and mobs folders, under an area or inside a quest folder.
+    const sources = [...files("areas"), ...files("quests")].filter(name => /\/(items|mobs|rooms)\//.test(name));
+    for (const name of sources) {
+        const entity = doc(name);
+        expect(entities.has(entity.id)).toBe(false);
+        entities.set(entity.id, entity);
+        if (/\/rooms\//.test(name)) { rooms.set(entity.id, entity); }
+    }
+    const reachable = new Set([doc("server.yaml").game.spawn_room]);
+    const people = new Set();
+    const inverse = { north: "south", south: "north", west: "east", east: "west" };
+    for (const roomId of reachable) {
+        const room = rooms.get(roomId);
+        for (const [dir, target] of Object.entries(room.exits)) {
+            expect(rooms.get(target).exits[inverse[dir]]).toBe(roomId);
+            reachable.add(target);
+        }
+        for (const { mob } of room.spawns || []) {
+            expect(entities.get(mob).type).toBe("npc");
+            people.add(mob);
+        }
+    }
+    return { entities, rooms, reachable, people };
+}
 
 test("Greyback teaches both counters at the opening", () => {
     const p = doc("areas/greenwood/mobs/greyback.yaml").properties;
@@ -16,140 +65,88 @@ test("Greyback teaches both counters at the opening", () => {
     }
 });
 
-function village(level=5,done=true) {
-    let job = "villager";
-    const skill = {};
+test("every room can be walked to from the spawn, and every exit leads back", () => {
+    const { rooms, reachable } = world();
+    expect(reachable.size).toBe(rooms.size);
+});
+
+test("a player can walk to everyone and everywhere a quest names", () => {
+    const { reachable, people } = world();
+    expect(quests.length).toBeGreaterThanOrEqual(11);
+    for (const quest of quests) {
+        if (quest.giver) { expect([quest.id, people.has(full(quest.giver))]).toEqual([quest.id, true]); }
+        if (quest.offer && quest.offer.enter) { expect([quest.id, reachable.has(full(quest.offer.enter))]).toEqual([quest.id, true]); }
+        for (const goal of objectives(quest)) {
+            if (goal.npc) { expect([quest.id, goal.id, people.has(full(goal.npc))]).toEqual([quest.id, goal.id, true]); }
+            if (goal.room) { expect([quest.id, goal.id, reachable.has(full(goal.room))]).toEqual([quest.id, goal.id, true]); }
+            if (goal.type === "visit") { expect([quest.id, goal.id, reachable.has(full(goal.target))]).toEqual([quest.id, goal.id, true]); }
+        }
+    }
+});
+
+test("an item a player must collect is carried by a mob that spawns", () => {
+    const { entities, rooms } = world();
+    const spawned = new Set([...rooms.values()].flatMap(room => (room.spawns || []).map(spawn => spawn.mob)));
+    const dropped = new Set([...spawned].flatMap(mob => entities.get(mob).equipment || []));
+    for (const quest of quests) {
+        for (const goal of objectives(quest).filter(o => o.type === "collect")) {
+            expect([quest.id, goal.id, dropped.has(full(goal.target))]).toEqual([quest.id, goal.id, true]);
+        }
+    }
+});
+
+test("an objective a script must record names a milestone the script records", () => {
+    const script = read("scripts/harvest.js");
+    for (const quest of quests) {
+        for (const goal of objectives(quest).filter(o => o.type === "milestone")) {
+            expect(script).toContain('prefix + "' + quest.id + '","' + goal.id + '"');
+        }
+    }
+});
+
+describe("the trades", () => {
+    const tradeQuests = quests.filter(q => q.choice === "apprenticeship");
     const classes = {};
-    const flags = {};
-    const recordMilestone = jest.fn();
-    const active = new Set();
-    const offer = jest.fn((_,key)=>active.add(key));
+    let command;
+    let options = [];
+    const sent = [];
     const tapestry = {
-        races:{register(){}},commands:{register(){}},
-        classes:{register:def=>{classes[def.id]=def;},setClass:(_,key)=>{job=key;}},
-        world:{getProperty:(_,key)=>key==="class"?job:flags[key],getEntityRoomId:()=>flags.room,send:jest.fn()},
-        progression:{getLevel:()=>level},quests:{offer,recordMilestone,isActive:(_,key)=>active.has(key),
-            isCompleted:(_,key)=>key.endsWith(":first-dance")?!!flags.arrived:done},
-        abilities:{getProficiency:(_,key)=>skill[key],setProficiency:(_,key,value)=>{skill[key]=value;}}
+        races: { register() {} },
+        classes: { register: def => { classes[def.id] = def; } },
+        commands: { register: def => { command = def; } },
+        progression: { getLevel: () => 5 },
+        world: { getProperty: () => "villager", getRoomName: id => id },
+        quests: { getChoice: () => options, isCompleted: () => true }
     };
-    const run = read("scripts/classes.js").replace(/^import .*;$/gm,"").replace(/^export /gm,"");
-    return {...vm.runInNewContext(run + "\n({trades,accept,prefix,reviewLesson,syncFestival,festivalHint})",{tapestry}),skill,job:()=>job,classes,send:tapestry.world.send,flags,offer,recordMilestone};
-}
+    const source = read("scripts/classes.js").replace(/^import .*;$/gm, "").replace(/^export /gm, "");
+    const { trades } = vm.runInNewContext(source + "\n({trades})", { tapestry });
 
-test("Garrick can replay the lesson without granting the apprenticeship twice",()=>{
-    const v = village();
-    const fighter = v.trades.find(t=>t.key==="fighter");
-    expect(v.reviewLesson("p",fighter)).toBe(false);
-    v.accept("p",v.prefix+"smithy","fighter");
-    const first = v.send.mock.calls[0][1];
-    expect(first).toContain("Parry works automatically");
-    expect(first).toContain("You are a Fighter.");
-    expect(first).toContain("<tw.command>BASH WOLF</tw.command>");
-    v.skill.bash = 91;
-    expect(v.reviewLesson("p",fighter)).toBe(true);
-    const replay = v.send.mock.calls.at(-1)[1];
-    expect(replay).toContain("BASH WOLF");
-    expect(replay).not.toContain("You are a Fighter.");
-    expect(v.skill.bash).toBe(91);
-});
+    test("the script's trade table and the trade quests describe the same three trades", () => {
+        expect(doc("quests/trades/choice.yaml")).toMatchObject({ kind: "choice", id: "apprenticeship", pick: "one" });
+        expect(tradeQuests.map(q => q.id).sort()).toEqual(trades.map(t => t.key).sort());
+        for (const trade of trades) {
+            const quest = tradeQuests.find(q => q.id === trade.key);
+            const accept = Object.assign({}, ...quest.on_accept);
+            expect(accept.class).toBe(trade.key);
+            expect(Object.keys(accept.learn).sort()).toEqual([trade.skill, trade.passive].sort());
+            expect(classes[trade.key].path.map(step => step.ability_id).sort()).toEqual([trade.skill, trade.passive].sort());
+            expect(quest.offer.say).toBe("accept " + trade.key);
+            expect(quest.prereqs.quests_completed).toEqual([trade.task]);
+            expect(quest.prereqs.level).toEqual({ combat: 5 });
+            expect(quest.abandonable).toBe(false);
+        }
+    });
 
-test.each([true,false])("the main quest tracks either order, ribbon first = %s",early=>{
-    const v = village();
-    const quest = doc("quests/first-dance.yaml");
-    expect(quest.type).toBe("main");
-    const credits = ()=>new Set(v.recordMilestone.mock.calls.map(call=>call[2]));
-    v.syncFestival("p",true);
-    expect(credits().size).toBe(0);
-    if (early) {
-        v.flags.village_ribbon = true;
-        v.syncFestival("p");
-        expect([...credits()]).toEqual(["archery"]);
-    }
-    v.accept("p",v.prefix+"smithy","fighter");
-    if (!early) {
-        expect([...credits()]).toEqual(["trade"]);
-        expect(v.festivalHint("p")).toContain("SHOOT");
-        v.flags.village_ribbon = true;
-        v.syncFestival("p");
-    }
-    expect(credits()).toEqual(new Set(quest.stages[0].objectives.map(o=>o.id)));
-    expect(v.festivalHint("p")).toContain("REEL");
-    v.flags.village_dance = true;
-    v.syncFestival("p");
-    expect(credits()).toContain(quest.stages[1].objectives[0].id);
-    expect(v.festivalHint("p")).toBe("");
-    expect(v.offer).toHaveBeenCalledTimes(1);
-});
-
-test("a returning archery winner keeps credit without an inventory check",()=>{
-    const v = village();
-    v.flags.village_ribbon = true;
-    v.syncFestival("p");
-    expect(v.recordMilestone).toHaveBeenCalledWith("p",v.prefix+"first-dance","archery");
-    expect(v.festivalHint("p")).not.toContain("SHOOT");
-});
-
-test.each(["fighter","hunter","scholar"])("%s needs the right completed errand, teacher and level", key=>{
-    for (const [level,done] of [[4,true],[5,false],[5,true]]) {
-        const v = village(level,done);
-        const t = v.trades.find(row=>row.key===key);
-        v.accept("p",v.prefix+"barn",key);
-        expect(v.job()).toBe("villager");
-        v.accept("p",v.prefix+t.room,key);
-        if (level<5 || !done) {
-            expect(v.job()).toBe("villager");
-            expect(v.skill).toEqual({});
-        } else {
-            expect(v.job()).toBe(key);
-            for (const entry of v.classes[key].path) expect(v.skill[entry.ability_id]).toBeGreaterThan(1);
-            for (const other of v.trades) v.accept("p",v.prefix+other.room,other.key);
-            expect(v.job()).toBe(key);
-            expect(Object.keys(v.skill)).toHaveLength(2);
-        }
-    }
-});
-
-test("the spawn reaches every job and both ends of every delivery",()=>{
-    const entities = new Map(), rooms = new Map();
-    for (const area of ["brackenford","greenwood"]) {
-        for (const kind of ["rooms","items","mobs"]) {
-            const dir = "areas/"+area+"/"+kind;
-            if (!fs.existsSync(path.join(base,dir))) continue;
-            for (const file of fs.readdirSync(path.join(base,dir))) {
-                const entity = doc(dir+"/"+file);
-                expect(entities.has(entity.id)).toBe(false);
-                entities.set(entity.id,entity);
-                if (kind==="rooms") rooms.set(entity.id,entity);
-            }
-        }
-    }
-    const seen = new Set([doc("server.yaml").game.spawn_room]);
-    const people = new Set();
-    const inverse = {north:"south",south:"north",west:"east",east:"west"};
-    for (const roomId of seen) {
-        const room = rooms.get(roomId);
-        for (const [dir,target] of Object.entries(room.exits)) {
-            expect(rooms.get(target).exits[inverse[dir]]).toBe(roomId);
-            seen.add(target);
-        }
-        for (const {mob} of room.spawns || []) {
-            expect(entities.get(mob).type).toBe("npc");
-            people.add(mob);
-        }
-    }
-    expect(seen.size).toBe(rooms.size);
-    for (const file of fs.readdirSync(path.join(base,"quests"))) {
-        const q = doc("quests/"+file);
-        if (q.giver) expect(people.has(q.giver)).toBe(true);
-        for (const goal of q.stages.flatMap(s=>s.objectives)) {
-            if (goal.type==="milestone") {
-                expect(goal.description).toBeTruthy();
-                continue;
-            }
-            expect(people.has(q.giver)).toBe(true);
-            expect(people.has(goal.npc)).toBe(true);
-            expect(entities.get(goal.target).type).toBe("item");
-        }
-        for (const item of q.rewards.items || []) expect(entities.has(item)).toBe(true);
-    }
+    test("TRADECRAFT shows the words for an open trade and nothing for a closed one", () => {
+        options = [
+            { id: prefix + "fighter", say: "accept fighter", status: "open" },
+            { id: prefix + "hunter", say: "accept hunter", status: "locked" },
+            { id: prefix + "scholar", say: "accept scholar", status: "closed" }
+        ];
+        command.handler({ entityId: "p", send: text => sent.push(text) });
+        const lines = sent.at(-1).split("\r\n");
+        expect(lines.find(line => line.includes("bash"))).toContain("<tw.command>SAY ACCEPT FIGHTER</tw.command>");
+        expect(lines.find(line => line.includes("peek"))).toContain("Ready at level 5");
+        expect(lines.find(line => line.includes("cure light")).trim()).toBe("cure light and shield");
+    });
 });

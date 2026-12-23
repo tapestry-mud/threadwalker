@@ -1,0 +1,16 @@
+id: archery
+name: The Red Crow
+type: festival
+offer:
+  enter: field
+stages:
+  - id: pair
+    description: The red harvest ribbon goes to anyone who hits the red crow twice in a row.
+    objectives:
+      - id: ribbon
+        type: milestone
+        description: Hit the red crow twice in a row. SHOOT, then SHOOT LEFT, MIDDLE or RIGHT.
+rewards:
+  tell: "You earn a red harvest ribbon. <tw.command>WEAR RIBBON</tw.command> for luck."
+  items: [ribbon]
+  xp: { combat: 75 }

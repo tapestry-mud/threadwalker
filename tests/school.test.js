@@ -89,11 +89,15 @@ test.each([null, 25, 60, 81])("a clean dummy counter respects existing Kick prof
     const send = jest.fn();
     load("oracle/training.js", {
         abilities, events: { on: (_, handler) => { finish = handler; } },
-        world: { send, getProperty: () => "tapestry-mud-threadwalker:practice-dummy" }
+        world: { send }
     });
-    finish({targetEntityId:"one", data:{success:false}});
+    // The player is the source of a finished drill. The partner's template rides in the data.
+    const dummy = "tapestry-mud-threadwalker:practice-dummy";
+    finish({sourceEntityId:"one", data:{success:true, templateId:"someone-else:dummy"}});
+    expect(send).not.toHaveBeenCalled();
+    finish({sourceEntityId:"one", data:{success:false, templateId:dummy}});
     expect(abilities.setProficiency).not.toHaveBeenCalled();
-    finish({targetEntityId:"one", data:{success:true}});
+    finish({sourceEntityId:"one", data:{success:true, templateId:dummy}});
     if (value === 25) {
         expect(abilities.setProficiency).toHaveBeenCalledWith("one", "kick", 60);
     } else {

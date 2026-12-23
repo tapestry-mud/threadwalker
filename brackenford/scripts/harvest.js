@@ -1,20 +1,11 @@
 import * as tapestry from "@tapestry/engine";
-import { cmd, say, prefix, syncFestival } from "./classes.js";
+import { cmd, say, prefix } from "./classes.js";
 
 function arrive(evt) {
     const id = evt.sourceEntityId;
     tapestry.world.setProperty(id,"recall_room_id",prefix + "green");
-    if (tapestry.world.getProperty(id,"village_welcome")) {
-        // Let the engine's player.login handler restore the saved quest log first.
-        if (evt.type === "player.login") {
-            // New characters also log in. Let their welcome at tick four go first.
-            const restore = tapestry.schedule.every(5, function () {
-                tapestry.schedule.cancel(restore);
-                syncFestival(id);
-            });
-        }
-        return;
-    }
+    // The main quest line offers its first chapter by itself. See quests/main/line.yaml.
+    if (tapestry.world.getProperty(id,"village_welcome")) { return; }
     tapestry.world.setRace(id,"human");
     tapestry.classes.setClass(id,"villager");
     if (!tapestry.items.spawnToInventory(prefix + "knife",id)) { return; }
@@ -27,7 +18,6 @@ function arrive(evt) {
             "Merrin holds out your barley knife. 'Left this in the well again.'\r\n" +
             cmd("wear knife") + " to ready it. " + cmd("read board") + " or " + cmd("say hello") + ".");
         tapestry.world.sendRoomDescription(id);
-        syncFestival(id,true);
     });
 }
 tapestry.events.on("character.created",arrive);
@@ -41,15 +31,14 @@ tapestry.events.on("mob.spawn",evt => {
     if (Math.random() < 0.15) { tapestry.items.spawnToInventory(prefix + "whistle",evt.sourceEntityId); }
 });
 
-tapestry.events.on("combat.practice.finished",evt => {
-    const id = evt.targetEntityId;
+// The Kick lesson is quests/lessons/kick. This is only the dummy's small talk around it.
+// It runs before the quest hears the result, so a first clean counter is left to the
+// lesson's own reward line.
+tapestry.events.on("combat.drill.finished",evt => {
+    if (evt.data.templateId !== prefix + "practice-dummy") { return; }
+    const id = evt.sourceEntityId;
     if (!evt.data.success) { say(id,"The spring resets. " + cmd("attack dummy") + " to try again."); return; }
-    if (!tapestry.world.getProperty(id,"village_drill")) {
-        tapestry.world.setProperty(id,"village_drill",true);
-        tapestry.abilities.learn(id,"kick",{proficiency:65});
-        tapestry.progression.grant(id,55,"combat","harvest");
-        say(id,"Garrick shows you where to put your heel. You learn Kick and earn 55 experience. Try " + cmd("kick stoat") + " in the forest.");
-    } else { say(id,"Garrick winds the spring. 'Still got it.'"); }
+    if (tapestry.quests.isCompleted(id,prefix + "kick")) { say(id,"Garrick winds the spring. 'Still got it.'"); }
 });
 
 const archers = new Map();
@@ -70,18 +59,8 @@ tapestry.commands.register({
         if (round.hits === 2) {
             archers.delete(id);
             tapestry.world.sendToRoom(prefix+"field",actor.name + " hits two in a row! The children beat their heels against the fence.\r\n");
-            if (!tapestry.world.getProperty(id,"village_ribbon")) {
-                if (!tapestry.items.spawnToInventory(prefix+"ribbon",id)) { say(id,"Make room and shoot another pair for your ribbon."); return; }
-                tapestry.world.setProperty(id,"village_ribbon",true);
-                tapestry.progression.grant(id,75,"combat","harvest");
-                say(id,"You earn 75 experience and a red harvest ribbon. " + cmd("wear ribbon") + " for luck.");
-                if (tapestry.quests.isActive(id,prefix+"first-dance")) {
-                    tapestry.quests.recordMilestone(id,prefix+"first-dance","archery");
-                }
-                if (tapestry.quests.isActive(id,prefix+"first-dance")) {
-                    tapestry.quests.recordMilestone(id,prefix+"first-dance","archery");
-                }
-                syncFestival(id);
+            // The ribbon and its experience are the archery quest's reward: quests/festival/archery.
+            if (tapestry.quests.recordMilestone(id,prefix + "archery","ribbon")) {
                 if (tapestry.world.getProperty(id,"class") === "villager") {
                     say(id,"'That's your place in the first dance saved! Just need a trade now.' " + cmd("tradecraft") + ".");
                 } else { say(id,"From the green go south twice, then east. " + cmd("reel") + " on the Lantern Floor."); }
@@ -99,13 +78,20 @@ tapestry.commands.register({
     handler(actor) {
         const id = actor.entityId;
         if (actor.roomId !== prefix + "dance") { say(id,"The lantern floor is east of the Bent Spoon."); return; }
-        if (!tapestry.world.getProperty(id,"village_ribbon")) { say(id,"'Where's your ribbon?' Try " + cmd("shoot") + " at the archery field."); return; }
+        if (!tapestry.quests.isCompleted(id,prefix + "archery")) { say(id,"'Where's your ribbon?' Try " + cmd("shoot") + " at the archery field."); return; }
         const job = tapestry.world.getProperty(id,"class");
         if (!job || job === "villager") { say(id,"Settle your apprenticeship first. " + cmd("tradecraft") + " lists the offers."); return; }
+        if (tapestry.quests.isCompleted(id,prefix + "first-dance")) {
+            tapestry.world.sendToRoom(actor.roomId,actor.name + " steps onto the boards. The fiddler takes it from the top.\r\n");
+            say(id,"This time you know the steps.");
+            return;
+        }
+        // The reel is the last step of the first chapter: quests/main/first-dance.
+        if (!tapestry.quests.recordMilestone(id,prefix + "first-dance","reel")) {
+            say(id,"The fiddler waves you back. 'Not yet. Finish your harvest list.' " + cmd("quests") + ".");
+            return;
+        }
         tapestry.world.sendToRoom(actor.roomId,actor.name + " steps onto the boards. The fiddler takes it from the top.\r\n");
-        if (tapestry.world.getProperty(id,"village_dance")) { say(id,"This time you know the steps."); return; }
-        tapestry.world.setProperty(id,"village_dance",true);
-        syncFestival(id);
         const welcome = {fighter:"Garrick stamps on the boards. Your crooked nail holds.",hunter:"Lysa's hound steals the first sausage. You alone see where he goes.",scholar:"Merrin offers you a pencil to sign the village book."};
         say(id,welcome[job] + "\r\nYour little sister stands on your boots, exactly as she did last year.\r\n'You put my name down?'\r\n'Of course. You'd never have asked.'\r\n\r\nHalfway through the reel you see a light moving among the graves.\r\nWhen you look again, it's gone.\r\n\r\n<tw.heading>Harvest night   |   End of the village playtest</tw.heading>\r\nThe forest stays open. Greyback hunts beyond the windbreak.");
     }

@@ -2,7 +2,6 @@ id: 'tapestry-mud-threadwalker:practice-dummy'
 name: a spring-loaded practice dummy
 type: npc
 tags:
-  - counter_trainer
   - no_regen
 base_disposition: neutral
 behavior: stationary
@@ -23,6 +22,7 @@ stats:
 properties:
   mob_level: 1
   xp_value: 0
+  encounter: drill
   description: Garrick has wrapped a wooden hammer in old aprons. <tw.command>ATTACK DUMMY</tw.command> to try a real counter without taking damage.
   swell_early_whiff: 'The padded hammer taps your ribs. ''You moved on the wind-up,'' Garrick says. ''Wait for An opening!'''
   swell_window: threadwalker-counter

@@ -1,16 +1,15 @@
 import * as tapestry from "@tapestry/engine";
-import { prefix, cmd, say, accept } from "../classes.js";
+import { prefix, cmd, say } from "../classes.js";
 
-// The five errands live in quests/errands. Each one is a folder: the offer, the fetch,
-// the delivery and the reward are all in its quest.yaml, with no script behind them.
+// Errands live in quests/errands and apprenticeships in quests/trades. The words a
+// villager answers to (WORK, WHEEL, ACCEPT FIGHTER) are declared there, not here.
+// What is left is small talk.
 
-for (const who of ["father","garrick","lysa","merrin","pip","miller"]) {
+for (const who of ["merrin","miller"]) {
     tapestry.mobs.registerScript(prefix + who, {
         onSay(mob,player,text) {
             const id = player.entityId;
             const words = text.trim().toLowerCase();
-            const choice = /^accept (fighter|hunter|scholar)$/.exec(words);
-            if (choice) { accept(id,tapestry.world.getEntityRoomId(id),choice[1]); return; }
             if (who === "miller" && words === "work") {
                 say(id,"'Talk to Garrick at the smithy or your father at the barn.'");
             }

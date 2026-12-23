@@ -1,0 +1,18 @@
+id: scholar
+name: Apprentice to Merrin
+type: trade
+choice: apprenticeship
+giver: merrin
+abandonable: false
+offer:
+  say: accept scholar
+prereqs:
+  level: { combat: 5 }
+  quests_completed: [letter]
+  refuse: "Finish Merrin's work and reach level 5 first. <tw.command>SAY WORK</tw.command>."
+on_accept:
+  - class: scholar
+  - learn: { cure_light: 72, shield: 55 }
+  - tell:
+      - "Merrin turns his notebook over. Half the pages are blank. 'Start at this end. We'll meet in the middle.'"
+      - "<tw.gift>You are a Scholar.</tw.gift> Try <tw.command>CAST CURE LIGHT</tw.command>. <tw.command>TREE</tw.command> shows your training."

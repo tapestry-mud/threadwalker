@@ -1,0 +1,6 @@
+# The main quest line. Chapters are offered in order: the first on arrival, each next
+# one when the chapter before it is done. A chapter may lean on side quests. A side
+# quest never names a chapter.
+kind: line
+id: main
+chapters: [first-dance]

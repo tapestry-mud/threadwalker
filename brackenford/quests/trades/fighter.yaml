@@ -1,0 +1,50 @@
+id: fighter
+name: Apprentice to Garrick
+type: trade
+choice: apprenticeship
+giver: garrick
+abandonable: false
+offer:
+  say: accept fighter
+prereqs:
+  level: { combat: 5 }
+  quests_completed: [wheel]
+  refuse: "Finish Garrick's work and reach level 5 first. <tw.command>SAY WORK</tw.command>."
+on_accept:
+  - class: fighter
+  - learn: { bash: 72, parry: 55 }
+  - tell:
+      - "Garrick banks the fire and takes two ash swords down from the rafters."
+      - "'Right, Crooked Nail. Show me your guard.'"
+      - ""
+      - "<tw.gift>You are a Fighter.</tw.gift> Parry works automatically in combat. <tw.command>TREE</tw.command> shows your training."
+stages:
+  - id: guard
+    description: Garrick wants to see your guard. Counter the practice dummy east of the smithy.
+    tell:
+      - "His blade raps your knuckles twice. On the third pass he turns your wrist a fraction. His sword slides past your ear."
+      - "'That's a parry. Again.'"
+      - "By the time he stops calling the strokes, your hands can do it on their own."
+      - ""
+      - "'Now the dummy. Wait for the opening.' Go <tw.command>EAST</tw.command> and <tw.command>ATTACK DUMMY</tw.command>."
+    objectives:
+      - id: counter
+        type: drill
+        npc: practice-dummy
+        description: Land a clean counter on the practice dummy. EAST of the smithy, ATTACK DUMMY.
+  - id: shoulder
+    description: Garrick wants your shoulder behind it. Use BASH in a real fight.
+    tell:
+      - "He straps a leather pad to his chest. 'Now step in. Drive through me with your shoulder.'"
+      - "Your first bash barely stirs him. The second sends him backwards into the coal bin."
+      - "For a long moment all you can see is his boots. Then you hear him laughing."
+      - ""
+      - "'Back out to the fields with you, Crooked Nail. There's a lean wolf after the lambs up at the Windbreak. Give it that second one.'"
+      - "From the smithy, go <tw.command>WEST</tw.command> once, then <tw.command>NORTH</tw.command> five times. Try <tw.command>BASH WOLF</tw.command>."
+    objectives:
+      - id: bash
+        type: use
+        ability: bash
+        description: Land a BASH in a real fight. The wolf at the Windbreak will do.
+rewards:
+  tell: "That one landed the way Garrick showed you."

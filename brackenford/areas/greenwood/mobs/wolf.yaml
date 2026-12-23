@@ -25,3 +25,5 @@ properties:
   description: There is a snare mark around its neck.
   damage_dice: 1d6+1
   combat_name: bite
+equipment:
+  - 'tapestry-mud-threadwalker:pelt'

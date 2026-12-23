@@ -13,7 +13,7 @@ tapestry.combat.registerWindow("threadwalker-counter", ctx => {
     if (verb !== ctx.swell.requiredCounter) { return {outcome:"WHIFFED", narrationKey:"whiffed"}; }
     const result = {outcome:"COUNTERED", narrationKey:"countered"};
     const foe = ctx.target.id;
-    if (tapestry.world.hasTag(foe,"counter_trainer")) { return result; }
+    if (tapestry.world.getProperty(foe,"encounter") === "drill") { return result; }
     const style = answers[tapestry.world.getProperty(ctx.actor.id,"class")] || answers.villager;
     const damage = Math.floor(tapestry.stats.get(foe).maxHp * tapestry.world.getProperty(foe,"swell_chunk_pct") / 100);
     result.narration = style[verb === "sidestep" ? 0 : 1] + " Your counter " +

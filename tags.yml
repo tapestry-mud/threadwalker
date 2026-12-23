@@ -6,6 +6,3 @@ tags:
   hub_portal:
     description: "A fixture that walks the player from the hub into the corridor, landing at their frontier"
     applies_to: [item]
-  counter_trainer:
-    description: "A nonlethal sparring target that resets after one swell"
-    applies_to: [npc]

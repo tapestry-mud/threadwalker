@@ -1,8 +1,9 @@
 import * as tapestry from "@tapestry/engine";
 
-tapestry.events.on("combat.practice.finished", function (evt) {
-    if (tapestry.world.getProperty(evt.sourceEntityId, "template_id") !== "tapestry-mud-threadwalker:practice-dummy") { return; }
-    var id = evt.targetEntityId;
+// The player is the source of a finished drill. The partner is the target.
+tapestry.events.on("combat.drill.finished", function (evt) {
+    if (evt.data.templateId !== "tapestry-mud-threadwalker:practice-dummy") { return; }
+    var id = evt.sourceEntityId;
     if (evt.data.success) {
         var kick = tapestry.abilities.getProficiency(id, "kick");
         if (kick > 0 && kick < 60) {

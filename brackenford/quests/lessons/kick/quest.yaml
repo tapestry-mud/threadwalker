@@ -1,0 +1,17 @@
+id: kick
+name: Right on the Beat
+type: lesson
+offer:
+  enter: yard
+stages:
+  - id: counter
+    description: ATTACK DUMMY and wait for the opening. Then type the counter Garrick calls.
+    objectives:
+      - id: clean
+        type: drill
+        npc: practice-dummy
+        description: Land one clean counter on the practice dummy. ATTACK DUMMY.
+rewards:
+  tell: "Garrick shows you where to put your heel. You learn Kick. Try <tw.command>KICK STOAT</tw.command> in the forest."
+  abilities: { kick: 65 }
+  xp: { combat: 55 }
