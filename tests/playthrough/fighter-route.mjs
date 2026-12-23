@@ -88,7 +88,9 @@ await step("SAY ACCEPT FIGHTER makes a Fighter and starts the lesson", async () 
     hero.send("say accept fighter");
     await hero.settle(500);
     const quests = await hero.ask("quests");
-    if (!/Land one clean counter/.test(quests)) { throw new Error("The trade lesson is missing:\n" + quests); }
+    if (!/Apprentice to Garrick[\s\S]*?clean counter/i.test(quests)) {
+        throw new Error("The trade lesson is missing:\n" + quests);
+    }
 });
 
 await step("a second trade is closed once one is taken", async () => {
