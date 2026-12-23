@@ -17,6 +17,13 @@ import { Player, sleep } from "./telnet.mjs";
 
 export { sleep };
 
+// A finished quest is announced in a panel: the title, then "Quest Complete" on the same
+// row. Match the two in either order so a change of frame does not break a route.
+export function questDone(title) {
+    const name = title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(name + "[\\s|]*Quest Complete|Quest Complete[\\s\\S]*" + name);
+}
+
 export async function openRoute(prefix) {
     const port = Number(process.argv[2] || 40991);
     const adminName = process.argv[3] || "Overseer";

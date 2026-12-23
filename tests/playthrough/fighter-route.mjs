@@ -6,7 +6,7 @@
 //
 // Start the village first. Brackenford's Stage.ps1 takes -Dest and -TelnetPort for a
 // private copy, and the admin block in that copy's server.yaml seeds the admin.
-import { openRoute, sleep } from "./route.mjs";
+import { openRoute, questDone, sleep } from "./route.mjs";
 
 const { hero, step, walk, arrive, levelTo, done } = await openRoute("Nail");
 
@@ -41,7 +41,7 @@ await step("the miller hands over the hoop on SAY WHEEL", async () => {
 
 await step("giving the hoop to Garrick pays the sword, gold and experience", async () => {
     await walk("e", "e", "e");
-    await hero.say("give hoop to garrick", /Quest Complete.*A Crooked Nail/s);
+    await hero.say("give hoop to garrick", questDone("A Crooked Nail"));
     if (!/105 XP/.test(hero.recent)) { throw new Error("The errand did not report 105 experience."); }
     const pack = await hero.ask("inventory");
     if (!/sword/i.test(pack)) { throw new Error("No sword in the pack:\n" + pack); }
@@ -68,7 +68,7 @@ await step("two hits in a row at the archery field win the ribbon", async () => 
         await sleep(350);
         if (/red harvest ribbon/.test(hero.recent)) { break; }
     }
-    await hero.expect(/Quest Complete.*The Red Crow/s, { what: "the archery quest completing" });
+    await hero.expect(questDone("The Red Crow"), { what: "the archery quest completing" });
     const quests = await hero.ask("quests");
     if (!/A Place in the First Dance/.test(quests)) { throw new Error("The main chapter is missing after archery:\n" + quests); }
 });
@@ -141,7 +141,7 @@ await step("the lesson's first stage is a clean counter on the dummy", async () 
 await step("a BASH on the wolf finishes the lesson, and the kill drops the pelt", async () => {
     await walk("w", "w", "n", "n", "n", "n", "n");
     const fight = await fightWolf();
-    if (!/Quest Complete.*Apprentice to Garrick/s.test(fight)) { throw new Error("The lesson did not complete on BASH:\n" + fight.slice(-2500)); }
+    if (!questDone("Apprentice to Garrick").test(fight)) { throw new Error("The lesson did not complete on BASH:\n" + fight.slice(-2500)); }
     await hero.settle(800);
     await hero.say("get pelt from corpse", /You get/i);
     const quests = await hero.ask("quests");
@@ -160,7 +160,7 @@ await step("selling the pelt on Market Row finishes the harvest list", async () 
 
 await step("REEL on the Lantern Floor completes the first chapter", async () => {
     await walk("s", "e");
-    await hero.say("reel", /Quest Complete.*A Place in the First Dance/s);
+    await hero.say("reel", questDone("A Place in the First Dance"));
     if (!/You put my name down/.test(hero.recent)) { throw new Error("The reel scene is missing."); }
     const quests = await hero.ask("quests");
     if (!/The Lamp Under the Flowers/.test(quests) || /First Dance/.test(quests)) { throw new Error("The main line did not advance to the lamp:\n" + quests); }

@@ -5,7 +5,7 @@
 //   PLAY_AS=<name it printed> node tests/playthrough/return-route.mjs 40991
 //
 // The first run also quits and logs back in without a restart.
-import { openRoute } from "./route.mjs";
+import { openRoute, questDone } from "./route.mjs";
 
 const returning = Boolean(process.env.PLAY_AS);
 const { hero, name, step, walk, arrive, comeBack, done } = await openRoute("Wren");
@@ -53,7 +53,7 @@ await step("after a restart the character still holds the errand and the hoop", 
 
 await step("the errand still pays out after the restart", async () => {
     await walk("e", "e", "e");
-    await hero.say("give hoop to garrick", /Quest Complete.*A Crooked Nail/s);
+    await hero.say("give hoop to garrick", questDone("A Crooked Nail"));
     if (!/105 XP/.test(hero.recent)) { throw new Error("The reward is wrong after a restart:\n" + hero.recent); }
     const after = await hero.ask("say work");
     if (/New Quest/.test(after)) { throw new Error("The finished errand was offered again:\n" + after); }

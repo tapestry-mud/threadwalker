@@ -3,12 +3,12 @@
 // so this is the check that offers, fetch verbs, deliveries and rewards work as written.
 //
 //   node tests/playthrough/errands-route.mjs [port] [adminName] [adminPassword]
-import { openRoute } from "./route.mjs";
+import { openRoute, questDone } from "./route.mjs";
 
 const { hero, step, walk, arrive, levelTo, done } = await openRoute("Burr");
 
 async function expectQuestDone(title, reward) {
-    await hero.expect(new RegExp("Quest Complete.*" + title, "s"), { what: title + " completing" });
+    await hero.expect(questDone(title), { what: title + " completing" });
     if (!reward.test(hero.recent)) { throw new Error(title + " did not pay " + reward + ":\n" + hero.recent); }
 }
 
