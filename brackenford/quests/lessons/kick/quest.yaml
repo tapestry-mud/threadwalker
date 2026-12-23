@@ -1,6 +1,8 @@
 id: kick
 name: Right on the Beat
 type: lesson
+# Starts by walking in, so there is nothing to gain by dropping it.
+abandonable: false
 offer:
   enter: yard
 stages:

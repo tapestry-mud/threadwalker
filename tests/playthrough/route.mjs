@@ -22,7 +22,8 @@ export async function openRoute(prefix) {
     const adminName = process.argv[3] || "Overseer";
     const adminPassword = process.argv[4] || "overseer-local-1";
     const verbose = process.env.PLAY_VERBOSE === "1";
-    const name = prefix + Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 6);
+    // PLAY_AS=<name> plays an existing character made by an earlier run.
+    const name = process.env.PLAY_AS || prefix + Math.random().toString(36).replace(/[^a-z]/g, "").slice(0, 6);
 
     const hero = new Player({ port, log: text => { if (verbose) { process.stdout.write(text); } } });
     const admin = new Player({ port });
@@ -66,6 +67,15 @@ export async function openRoute(prefix) {
         await hero.settle(600);
     }
 
+    // An existing character coming back: name, then password.
+    async function comeBack() {
+        await hero.expect(/Speak your name/);
+        await hero.say(name, /assword/i);
+        hero.send("playthrough-1");
+        await hero.expect(/\[Exits:/, { timeout: 20000, what: "the room after logging in" });
+        await hero.settle(800);
+    }
+
     // The one thing the admin is for: experience, so a route does not grind to level 5.
     async function levelTo(level) {
         if (!adminIn) {
@@ -92,5 +102,5 @@ export async function openRoute(prefix) {
 
     await hero.connect();
     await admin.connect();
-    return { hero, name, step, walk, arrive, levelTo, done };
+    return { hero, name, step, walk, arrive, comeBack, levelTo, done };
 }

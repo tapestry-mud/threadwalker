@@ -7,15 +7,3 @@ properties:
     description: "Returned to the village green"
     type: bool
     applies_to: [player]
-  village_drill:
-    description: "Practiced at the yard"
-    type: bool
-    applies_to: [player]
-  village_ribbon:
-    description: "Won the archery ribbon"
-    type: bool
-    applies_to: [player]
-  village_dance:
-    description: "Lit the harvest lanterns"
-    type: bool
-    applies_to: [player]

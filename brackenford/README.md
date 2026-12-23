@@ -31,10 +31,13 @@ Every quest is a folder or file under quests. The file says who offers it and on
 
 The engine reads these at boot and refuses to start if a quest names something that does not exist. The message lists the file and what it needed. Scripts are left with what is not a quest: the SHOOT and REEL games, the map, the welcome and TRADECRAFT.
 
-Two telnet routes play the village the way a player would, against a running copy. Run them after any quest edit.
+Telnet routes play the village the way a player would, against a running copy. Run them after any quest edit. The third checks that a quest log survives quitting and a restart, and prints how to run its second half.
 
     node tests/playthrough/fighter-route.mjs 40991
     node tests/playthrough/errands-route.mjs 40991
+    node tests/playthrough/return-route.mjs 40991
+
+quests/README.md is the reference for writing a quest file.
 
 They need an admin in that copy's server.yaml to skip the level 5 grind. The header of tests/playthrough/route.mjs says how.
 

@@ -1,6 +1,8 @@
 id: archery
 name: The Red Crow
 type: festival
+# Starts by walking in, so there is nothing to gain by dropping it.
+abandonable: false
 offer:
   enter: field
 stages:

@@ -56,8 +56,10 @@ await step("RUB STONE at the cemetery, and Merrin pays for the rubbing", async (
 await step("PICK APPLES at the orchard, and Pip pays eighteen gold", async () => {
     await walk("s", "s");
     await hero.say("say work", /New Quest: Sharp Enough/);
-    await walk("n", "w");
-    await hero.say("pick apples", /You pack the apples/);
+    // Typed as one chained line, the way a player who knows the route would.
+    await walk("n");
+    await hero.say("w;pick apples", /You pack the apples/);
+    await hero.settle(300);
     await walk("e", "s");
     hero.send("give apples to pip");
     await expectQuestDone("Sharp Enough", /18 gold/);
