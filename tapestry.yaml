@@ -1,13 +1,10 @@
 name: threadwalker
-# Engine version pin - 0.1.56 raises the rest/sleep recovery multipliers to
-# 4x/6x. Recovery downtime is dead time: at 2x/3x a level-1 player needed about
-# twice as long asleep as the boss engagement that emptied them had lasted, and
-# the gap between resting and sleeping was itself the difference between a
-# winnable boss fight and a stalled one. 0.1.55 carried writeItemTemplate's
-# modifiers pass-through (gear-carries-HP) and AttemptFlee's no_wander respect
-# (closes S2-13). Docker mode pulls this exact tag.
+# Engine version pin. 0.2.0 carries the quest line (quests as files, checks and
+# effects, kill credit, loot) and contextual interactions (a quest's verbs exist only
+# where they apply). Brackenford needs both. Docker mode pulls this exact tag, so
+# this game does not follow the stable channel.
 engine:
-  version: "0.1.56"
+  version: "0.2.0"
   channel: stable
   mode: docker
   image: ghcr.io/tapestry-mud/tapestry
@@ -24,17 +21,14 @@ engine:
   # and TAPESTRY_ADMIN_PASSWORD. `tapestry start` injects it as `docker run --env-file`,
   # so deploys stop dropping the LLM key and the admin seed password stays out of the repo.
   env_file: /home/deploy/.threadwalker-secrets.env
-# Pack floors - the versions that ship this patch lane's work (core 0.1.28,
-# oracle 0.9.1, the latter including the same-day armor.ac sign hotfix). The
-# self-pin tracks pack.yaml's own version (0.3.1) and MUST stay in sync with
-# it (two fields, same package).
+# The self-pin tracks pack.yaml's own version and MUST stay in sync with it (two
+# fields, same package). Brackenford runs on core alone: no oracle.
 # EXACT versions the droplet installs. This is NOT the same list as pack.yaml's
 # `dependencies:`, which carries compatibility FLOORS for the published pack.
 # Only this block drives `tapestry update` on the server, so bumping pack.yaml
 # alone publishes a new pack that the droplet then declines to install - it
 # reports "up to date" against these pins and exits 0.
 dependencies:
-  '@tapestry-mud/threadwalker': '0.3.3'
-  '@tapestry/core': '0.1.28'
-  '@tapestry/oracle': '0.9.2'
+  '@tapestry-mud/threadwalker': '0.4.0'
+  '@tapestry/core': '0.2.0'
 validation: strict
