@@ -1,0 +1,33 @@
+id: letter
+name: Three Letters
+giver: merrin
+offer:
+  say: work
+  tell: "'Someone's been leaving flowers on an unmarked grave. I'd like to know who they're for.'"
+  after: "'That's enough work. Save your feet for the dance.'"
+stages:
+  - id: errand
+    description: From the green go north, east twice. READ MARKER and RUB STONE.
+    hint: 'From the green go north, east twice. At the cemetery RUB STONE. GIVE RUBBING TO MERRIN.'
+    objectives:
+      - id: rubbing
+        type: act
+        verb: rub stone
+        room: graves
+        if: { lacks_item: rubbing }
+        do:
+          - give_item: rubbing
+          - tell: "You pack the rubbing. <tw.command>GIVE RUBBING TO MERRIN</tw.command>."
+        description: RUB STONE at the cemetery.
+      - id: home
+        type: deliver
+        npc: merrin
+        target: rubbing
+        description: GIVE RUBBING TO MERRIN
+rewards:
+  tell:
+    - "'Just the last three letters.' Merrin opens a drawer full of older rubbings. 'That's one more than last year.' He slips you a slate charm. <tw.command>WEAR CHARM</tw.command>."
+    - "'There's a place here for you at level 5.' <tw.command>SAY ACCEPT SCHOLAR</tw.command> here chooses Scholar permanently for this playtest."
+  gold: 5
+  items: [charm]
+  xp: { combat: 90 }

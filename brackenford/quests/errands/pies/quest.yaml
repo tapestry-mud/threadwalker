@@ -1,0 +1,31 @@
+id: pies
+name: Sharp Enough
+giver: pip
+offer:
+  say: work
+  tell: "'Your mother bet me I couldn't make a pie with those apples. We're going halves.'"
+  after: "'That's enough work. Save your feet for the dance.'"
+stages:
+  - id: errand
+    description: North then west from the inn. PICK APPLES.
+    hint: North then west from the inn. PICK APPLES. Return and GIVE APPLES TO PIP.
+    objectives:
+      - id: apples
+        type: act
+        verb: pick apples
+        room: orchard
+        if: { lacks_item: apples }
+        do:
+          - give_item: apples
+          - tell: "You pack the apples. <tw.command>GIVE APPLES TO PIP</tw.command>."
+        description: PICK APPLES at the orchard.
+      - id: home
+        type: deliver
+        npc: pip
+        target: apples
+        description: GIVE APPLES TO PIP
+rewards:
+  tell:
+    - "Pip takes a bite. One eye closes. 'Good. Won't need the lemons.' Your share is eighteen gold."
+  gold: 18
+  xp: { combat: 80 }

@@ -18,8 +18,9 @@ stats:
 properties:
   mob_level: 1
   description: "Her left hand is stained the exact shade of the red hand on her cart."
-  shop_buys:
-    - "tapestry-mud-threadwalker:pelt"
+# Wanted: Pella buys only pelts. No engine or core property reads a buy list yet,
+# and an undeclared property stops a strict boot, so the list is parked here.
+#   shop_buys: [pelt]
 shop_sells:
   - "tapestry-mud-threadwalker:red-draught"
   - "tapestry-mud-threadwalker:winter-cloak"

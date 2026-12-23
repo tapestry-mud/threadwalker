@@ -1,0 +1,26 @@
+id: grain
+name: A Father's Favor
+giver: father
+offer:
+  say: work
+  tell: "'I can manage it.' He tries. 'All right, maybe just this once.'"
+  after: "Your father nudges your shoulder. 'Go on. I'll finish the fence.'"
+on_accept:
+  - give_item: sack
+  - tell: You hoist the barley onto your shoulder.
+stages:
+  - id: errand
+    description: Take the sack north twice to the watermill.
+    hint: Take the sack north twice to the watermill. GIVE SACK TO MILLER.
+    objectives:
+      - id: home
+        type: deliver
+        npc: miller
+        target: sack
+        description: GIVE SACK TO MILLER
+rewards:
+  tell:
+    - "The miller sets a pair of boots on the scales. 'Tell your dad I made good on our bet.' <tw.command>WEAR BOOTS</tw.command>."
+  gold: 5
+  items: [boots]
+  xp: { combat: 85 }
