@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:hush-attic'
-area: tw-hush
-name: The Silver Loft
-description: Through a slit in the boards you see the Echo practicing your gestures. It is getting quicker. A broken skylight lies to the south.
-exits:
-  east: 'tapestry-mud-threadwalker:hush-stair'
-  south: 'tapestry-mud-threadwalker:hush-glass'
-properties:
-  terrain: indoors

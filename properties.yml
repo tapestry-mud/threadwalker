@@ -1,82 +1,21 @@
 properties:
-  platform_key_claimed:
-    description: "Nell handed this traveler the toothless key after The Missing Street"
+  village_map_given:
+    description: Received the childhood drawing
     type: bool
     applies_to: [player]
-  selvedge_chapters:
-    description: "Comma-separated stable chapter keys for recovered street memories"
-    type: string
-    applies_to: [player]
-  academy_tips:
-    description: "Explicit preference for periodic tips. Unset follows graduation."
+  village_map_opened:
+    description: Already seen the note on the childhood drawing
     type: bool
     applies_to: [player]
-  academy_tip_index:
-    description: "Next tip in the character's rotation"
-    type: int
+  minimap_hide_legend:
+    description: Hide the compass and legend beside the minimap
+    type: bool
     applies_to: [player]
   selvedge_minimap:
-    description: "Show a local ASCII diagram following room descriptions"
+    description: Show nearby rooms on look
     type: bool
     applies_to: [player]
-  quest_grant:
-    description: "Quest ID granted when player enters this room"
-    type: string
-    applies_to: [room]
-  weaver_opener_seen:
-    description: >-
-      True once the Weaver first-login opener cutscene has fully completed
-      (naturally or via skip) for this player. Registered so player-save
-      hygiene does not drop it -- an unset/false value means the opener
-      still needs to play on the player's next connect (character.created
-      or player.login), which also covers a disconnect mid-cutscene: the
-      flag is set in onComplete, never at cutscene start, so an interrupted
-      opener replays from the top on the very next login instead of
-      stranding the player with no path into the game.
+  village_welcome:
+    description: "Returned to the village green"
     type: bool
     applies_to: [player]
-
-  # Thread-portal wiring surface (spec 4.2). Carried on any item tagged thread_portal
-  # or hub_portal in areas/corridor/items/ - these properties ARE the wiring, not
-  # decoration, so a portal's fields fully describe how it mints or where it lands.
-  portal_kind:
-    description: "Which kind of portal this fixture is: hub (walks the player from the corridor back to the hub) or thread (walks the player into a thread run)"
-    type: string
-    applies_to: [item]
-  band_min:
-    description: "The minimum level this portal's normal run mints at, regardless of who walks in"
-    type: int
-    applies_to: [item]
-  band_max:
-    description: "The maximum level this portal's normal run mints at"
-    type: int
-    applies_to: [item]
-  unraveling_boost:
-    description: "Levels added on top of the normal band when this portal's Unraveling variant mints"
-    type: int
-    applies_to: [item]
-  thread_template_id:
-    description: "Oracle thread to start, separate from the fixture's own template_id"
-    type: string
-    applies_to: [item]
-  grants_ability:
-    description: "Ability learned by reading this manual"
-    type: string
-    applies_to: [item]
-  grants_proficiency:
-    description: "Initial proficiency granted by the manual"
-    type: int
-    applies_to: [item]
-
-  study_gain:
-    description: "Base proficiency points on further study"
-    type: int
-    applies_to: [item]
-  study_bonus_skill:
-    description: "Additional technique in an annotated edition"
-    type: string
-    applies_to: [item]
-  field_study:
-    description: "Allows mastery through use with Wisdom-based initial study"
-    type: bool
-    applies_to: [item]

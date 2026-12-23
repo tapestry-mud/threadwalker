@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:watch-silk'
-area: tw-watch
-name: The Tail of the Kite
-description: 'The silk sags under your weight. On the cloud below, the shadow of the fort closes its beak over a shadow city.'
-exits:
-  west: 'tapestry-mud-threadwalker:watch-relay'
-  east: 'tapestry-mud-threadwalker:watch-nest'
-properties:
-  terrain: indoors

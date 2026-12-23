@@ -1,16 +1,11 @@
 id: map
-title: Finding your way
-category: movement
+title: Walking directions
 role: player
-brief: Hear the exits and their destinations.
+category: world
+brief: Find a landmark or ask for directions by name.
 body: |
-  Type <tw.command>MAP</tw.command> for a list of adjacent rooms. In Selvedge, it gives
-  walking directions to shops, the Academy and Tapestry Hall. In The Last Shift, it
-  gives routes to the entrance, the shift bell and the cutting room.
-  Each route starts in your current room.
-
-  <tw.command>MAP LOCAL</tw.command> draws the current floor within three steps, including
-  unexplored rooms. North is at the top. The star marks your position.
-  <tw.command>MAP ON</tw.command> shows the diagram below each room description.
-  <tw.command>MAP OFF</tw.command> hides it. The setting is saved per character.
-see_also: [minimap, enter, exits]
+  <tw.command>MAP</tw.command> groups landmarks by district. Every route starts where you stand.
+  2N E means north twice, then east. Follow one exit at a time.
+  <tw.command>MAP SMITHY</tw.command>, <tw.command>MAP PELLA</tw.command> or <tw.command>MAP FERRY ARCH</tw.command> gives one route in words.
+  <tw.command>MAP FULL</tw.command> spells out all the routes.
+  <tw.command>MAP LOCAL</tw.command> draws nearby paths. <tw.command>MINIMAP</tw.command> toggles the drawing under room descriptions.

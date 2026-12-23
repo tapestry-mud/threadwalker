@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:watch-relay'
-area: tw-watch
-name: The Copper Vane
-description: From here the whole fort looks like a paper bird. A white cord changes the angle of its tail.
-exits:
-  south: 'tapestry-mud-threadwalker:watch-side'
-  east: 'tapestry-mud-threadwalker:watch-silk'
-properties:
-  terrain: indoors

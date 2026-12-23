@@ -5,15 +5,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this is
 
 Threadwalker is a Tapestry-native MUD content pack (`type: world`), public reference game and
-showcase for the Tapestry engine. It ships as an **empty, deployable shell**: no game content yet,
-just `pack.yaml` + the deploy/CI skeleton. The npm package exists only to run Jest; the Tapestry
+showcase for the Tapestry engine. The world at the repository root is **Brackenford** (0.4.0 on):
+the village, its errands, lessons, trades and main quest line, on `@tapestry/core` alone. The npm package exists only to run Jest; the Tapestry
 registry publish happens through `tapestry publish`, not `npm publish` (the npm package is marked
 private to block that).
 
-Game content (hub rooms, the Weaver opener, week-one mint, pack capabilities) is authored into
-this repo separately -- see the game-hub-threads plan. Until then, `areas/`, `quests/`, `scripts/`,
-and `help/` are legitimately empty; the pack's zero rooms still strict-boot because
-`@tapestry/core` ships its own default spawn room (`tapestry-core:recall`).
+The earlier hub-and-threads world (The Last Shift, the hub, the oracle threads) was retired
+on 2026-12-23. Its last release is 0.3.3: git tag `last-shift-0.3.3`, and the registry keeps
+that version. Unreleased work on it is at tag `last-shift-hunts-unreleased`. `playtest/` holds
+the local staging and launch scripts; it is not part of the world.
 
 ## Commands
 

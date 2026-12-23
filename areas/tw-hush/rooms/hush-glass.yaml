@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:hush-glass'
-area: tw-hush
-name: A Pane of Sky
-description: An old tram ticket has been propping the skylight open. On the back a child has scrawled four little strokes.
-exits:
-  north: 'tapestry-mud-threadwalker:hush-attic'
-  down: 'tapestry-mud-threadwalker:hush-lair'
-properties:
-  terrain: indoors

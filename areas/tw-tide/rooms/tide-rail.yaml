@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:tide-rail'
-area: tw-tide
-name: Above the Waterline
-description: 'Perched on a narrow rail, you can see every carriage. Down below, a ballast hound tears at the coupling. Vessa has her back to the roof hatch to the north.'
-exits:
-  down: 'tapestry-mud-threadwalker:tide-hatch'
-  north: 'tapestry-mud-threadwalker:tide-wire'
-properties:
-  terrain: indoors

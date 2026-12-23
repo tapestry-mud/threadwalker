@@ -1,8 +1,0 @@
-id: 'tapestry-mud-threadwalker:ink-relay'
-area: tw-ink
-name: The Proof Press
-description: A single white cord holds back the counterweight. One pull will make the type jump in the frame.
-exits:
-  north: 'tapestry-mud-threadwalker:ink-side'
-properties:
-  terrain: indoors

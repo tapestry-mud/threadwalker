@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:watch-trail3'
-area: tw-watch
-name: The Dead Letter Net
-description: The net is heavy with undelivered birds. Every note begins Dear Dad. Each one ends with a different place to hide.
-exits:
-  north: 'tapestry-mud-threadwalker:watch-trail2'
-  west: 'tapestry-mud-threadwalker:watch-arsenal'
-properties:
-  terrain: indoors

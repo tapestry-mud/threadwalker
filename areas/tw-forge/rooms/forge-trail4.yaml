@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:forge-trail4'
-area: tw-forge
-name: A Bench for Two
-description: Someone has drawn plans for a tram with windows wide enough for a stretcher. Two mugs share a single tea bag.
-exits:
-  west: 'tapestry-mud-threadwalker:forge-trail3'
-  south: 'tapestry-mud-threadwalker:forge-arsenal'
-properties:
-  terrain: indoors

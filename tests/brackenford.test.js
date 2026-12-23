@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const yaml = require("js-yaml");
-const base = path.join(__dirname, "../brackenford");
+const base = path.join(__dirname, "..");
 const prefix = "tapestry-mud-threadwalker:";
 const read = name => fs.readFileSync(path.join(base, name), "utf8");
 const doc = name => yaml.safeLoad(read(name));

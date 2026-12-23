@@ -1,4 +1,0 @@
-oracle_table:
-  kind: boss
-  entries:
-    - { w: 10, id: "cutter", name: "the cutter", desc: "An empty coat works the shears. A strand from the collar runs into your hand.", balance_ref: "boss" }

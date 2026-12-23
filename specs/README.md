@@ -12,7 +12,7 @@ plan; each capability gets a spec here as it ships.
 
 | Capability | File | Last Updated |
 |------------|------|--------------|
-| Threadwalker World | [threadwalker-world.md](threadwalker-world.md) | 2026-08-02 |
+| Threadwalker World | [threadwalker-world.md](threadwalker-world.md) | 2026-12-23 |
 
 <!-- spec-lint:start -->
 Mode: lenient

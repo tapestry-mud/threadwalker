@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:ink-trail3'
-area: tw-ink
-name: A Room of Pens
-description: Hundreds of pens scratch in time. Your fingers ache.
-exits:
-  north: 'tapestry-mud-threadwalker:ink-trail2'
-  west: 'tapestry-mud-threadwalker:ink-trail4'
-properties:
-  terrain: indoors

@@ -1,9 +1,0 @@
-id: "tapestry-mud-threadwalker:observatory"
-area: hub
-name: "The Observatory"
-description: "Benches rise in rings around a brass basin. A thousand thumbprints cloud the glass over it. A cleaner works her way along the front row, fishing coins and crumpled betting slips out of the gaps between the seats."
-tags: [safe]
-exits:
-  down: "tapestry-mud-threadwalker:hub-trophy-nook"
-properties:
-  terrain: indoors

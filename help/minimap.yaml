@@ -1,13 +1,10 @@
 id: minimap
-title: Automatic room maps
-category: movement
+title: Village diagram
 role: player
-brief: Toggle a local diagram below room descriptions.
+category: world
+brief: Village diagram in Brackenford.
 body: |
-  <tw.command>MINIMAP</tw.command> switches the map on or off for this character.
-  <tw.command>MINIMAP ON</tw.command> and <tw.command>MINIMAP OFF</tw.command> set it explicitly.
-  It starts off. It also works with brief room descriptions.
-
-  North is at the top. The star marks your position. Use <tw.command>MAP</tw.command>
-  for written directions or <tw.command>MAP LOCAL</tw.command> for a diagram and key.
-see_also: [map, brief]
+  <tw.command>MINIMAP ON</tw.command> shows nearby rooms. <tw.command>MINIMAP OFF</tw.command> hides the diagram.
+  <tw.command>MINIMAP LEGEND</tw.command> toggles the compass and key. You can also use
+  <tw.command>MINIMAP LEGEND ON</tw.command> or <tw.command>MINIMAP LEGEND OFF</tw.command>.
+  <tw.command>MAP LOCAL</tw.command> draws the map once. <tw.command>MAP</tw.command> gives spoken directions.

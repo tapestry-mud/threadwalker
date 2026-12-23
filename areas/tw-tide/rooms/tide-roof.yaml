@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:tide-roof'
-area: tw-tide
-name: Roof of Carriage Nine
-description: 'The inspector has left a hatch open. On the other side of the glass, Vessa makes a last circuit of the seats.'
-exits:
-  south: 'tapestry-mud-threadwalker:tide-cable'
-  down: 'tapestry-mud-threadwalker:tide-lair'
-properties:
-  terrain: indoors

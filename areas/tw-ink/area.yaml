@@ -1,9 +1,0 @@
-area:
-  id: tw-ink
-  name: The House of Names
-  level_range:
-    - 29
-    - 35
-  reset_interval: 1200
-  occupied_modifier: 1
-  flags: []

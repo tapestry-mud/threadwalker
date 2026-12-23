@@ -1,9 +1,13 @@
 ---
 capability: threadwalker-world
-last-updated: 2026-08-02
+last-updated: 2026-12-23
 ---
 
 # Threadwalker World
+
+> **Retired 2026-12-23.** This describes the hub-and-threads world, last released as 0.3.3
+> (git tag `last-shift-0.3.3`). The game at the repository root is now Brackenford. See
+> `changes/2026-12-23-brackenford-promotion.md`. A spec for Brackenford is owed.
 
 ## Overview
 
@@ -72,6 +76,7 @@ YAML; the behavior below is what the scripts do.
 
 ## Change Log
 
+- 2026-12-23 [brackenford-promotion](changes/2026-12-23-brackenford-promotion.md) - this world was retired; Brackenford took the repository root at 0.4.0
 - 2026-08-02 [spawn-in-the-hub](changes/2026-08-02-spawn-in-the-hub.md) - `game.spawn_room` places a fresh character in the Waystone Hall directly, so the core Nexus and its engine-builder copy are never player-visible and the opener's teleport stops being the only route into the game
 - 2026-07-27 [swell-name-substitution](changes/2026-07-27-swell-name-substitution.md) - the week-one ward hook substitutes the boss's live name into its swell tell-lines and narration instead of a hardcoded "the guardian" placeholder
 - 2026-07-25 [hub-threads-v1](changes/2026-07-25-hub-threads-v1.md) - the v1 world: hub, the school (designed loss + unlock), week one (The Fraying Vault) + the ward gate, and the Weaver first-login opener with hub recall wiring

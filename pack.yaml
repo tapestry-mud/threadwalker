@@ -1,51 +1,27 @@
-# 0.2.2 was the Hub and Threads v1 release (Tasks 1-17 plus the two ship-validate
-# fixes: recall honors recall_room_id, startRun refuses a nested run). 0.3.0 is
-# the threadwalker patch lane: gear-carries-HP end to end, the level dial
-# defaults/explains/warns, the boss room is tagged no_wander on spawn (closes
-# S2-13), the Lane 2/3 UX sweep, and the lesson death-sequence ordering fix.
-# 0.3.1 is a same-day hotfix: oracle 0.9.0 shipped armor.ac with an inverted
-# sign, making every minted/starter-kit armor piece lower the wearer's AC
-# instead of raising it - caught live during Travis's own first playtest.
+# 0.4.0 is Brackenford: the village, its errands, lessons, trades and main quest line.
+# It replaced the hub-and-threads world, whose last release is 0.3.3 (git tag
+# last-shift-0.3.3; the registry keeps that version).
 # The version bump must be the tip commit (publish.yml compares HEAD~1 vs HEAD
-# pack.yaml) or publish + deploy skip.
+# pack.yaml) or publish and deploy skip.
 name: "@tapestry-mud/threadwalker"
 version: "0.3.3"
-type: "world"
-display_name: "Threadwalker"
-description: "Follow the missing Weaver through the Tapestry, beginning with The Last Shift."
-author: "Travis Haley"
-license: "MIT"
-
-# Engine floor. >=0.1.55 is the release that carries writeItemTemplate's
-# modifiers pass-through (gear-carries-HP) and AttemptFlee's no_wander
-# respect (closes S2-13), both cut at ship of this patch lane. 0.1.56 raises
-# the rest/sleep recovery multipliers to 4x/6x.
-engine: ">=0.1.56"
-
-# @tapestry/core and @tapestry/oracle floors - the versions that ship this
-# patch lane's work: core 0.1.28 (dispel/dispell/disp aliases, countered-swell
-# damage visibility) and oracle 0.9.1 (gear-carries-HP, level dial default/
-# explain/warning, boss-room no_wander tagging, short board handles, bare
-# hint, cleared-thread exit hint, and the 0.9.1 armor.ac sign hotfix), plus
-# oracle 0.9.2's no_regen on swell-boss - without it the boss healed roughly
-# 28 HP during each flee-and-recover cycle, more than a whole engagement of
-# auto-attack output at the observed starter hit rate, so the fight was
-# net-negative and unwinnable at any HP total.
+type: world
+display_name: Threadwalker
+description: "Brackenford on the eve of the Harvest Festival."
+author: Travis Haley
+license: MIT
+# Engine 0.2.0 and core 0.2.0 carry the quest line and contextual interactions.
+engine: ">=0.2.0"
 dependencies:
-  "@tapestry/core": "0.1.28"
-  "@tapestry/oracle": "0.9.2"
-
+  "@tapestry/core": "0.2.0"
 validation: strict
-
 tags: "tags.yml"
-
 content:
   strings: "strings/**/*.yaml"
-  oracle: "areas/**/*-oracle-table.yaml"
   area_definitions: "areas/**/area.yaml"
   rooms: "areas/**/rooms/*.yaml"
-  items: "areas/**/items/*.yaml"
+  items: "**/items/*.yaml"
   mobs: "areas/**/mobs/*.yaml"
   scripts: "scripts/**/*.js"
-  quests: "quests/*.yaml"
+  quests: "quests/**/*.yaml"
   help: "help/**/*.yaml"

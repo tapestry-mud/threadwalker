@@ -1,9 +1,0 @@
-area:
-  id: tw-hush
-  name: The Other Selvedge
-  level_range:
-    - 35
-    - 40
-  reset_interval: 1200
-  occupied_modifier: 1
-  flags: []

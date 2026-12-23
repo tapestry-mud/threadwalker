@@ -1,9 +1,0 @@
-area:
-  id: tw-tide
-  name: The Drowned Line
-  level_range:
-    - 11
-    - 17
-  reset_interval: 1200
-  occupied_modifier: 1
-  flags: []

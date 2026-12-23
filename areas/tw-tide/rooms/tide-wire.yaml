@@ -1,9 +1,0 @@
-id: 'tapestry-mud-threadwalker:tide-wire'
-area: tw-tide
-name: The Overhead Wire
-description: 'Blue sparks race along the wire. Below, empty coats drift between the seats.'
-exits:
-  south: 'tapestry-mud-threadwalker:tide-rail'
-  north: 'tapestry-mud-threadwalker:tide-cable'
-properties:
-  terrain: indoors
