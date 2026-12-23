@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:pool'
+area: greenwood
+name: Kingfisher Pool
+description: A blue feather circles a drowned fence post. There are teeth marks in the wood above the waterline.
+exits:
+  east: 'tapestry-mud-threadwalker:ford'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:mink'
+    count: 1

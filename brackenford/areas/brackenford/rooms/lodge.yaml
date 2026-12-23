@@ -1,0 +1,17 @@
+id: 'tapestry-mud-threadwalker:lodge'
+area: brackenford
+name: The Hunter's Lodge
+description: The Yew Walk leads east to the cemetery. A hide dries on a frame outside. Lysa is picking burrs out of a hound's ear and whispering terrible things about the fox.
+exits:
+  north: 'tapestry-mud-threadwalker:gate'
+  east: 'tapestry-mud-threadwalker:lane'
+  south: 'tapestry-mud-threadwalker:road'
+properties:
+  terrain: outdoors
+tags:
+  - safe
+spawns:
+  - mob: 'tapestry-mud-threadwalker:lysa'
+    count: 1
+    tags:
+      - persistent

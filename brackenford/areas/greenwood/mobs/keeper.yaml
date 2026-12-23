@@ -1,0 +1,48 @@
+id: 'tapestry-mud-threadwalker:keeper'
+name: 'the toll keeper'
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - keeper
+stats:
+  strength: 10
+  dexterity: 12
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 164
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 7
+  xp_value: 85
+  gold_min: 1
+  gold_max: 9
+  description: Water pours between the plates of his coat. A pale groove circles the fourth finger of his left hand.
+  damage_dice: 2d5+2
+  combat_name: hook
+  swell_window: threadwalker-counter
+  swell_tell: shape
+  swell_baseline_gap_ticks: 38
+  swell_jitter_ticks: 6
+  swell_telegraph_ticks: 22
+  swell_window_ticks: 66
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_chunk_pct: 23
+  swell_whiff_pct: 27
+  swell_weather_pct: 30
+  swell_early_whiff: You move too soon. The blow catches you off balance.
+  swell_line1_tell_shape: The keeper sweeps his hook low across the stones toward your legs.
+  swell_line1_tell_full: The hook sweeps low. Wait for the opening and <tw.command>SIDESTEP</tw.command>.
+  swell_line2_tell_shape: The keeper raises the ferry pole overhead in both hands.
+  swell_line2_tell_full: The pole rises overhead. Wait for the opening and <tw.command>BRACE</tw.command>.
+equipment:
+  - 'tapestry-mud-threadwalker:fare'

@@ -1,0 +1,16 @@
+id: "tapestry-mud-threadwalker:whistle"
+name: a silver dog whistle
+type: item
+tags: [equippable]
+keywords: [whistle, dog, silver]
+properties:
+  slot: held
+  weight: 1
+  value: 24
+  rarity: rare
+  description: A line of tiny tooth marks circles the mouthpiece.
+modifiers:
+  - stat: dexterity
+    value: 1
+  - stat: luck
+    value: 2

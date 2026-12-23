@@ -1,0 +1,4 @@
+kind: choice
+id: apprenticeship
+pick: one
+taken: "You've already taken an apprenticeship."

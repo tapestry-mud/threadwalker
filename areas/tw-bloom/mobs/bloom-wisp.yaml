@@ -1,0 +1,27 @@
+id: 'tapestry-mud-threadwalker:bloom-wisp'
+name: a smoke wisp
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - wisp
+stats:
+  strength: 11
+  dexterity: 16
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 96
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 18
+  xp_value: 42
+  gold_min: 4
+  gold_max: 9
+  description: Two eyes burn like live coals in the smoke.
+  damage_dice: 1d6+4
+  combat_name: scorch

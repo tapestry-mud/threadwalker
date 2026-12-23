@@ -1,0 +1,14 @@
+id: colorpalette
+title: Terminal colors
+category: character
+role: player
+keywords: [colorpallet, palette, ansi]
+brief: Compare the standard and bright colors in your terminal.
+body: |
+  Type COLORPALETTE to see the same command in each of 16 ANSI colors.
+  Each name stays in your default text color. The block shows the
+  background color and READ BOARD shows the foreground color.
+
+  Your client controls the actual shades. If a sample disappears,
+  it may match your background. Bright colors may look the same
+  as standard colors. This command changes no settings.

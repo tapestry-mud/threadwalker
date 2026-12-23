@@ -1,0 +1,15 @@
+id: 'tapestry-mud-threadwalker:yard'
+area: brackenford
+name: The Training Yard
+description: A wooden soldier has your old winter coat on. <tw.command>ATTACK DUMMY</tw.command> to spar safely. Wait for An opening! before answering. A move during the wind-up costs the attempt.
+exits:
+  west: 'tapestry-mud-threadwalker:smithy'
+properties:
+  terrain: outdoors
+tags:
+  - safe
+spawns:
+  - mob: 'tapestry-mud-threadwalker:practice-dummy'
+    count: 1
+    tags:
+      - persistent

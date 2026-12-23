@@ -1,0 +1,27 @@
+id: 'tapestry-mud-threadwalker:badger'
+name: a scarred badger
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - badger
+stats:
+  strength: 10
+  dexterity: 11
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 31
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 4
+  xp_value: 48
+  gold_min: 1
+  gold_max: 6
+  description: One eye is filmed over. The other follows you.
+  damage_dice: 1d6
+  combat_name: claw

@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:forge-trail6'
+area: tw-forge
+name: The Scrap Chute
+description: A hill of brass shavings slopes down to the quench tank. One intact fare lies just out of reach under the teeth of a rat.
+exits:
+  north: 'tapestry-mud-threadwalker:forge-arsenal'
+  south: 'tapestry-mud-threadwalker:forge-side'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:forge-rat'
+    count: 1

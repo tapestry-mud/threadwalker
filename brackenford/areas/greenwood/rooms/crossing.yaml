@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:crossing'
+area: greenwood
+name: The Dry Crossing
+description: Boat chains trail through a field of barley. The stalks bend in long waves against the wind. A flight of worn steps climbs north to a stone arch.
+exits:
+  west: 'tapestry-mud-threadwalker:cut'
+  north: 'tapestry-mud-threadwalker:arch'
+properties:
+  terrain: outdoors

@@ -1,0 +1,15 @@
+id: tips
+title: Academy tips
+category: character
+role: player
+keywords: [beginner, basics, newbie, noticeboard]
+brief: Get a tip or change automatic reminders.
+body: |
+  <tw.command>TIPS NEXT</tw.command> gives you a tip, even with reminders off.
+  <tw.command>TIPS OFF</tw.command> stops reminders. <tw.command>TIPS ON</tw.command> restarts them.
+  <tw.command>TIPS</tw.command> shows your current setting.
+
+  Reminders arrive about five minutes apart and pause during combat,
+  sleep, cutscenes and recent conversations. Graduation stops them.
+  At the Academy, type <tw.command>READ BOARD</tw.command> to get your bearings.
+see_also: [commands, say, gossip, map]

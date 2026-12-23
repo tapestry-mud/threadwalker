@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:hush-road'
+area: tw-hush
+name: The Street That Vanished
+description: A row of front doors lies flat in the road. Behind each letterbox a family holds its breath. The clack of shears to the west sets your teeth on edge. A lamplighter's ladder leads up the wall.
+exits:
+  east: 'tapestry-mud-threadwalker:hush-fork'
+  west: 'tapestry-mud-threadwalker:hush-gate'
+  up: 'tapestry-mud-threadwalker:hush-stair'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:hush-giant'
+    count: 1

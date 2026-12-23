@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:cut'
+area: greenwood
+name: The Cart Cut
+description: The banks are scored with wheel ruts high above your head. Every few yards an iron ring has been driven into the chalk. A scrap of red wool hangs from the lowest one.
+exits:
+  west: 'tapestry-mud-threadwalker:gate'
+  east: 'tapestry-mud-threadwalker:crossing'
+properties:
+  terrain: outdoors

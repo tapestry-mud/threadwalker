@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:forge-entry'
+area: tw-forge
+name: Cinder Steps
+description: 'Three knocks from the guide''s hammer. A fourth, deeper, from beyond the furnace doors. Iron filings lift off the steps with every blow.'
+tags:
+  - safe
+exits:
+  north: 'tapestry-mud-threadwalker:forge-fork'
+properties:
+  terrain: indoors

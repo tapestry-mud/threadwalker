@@ -1,0 +1,15 @@
+id: 'tapestry-mud-threadwalker:watch-lance'
+name: a kite lance
+type: item
+tags:
+  - equippable
+keywords:
+  - lance
+  - kite
+properties:
+  slot: wield
+  weight: 2
+  value: 40
+  rarity: rare
+  damage_dice: 4d6+6
+  description: The hollow shaft whistles in a crosswind.

@@ -1,0 +1,22 @@
+id: 'tapestry-mud-threadwalker:forge-gloves'
+name: a pair of black battle gloves
+type: item
+tags:
+  - equippable
+keywords:
+  - gloves
+  - black
+  - battle
+properties:
+  slot: hands
+  weight: 2
+  value: 350
+  rarity: artifact
+  description: Your knuckles fit the dents of a hundred other hands.
+modifiers:
+  - stat: maxHp
+    value: 20
+  - stat: strength
+    value: 1
+  - stat: dexterity
+    value: 1

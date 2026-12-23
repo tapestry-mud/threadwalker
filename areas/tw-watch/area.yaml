@@ -1,0 +1,9 @@
+area:
+  id: tw-watch
+  name: The Borrowed Sky
+  level_range:
+    - 23
+    - 29
+  reset_interval: 1200
+  occupied_modifier: 1
+  flags: []

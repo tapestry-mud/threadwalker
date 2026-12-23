@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:ink-trail4'
+area: tw-ink
+name: The Errata Shelf
+description: A margin note in the Weaver's hand reads SEVER the line before the ink dries. A thin black scar crosses the paper.
+exits:
+  east: 'tapestry-mud-threadwalker:ink-trail3'
+  north: 'tapestry-mud-threadwalker:ink-arsenal'
+properties:
+  terrain: indoors

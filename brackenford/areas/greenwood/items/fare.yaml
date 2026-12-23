@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:fare'
+name: a pierced ferry penny
+type: item
+tags: [equippable]
+keywords: [penny, fare, copper]
+properties:
+  weight: 1
+  value: 25
+  slot: neck
+  description: The king has been rubbed away. A tiny bird still beats one wing under your thumb.
+  rarity: rare
+modifiers:
+  - stat: luck
+    value: 2
+  - stat: maxHp
+    value: 10

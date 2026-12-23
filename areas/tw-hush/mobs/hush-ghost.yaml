@@ -1,0 +1,27 @@
+id: 'tapestry-mud-threadwalker:hush-ghost'
+name: a flour ghost
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - ghost
+stats:
+  strength: 12
+  dexterity: 23
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 266
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 38
+  xp_value: 64
+  gold_min: 7
+  gold_max: 15
+  description: A pair of floury handprints hangs in the air at the height of your throat.
+  damage_dice: 2d5+7
+  combat_name: chill

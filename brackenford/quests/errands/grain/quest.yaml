@@ -1,0 +1,30 @@
+id: grain
+name: A Father's Favor
+giver: father
+offer:
+  verb: lift sack
+  say: work
+  tell: "You get a hand under the sack just as your father takes hold of the other end."
+  after: "Your father nudges your shoulder. 'Go on. I'll finish the fence.'"
+on_accept:
+  - give_item: sack
+  - tell:
+      - "'I can manage it,' he says. Neither of you lets go."
+      - "Then he gives his end a heave. You hoist the barley onto your shoulder."
+      - "'Mind the low beam at the mill.' He brushes the dust off your collar. 'You've grown since last harvest.'"
+stages:
+  - id: errand
+    description: Take the last of your father's barley to the watermill. MAP MILL shows the way.
+    hint: "<tw.command>MAP MILL</tw.command> shows the way. <tw.command>GIVE SACK TO MILLER</tw.command>."
+    objectives:
+      - id: home
+        type: deliver
+        npc: miller
+        target: sack
+        description: GIVE SACK TO MILLER
+rewards:
+  tell:
+    - "The miller sets a pair of boots on the scales. 'Tell your dad I made good on our bet.' <tw.command>WEAR BOOTS</tw.command>."
+  gold: 5
+  items: [boots]
+  xp: { combat: 85 }

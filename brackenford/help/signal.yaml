@@ -1,0 +1,6 @@
+id: signal
+title: Signal Crossing
+role: player
+category: world
+brief: Use SIGNAL CROSSING with the lamp at the Mill Pond.
+body: Use <tw.command>SIGNAL CROSSING</tw.command> with the lamp at the Mill Pond when the story calls for it. <tw.command>QUESTS</tw.command> shows the current step.

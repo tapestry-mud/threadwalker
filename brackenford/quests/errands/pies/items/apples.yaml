@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:apples'
+name: a basket of sharp apples
+type: item
+tags: []
+keywords:
+  - apples
+properties:
+  weight: 1
+  value: 0
+  description: Somebody has taken a bite out of one.

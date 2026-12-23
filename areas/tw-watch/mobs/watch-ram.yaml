@@ -1,0 +1,28 @@
+id: 'tapestry-mud-threadwalker:watch-ram'
+name: a powder ram
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - ram
+  - powder
+stats:
+  strength: 11
+  dexterity: 19
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 166
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 27
+  xp_value: 54
+  gold_min: 5
+  gold_max: 11
+  description: Bright sparks jump between its curling horns.
+  damage_dice: 2d5+5
+  combat_name: headbutt

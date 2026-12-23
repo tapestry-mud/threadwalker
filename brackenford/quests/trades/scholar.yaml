@@ -1,0 +1,40 @@
+id: scholar
+name: Apprentice to Merrin
+type: trade
+choice: apprenticeship
+giver: merrin
+abandonable: false
+offer:
+  say: accept scholar
+prereqs:
+  level: { combat: 5 }
+  quests_completed: [letter]
+  refuse: "Finish Merrin's work and reach level 5 first. <tw.command>SAY WORK</tw.command>."
+on_accept:
+  - class: scholar
+  - learn: { cure_light: 72, shield: 55 }
+  - tell:
+      - "Merrin turns his notebook over. Half the pages are blank. 'Start at this end. We'll meet in the middle.'"
+      - "<tw.gift>You are a Scholar.</tw.gift> Try <tw.command>CAST CURE LIGHT</tw.command>. <tw.command>TREE</tw.command> shows your training."
+stages:
+  - id: cover
+    description: Merrin sets an apple on your head and calls over the children with slings.
+    tell: "'You have exactly as long as it takes that one to find a pebble.' <tw.command>CAST SHIELD</tw.command>."
+    objectives:
+      - id: ward
+        type: use
+        ability: shield
+        description: CAST SHIELD before the first stone flies.
+  - id: mend
+    description: A split knuckle is a small place to begin.
+    tell:
+      - "A pebble hangs trembling in the air. Your sister plucks it down and pockets it."
+      - "'Now look at the hand you held out. You scraped it on the fence this morning. Can you remember it whole?'"
+      - "<tw.command>CAST CURE LIGHT</tw.command> on yourself. Add a friend's name to heal them instead."
+    objectives:
+      - id: heal
+        type: use
+        ability: cure_light
+        description: CAST CURE LIGHT. REST to recover mana, then STAND.
+rewards:
+  tell: "The skin closes. Merrin writes the date in your book. You turn back a page. Someone has already drawn your hand, right down to the scar."

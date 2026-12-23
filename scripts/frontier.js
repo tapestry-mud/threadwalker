@@ -1,24 +1,15 @@
 import * as tapestry from "@tapestry/engine";
 
-// frontier.js - where the corridor puts you (spec 3.3).
-//
-// The CORRIDOR ORDER below is the calendar. It is append-only: a new week adds one
-// row at the END and nothing above it moves. Each row pairs a thread's baked
-// templateId with the corridor room that holds its door.
-//
-// `recall` is not intercepted. Core's recall.ts teleports to recall_room_id, so the
-// frontier is kept CURRENT on that property instead - written on login and again
-// every time a thread is earned. That gets spec 3.3's "recall from anywhere lands
-// you at your frontier" with no command override and no second mechanism.
-//
-// ASCII; braces on all control flow.
+// Progress chooses the next door. School completion permanently changes the recall point.
+export var SQUARE = "tapestry-mud-threadwalker:hub-entry";
+export var HALL = "tapestry-mud-threadwalker:hub-tapestry-hall";
+export var SCHOOL_DOOR = "tapestry-mud-threadwalker:corridor-school";
+export var ACADEMY = "tapestry-mud-threadwalker:corridor-hall";
+export var SCHOOL_TEMPLATE = "oracle-week-1352964";
 
 var CORRIDOR_ORDER = [
-    { templateId: "REPLACE_AT_BAKE", roomId: "tapestry-mud-threadwalker:corridor-school" }
+    { templateId: SCHOOL_TEMPLATE, roomId: SCHOOL_DOOR }
 ];
-
-var CORRIDOR_HALL = "tapestry-mud-threadwalker:corridor-hall";
-var RECALL_ROOM_PROPERTY = "recall_room_id";
 
 function earnedThreads(entityId) {
     var raw = tapestry.world.getProperty(entityId, "threads_earned") || "[]";
@@ -34,9 +25,6 @@ function earnedThreads(entityId) {
     return [];
 }
 
-/** The room holding the first door this player has not yet earned. A player who has
- *  cleared everything lands at the near end of the hall, which is the archive plus
- *  the Tapestry itself - correct, not a fallback. */
 export function frontierRoomFor(entityId) {
     var earned = earnedThreads(entityId);
     for (var i = 0; i < CORRIDOR_ORDER.length; i++) {
@@ -45,46 +33,40 @@ export function frontierRoomFor(entityId) {
             return row.roomId;
         }
     }
-    return CORRIDOR_HALL;
+    return ACADEMY;
 }
 
-/** Keep recall_room_id pointed at the frontier. Idempotent; safe to call often. */
-export function syncFrontier(entityId) {
-    if (!entityId) {
-        return;
-    }
-    try {
-        tapestry.world.setProperty(entityId, RECALL_ROOM_PROPERTY, frontierRoomFor(entityId));
-    } catch (err) {
-        // graceful: never throw into the engine loop.
+export function graduated(entityId) {
+    return earnedThreads(entityId).indexOf(SCHOOL_TEMPLATE) !== -1;
+}
+
+export function syncRecall(entityId) {
+    if (entityId) {
+        var home = graduated(entityId) ? SQUARE : ACADEMY;
+        tapestry.world.setProperty(entityId, "recall_room_id", home);
     }
 }
 
-// Re-point on every login, so a character who earned a thread in a previous session
-// recalls to the right door.
-tapestry.events.on("player.login", function (evt) {
-    try {
-        syncFrontier(evt && evt.sourceEntityId);
-    } catch (err) {
-        // graceful: never throw into the engine loop.
-    }
-});
-
-// Re-point the moment a thread is earned. There is no generic property-change event
-// in the engine to listen on here: Entity.SetProperty only notifies IPropertyObserver
-// in-process, and the engine's own bridge to the event bus (EntityStatusBroadcaster)
-// only republishes a write as entity.<topic>.changed for keys explicitly registered
-// observable via PropertyRegistry.RegisterObservable - threads_earned is not one of
-// those keys, so no event of that shape is ever published for it. Shipping a listener
-// for "entity.property.changed" would be inert with no way to notice, since
-// syncFrontier also runs on every player.login and would paper over the gap. Instead,
-// oracle's thread-clear.ts publishes an explicit thread.earned event from its
-// onComplete, once the grant actually lands, and that is what this listens on.
-// events.publish sets no sourceEntityId, so the player id travels in evt.data.entityId.
 tapestry.events.on("thread.earned", function (evt) {
     try {
         var data = evt && evt.data;
-        syncFrontier(data && data.entityId);
+        if (data && data.entityId && data.templateId === SCHOOL_TEMPLATE) {
+            const graduating = tapestry.world.getProperty(data.entityId, "recall_room_id") !== SQUARE;
+            tapestry.world.setProperty(data.entityId, "recall_room_id", SQUARE);
+            if (graduating) { tapestry.events.publish("academy.graduated", { entityId: data.entityId }); }
+            // Oracle grants the thread before it teleports and renders the door.
+            var handle = tapestry.schedule.every(1, function () {
+                tapestry.schedule.cancel(handle);
+                if (graduating) {
+                    tapestry.world.send(data.entityId, "A mark like a brass needle glows on your palm. You've graduated. <tw.command>RECALL</tw.command> now takes you to Waystone Square.\r\n");
+                }
+                tapestry.world.send(data.entityId,
+                    "The Last Shift is complete. The thread tugs toward the sound of a hammer.\r\n" +
+                    "At Tapestry Hall, <tw.command>ENTER FORGE</tw.command> follows it. <tw.command>TAPESTRY</tw.command> lists the hunts.\r\n" +
+                    "After returning to the door, go <tw.command>UP</tw.command> and <tw.command>SAY NEXT</tw.command> to hear what the guide knows. Type <tw.command>INVENTORY</tw.command> to check your rewards.\r\n" +
+                    "At the door, <tw.command>ENTER DOOR</tw.command> joins the shared school. <tw.command>ENTER HARD</tw.command> starts the private Unraveling.\r\n");
+            });
+        }
     } catch (err) {
         // graceful: never throw into the engine loop.
     }

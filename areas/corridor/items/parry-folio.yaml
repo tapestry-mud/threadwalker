@@ -1,0 +1,17 @@
+id: "tapestry-mud-threadwalker:parry-folio"
+name: "a field manual titled Pruning Without Blood"
+type: item
+tags: [readable, consumable]
+keywords: [manual, book, folio, parry]
+properties:
+  weight: 1
+  value: 18
+  rarity: rare
+  consume_method: read
+  charges: 1
+  grants_ability: parry
+  grants_proficiency: 40
+  field_study: true
+  study_gain: 9
+  description: "A creased field manual on Parry. <tw.command>READ MANUAL</tw.command> to study it once."
+  text: "Make a shallow cut in the air with the flat of your blade. Let the thorn change its mind about where it was going."

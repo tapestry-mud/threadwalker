@@ -1,0 +1,6 @@
+id: slide
+title: Slide Bolt
+role: player
+category: world
+brief: Use SLIDE BOLT at the Old Forest Gate.
+body: Use <tw.command>SLIDE BOLT</tw.command> at the Old Forest Gate when the story calls for it. <tw.command>QUESTS</tw.command> shows the current step.

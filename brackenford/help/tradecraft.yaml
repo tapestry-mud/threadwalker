@@ -1,0 +1,6 @@
+id: tradecraft
+title: Apprenticeships
+role: player
+category: world
+brief: Apprenticeships in Brackenford.
+body: '<tw.command>TRADECRAFT</tw.command> lists offers. <tw.command>SAY WORK</tw.command> at the green, smithy or lodge. Complete one job and reach combat level 5. At the teacher say ACCEPT followed by the trade. This locks in your class. You can still finish the other jobs.'

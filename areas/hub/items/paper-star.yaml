@@ -1,0 +1,9 @@
+id: "tapestry-mud-threadwalker:paper-star"
+name: "a crooked paper star"
+type: item
+tags: []
+keywords: [star, paper, crooked]
+properties:
+  weight: 0
+  value: 0
+  description: "A star punched out of a tram ticket. <tw.command>GIVE STAR TO NELL</tw.command> at the Crooked Needle."

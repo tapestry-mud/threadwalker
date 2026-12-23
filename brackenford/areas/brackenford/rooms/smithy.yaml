@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:smithy'
+area: brackenford
+name: Garrick's Smithy
+description: Garrick is trying to hold two ends of a hot horseshoe with one pair of tongs.
+exits:
+  east: 'tapestry-mud-threadwalker:yard'
+  west: 'tapestry-mud-threadwalker:green'
+properties:
+  terrain: outdoors
+tags:
+  - safe
+spawns:
+  - mob: 'tapestry-mud-threadwalker:garrick'
+    count: 1
+    tags:
+      - persistent

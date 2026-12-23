@@ -1,0 +1,40 @@
+id: hunter
+name: Apprentice to Lysa
+type: trade
+choice: apprenticeship
+giver: lysa
+abandonable: false
+offer:
+  say: accept hunter
+prereqs:
+  level: { combat: 5 }
+  quests_completed: [trail]
+  refuse: "Finish Lysa's work and reach level 5 first. <tw.command>SAY WORK</tw.command>."
+on_accept:
+  - class: hunter
+  - learn: { peek: 72, dodge: 55 }
+  - tell:
+      - "Lysa whistles once. The hound comes to sit beside you. 'He picked you three days ago. I thought I'd let you catch up.'"
+      - "<tw.gift>You are a Hunter.</tw.gift> Try <tw.command>PEEK POACHER</tw.command>. <tw.command>TREE</tw.command> shows your training."
+stages:
+  - id: scout
+    description: Lysa wants to know whether the wire poacher carries a silver whistle. Leave him alive.
+    tell:
+      - "Lysa slips a penny into your pocket. 'Which hand?' You point. She opens the other one. Another penny."
+      - "'Watch where his eyes go. The poacher keeps touching his pocket. Tell me what he has in there.'"
+      - "From the lodge go north three times, then east twice. <tw.command>PEEK POACHER</tw.command>. If he turns, wait a few seconds and try again."
+    objectives:
+      - id: pocket
+        type: milestone
+        description: PEEK POACHER at the camp east twice from the Windbreak. An empty pocket counts.
+  - id: report
+    description: Go back to Lysa with what you saw.
+    objectives:
+      - id: whistle
+        type: respond
+        npc: lysa
+        say: pocket
+        description: SAY POCKET at the Hunter's Lodge.
+rewards:
+  tell: "Lysa marks the camp on a scrap of hide. 'Good. Now we know whether to risk a fight.' She taps your other pocket. There's a third penny."
+  gold: 3

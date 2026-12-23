@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:pond'
+area: brackenford
+name: The Mill Pond
+description: There are three boats on the bank. You and your sister sank the fourth the summer you learned to swim. Neither of you has owned up yet.
+exits:
+  east: 'tapestry-mud-threadwalker:mill'
+properties:
+  terrain: outdoors
+tags:
+  - safe

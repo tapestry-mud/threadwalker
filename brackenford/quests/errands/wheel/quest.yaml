@@ -1,0 +1,33 @@
+id: wheel
+name: A Crooked Nail
+giver: garrick
+offer:
+  say: work
+  tell: "'Mill cart threw a wheel. Bring me the hoop before the dancers start hauling boards.'"
+  after: "'That's enough work. Save your feet for the dance.'"
+stages:
+  - id: errand
+    description: At the mill two rooms west of the green, SAY WHEEL.
+    hint: 'At the mill two rooms west of the green, SAY WHEEL. Return and GIVE HOOP TO GARRICK.'
+    objectives:
+      - id: hoop
+        type: respond
+        npc: miller
+        say: wheel
+        if: { lacks_item: hoop }
+        do:
+          - give_item: hoop
+          - tell: "You pack the hoop. <tw.command>GIVE HOOP TO GARRICK</tw.command>."
+        description: At the watermill, SAY WHEEL.
+      - id: home
+        type: deliver
+        npc: garrick
+        target: hoop
+        description: GIVE HOOP TO GARRICK
+rewards:
+  tell:
+    - "Garrick lets you swing the hammer. The last nail bends. 'Leave it. It'll hold.' He gives you a short iron sword. <tw.command>REMOVE KNIFE</tw.command>, <tw.command>WEAR SWORD</tw.command>. Try the dummy east of here."
+    - "\nAt level 5, <tw.command>SAY ACCEPT FIGHTER</tw.command> here. Your choice is permanent."
+  gold: 5
+  items: [sword]
+  xp: { combat: 105 }

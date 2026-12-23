@@ -1,0 +1,15 @@
+id: 'tapestry-mud-threadwalker:knife'
+name: a barley knife
+type: item
+tags:
+  - equippable
+keywords:
+  - knife
+  - barley
+properties:
+  weight: 1
+  value: 0
+  slot: wield
+  description: You cut your thumb sharpening it last week.
+  rarity: common
+  damage_dice: 2d4+1

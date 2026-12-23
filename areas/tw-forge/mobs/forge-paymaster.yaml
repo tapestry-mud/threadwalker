@@ -1,0 +1,28 @@
+id: 'tapestry-mud-threadwalker:forge-paymaster'
+name: a brass paymaster
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - paymaster
+  - brass
+stats:
+  strength: 10
+  dexterity: 13
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 44
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 10
+  xp_value: 39
+  gold_min: 2
+  gold_max: 5
+  description: He has a different key for every man's wages.
+  damage_dice: 2d5+2
+  combat_name: cudgel

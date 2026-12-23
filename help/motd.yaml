@@ -1,0 +1,10 @@
+id: motd
+override: true
+title: Welcome to Threadwalker
+category: world
+role: player
+keywords: [welcome, banner, login, credits]
+brief: Show the Threadwalker welcome banner and pack credits.
+body: |
+  Type <tw.command>MOTD</tw.command> to see the welcome banner again.
+  The lettering adapts to your terminal width.

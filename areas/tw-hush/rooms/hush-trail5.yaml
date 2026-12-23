@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:hush-trail5'
+area: tw-hush
+name: The Return Track
+description: The tracks run through the front of a bakery. A boy is waiting with a tray of hot rolls and a long list of names.
+exits:
+  east: 'tapestry-mud-threadwalker:hush-arsenal'
+  north: 'tapestry-mud-threadwalker:hush-side'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:hush-ghost'
+    count: 1

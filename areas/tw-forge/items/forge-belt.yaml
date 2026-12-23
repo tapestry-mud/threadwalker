@@ -1,0 +1,20 @@
+id: 'tapestry-mud-threadwalker:forge-belt'
+name: a weathered leather belt
+type: item
+tags:
+  - equippable
+keywords:
+  - belt
+  - weathered
+  - leather
+properties:
+  slot: waist
+  weight: 2
+  value: 15
+  rarity: uncommon
+  description: A copper punch has cut an extra hole for every year on the line.
+modifiers:
+  - stat: constitution
+    value: 3
+  - stat: maxHp
+    value: 10

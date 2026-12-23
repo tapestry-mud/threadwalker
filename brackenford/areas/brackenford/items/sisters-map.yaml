@@ -1,0 +1,19 @@
+id: 'tapestry-mud-threadwalker:sisters-map'
+name: a hand-drawn map of Brackenford
+type: item
+tags: [readable, framed_read, no_sell]
+keywords: [map, drawing, parchment]
+properties:
+  weight: 0
+  value: 0
+  description: Your sister has drawn the barn twice the size of the village. A tiny boat floats among the trees beyond the forest gate. <tw.command>READ MAP</tw.command> to unfold it.
+  text: |
+    <tw.heading>Brackenford, by your little sister</tw.heading>
+    "I made the barn big so you can find it this time."
+
+    A red line runs from the well to a very large barn.
+    <tw.command>MAP BARN</tw.command> gives you directions from wherever you stand.
+    <tw.command>MAP</tw.command> lists landmarks. <tw.command>MAP FULL</tw.command> spells out the routes.
+
+    "The little star is you. I had to move it twice."
+    <tw.command>MINIMAP</tw.command> shows nearby paths as you walk. Type it again to hide them.

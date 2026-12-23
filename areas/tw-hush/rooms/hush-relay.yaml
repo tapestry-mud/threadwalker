@@ -1,0 +1,8 @@
+id: 'tapestry-mud-threadwalker:hush-relay'
+area: tw-hush
+name: Behind the Cloth
+description: The back of the Academy wall is warm. You can hear the guide winding the dummy. A single white cord passes through the wall.
+exits:
+  south: 'tapestry-mud-threadwalker:hush-side'
+properties:
+  terrain: indoors

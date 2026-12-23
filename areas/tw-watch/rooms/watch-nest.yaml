@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:watch-nest'
+area: tw-watch
+name: The Swallow's Nest
+description: A stack of intercepted letters makes a soft bed for the hatchlings. The captain has signed a receipt for every one. None has been opened.
+exits:
+  west: 'tapestry-mud-threadwalker:watch-silk'
+  east: 'tapestry-mud-threadwalker:watch-lair'
+properties:
+  terrain: indoors

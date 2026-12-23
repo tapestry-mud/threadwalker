@@ -1,0 +1,9 @@
+area:
+  id: tw-bloom
+  name: Orchard Under Stone
+  level_range:
+    - 17
+    - 23
+  reset_interval: 1200
+  occupied_modifier: 1
+  flags: []

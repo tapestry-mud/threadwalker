@@ -1,0 +1,33 @@
+id: trail
+name: Four Toes
+giver: lysa
+offer:
+  say: work
+  tell: "'If I wanted a dead fox I'd ask the hound. I want to know if it's the one I patched up.'"
+  after: "'That's enough work. Save your feet for the dance.'"
+stages:
+  - id: errand
+    description: North twice from the lodge, then west. TRACK at the ford.
+    hint: 'North twice from the lodge, then west. TRACK at the ford. GIVE CAST TO LYSA.'
+    objectives:
+      - id: cast
+        type: act
+        verb: track
+        room: ford
+        if: { lacks_item: cast }
+        do:
+          - give_item: cast
+          - tell: "You pack the cast. <tw.command>GIVE CAST TO LYSA</tw.command>."
+        description: TRACK at the ford.
+      - id: home
+        type: deliver
+        npc: lysa
+        target: cast
+        description: GIVE CAST TO LYSA
+rewards:
+  tell:
+    - "'That nick there. That's my girl.' Lysa takes down the henhouse snare and ties a wrist wrap on your pack. <tw.command>WEAR WRAP</tw.command>."
+    - "\nAt level 5, <tw.command>SAY ACCEPT HUNTER</tw.command> here. Your choice is permanent."
+  gold: 5
+  items: [wrap]
+  xp: { combat: 110 }

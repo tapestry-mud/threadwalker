@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:hush-trail2'
+area: tw-hush
+name: Bell Lane
+description: Rows of cracked bells lie open on the cobbles. A copper tongue moves in each one as if trying to speak.
+exits:
+  west: 'tapestry-mud-threadwalker:hush-trail1'
+  south: 'tapestry-mud-threadwalker:hush-trail3'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:hush-tongue'
+    count: 1

@@ -1,9 +1,13 @@
 id: "tapestry-mud-threadwalker:hub-trophy-nook"
 area: hub
 name: "The Trophy Nook"
-description: "A small stone alcove lined with empty shelves, waiting for whatever you carry back out of the weave. Dust has not found this place yet. The Waystone Hall is west."
+description: "A little velvet finger stands in a glass case. There is a pale line around its tip where a thimble used to sit. Someone has polished the silver plaque beneath it with a sleeve. A stair spirals up to the Observatory."
 tags: [safe]
 exits:
-  west: "tapestry-mud-threadwalker:hub-entry"
+  west: "tapestry-mud-threadwalker:hub-tapestry-hall"
+  south: "tapestry-mud-threadwalker:market"
+  up: "tapestry-mud-threadwalker:observatory"
 properties:
   terrain: indoors
+fixtures:
+  - "tapestry-mud-threadwalker:silver-plaque"

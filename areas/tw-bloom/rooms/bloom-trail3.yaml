@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:bloom-trail3'
+area: tw-bloom
+name: The Postern
+description: A long line of muddy footprints ends at the clean edge of a window standing upright in the grass.
+exits:
+  east: 'tapestry-mud-threadwalker:bloom-trail2'
+  south: 'tapestry-mud-threadwalker:bloom-trail4'
+properties:
+  terrain: indoors

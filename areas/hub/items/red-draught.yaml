@@ -1,0 +1,18 @@
+id: "tapestry-mud-threadwalker:red-draught"
+name: "a draught of red cherries"
+type: item
+tags: [consumable]
+keywords: [draught, red, potion]
+properties:
+  consume_method: quaff
+  charges: 1
+  max_charges: 1
+  destroy_on_empty: true
+  effect_id: "core:instant-heal"
+  effect_duration: 0
+  effect_data:
+    heal_hp: 25
+  weight: 1
+  rarity: common
+  description: "A sharp smell of cherries. <tw.command>QUAFF DRAUGHT</tw.command> to restore up to 25 HP."
+  value: 6

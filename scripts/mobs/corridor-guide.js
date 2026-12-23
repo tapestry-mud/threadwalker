@@ -1,38 +1,51 @@
 import * as tapestry from "@tapestry/engine";
 import { frontierRoomFor } from "../frontier.js";
+import { nextHunt } from "../hunts/route.js";
 
-// The corridor guide. Explains the corridor and NOTHING ELSE (spec 9.3).
-//
-// The old oracle guide handed over the starter kit on a say-trigger, and that
-// trigger had a measured race: one bot's `say HELLO` six seconds after entry was
-// silently dropped, while the identical input twelve seconds later fired. Rather
-// than fix the race, the mechanism was deleted. This guide is load-bearing for
-// nothing, so it cannot strand anyone.
-//
-// ASCII; braces on all control flow.
+// SAY already colors a whole speech. Send the guide's reply directly
+// so only the player's next command is highlighted.
+function advise(player, words) {
+    tapestry.world.send(player.entityId, "The guide says, '" + words + "'\r\n");
+}
 
 tapestry.mobs.registerScript("tapestry-mud-threadwalker:corridor-guide", {
     onSay: function (mob, player, text) {
         try {
             var lower = String(text || "").toLowerCase();
+            if (lower.trim() === "practice") {
+                tapestry.world.send(player.entityId, "The guide points to the wooden figure. '<tw.command>ATTACK DUMMY</tw.command>. When the opening comes, type the counter itself.'\r\n");
+                return;
+            }
             if (/\b(where|far|progress|next|frontier|lost)\b/.test(lower)) {
                 var room = frontierRoomFor(player.entityId);
-                var here = room === mob.roomId
-                    ? "You are standing at it. The door in front of you is the next one you have not walked."
-                    : "Further down. Keep going until a door has no thread of yours on it.";
-                tapestry.mobs.command(mob.entityId, "say " + here);
+                var here;
+                if (room === "tapestry-mud-threadwalker:corridor-hall") {
+                    var skill = tapestry.abilities.getProficiency(player.entityId, "kick");
+                    var lesson = skill > 0 && skill < 60 ? "<tw.command>ATTACK DUMMY</tw.command> to improve your Kick.\r\n" : "";
+                    tapestry.world.send(player.entityId,
+                        "The guide taps the head of her hammer three times. A fourth knock answers from inside the handle.\r\n" +
+                        "'That was our signal,' she says. 'I held the door when the Weaver ran. I never heard the fourth knock until you came back.'\r\n" +
+                        "Head <tw.command>SOUTH</tw.command> to Tapestry Hall.\r\n" + nextHunt(player.entityId) + "\r\n<tw.command>TAPESTRY</tw.command> lists the other hunts.\r\n" + lesson +
+                        "For a harder replay, carry the thread of The Last Shift, go <tw.command>DOWN</tw.command> and <tw.command>ENTER HARD</tw.command>. <tw.command>ENTER DOOR</tw.command> always joins the shared shift.\r\n");
+                    return;
+                } else if (room === "tapestry-mud-threadwalker:corridor-school") {
+                    here = "Go <tw.command>DOWN</tw.command> to the first door, then <tw.command>ENTER DOOR</tw.command>.";
+                } else {
+                    here = "Use <tw.command>RECALL</tw.command> to reach Selvedge, then go <tw.command>NORTH</tw.command> and <tw.command>ENTER TEAR</tw.command> for your next door.";
+                }
+                advise(player, here);
                 return;
             }
             if (/\b(thread|threads|key|unravel|unraveling)\b/.test(lower)) {
-                tapestry.mobs.command(mob.entityId, "say Clear a thread and it gives you a length of itself. Bring that back through the same door and the door opens onto the hard version.");
-                tapestry.mobs.command(mob.entityId, "say Leave it behind and the door is ordinary again. Nothing is ever spent.", 2);
+                advise(player, "The Last Shift gives you a length of thread. Carry it and <tw.command>ENTER HARD</tw.command> for the Unraveling.");
+                advise(player, "<tw.command>ENTER DOOR</tw.command> joins the shared shift even with the thread. The key is never spent.");
                 return;
             }
             if (/\b(door|doors|portal|enter|how)\b/.test(lower)) {
-                tapestry.mobs.command(mob.entityId, "say Walk to a door and ENTER it. That is the whole of it.");
+                advise(player, "Go <tw.command>DOWN</tw.command> to the first door, then <tw.command>ENTER DOOR</tw.command>. Come <tw.command>UP</tw.command> to find me again.");
                 return;
             }
-            tapestry.mobs.command(mob.entityId, "say The hall runs in order. Oldest behind you, newest ahead. Ask me about the DOORS or about THREADS.");
+            advise(player, "<tw.command>SAY NEXT</tw.command> for directions, <tw.command>SAY DOORS</tw.command> for the first door, or <tw.command>SAY THREADS</tw.command> for the keys.");
         } catch (err) {
             // graceful: never throw into the hook dispatcher.
         }

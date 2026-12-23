@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:farm'
+area: brackenford
+name: The Barley Stubble
+description: 'Cut stems prick at your ankles. A line of swallows dips low across the field, exactly where the barn cat has been sitting all morning.'
+exits:
+  north: 'tapestry-mud-threadwalker:mill'
+  south: 'tapestry-mud-threadwalker:barn'
+properties:
+  terrain: outdoors
+tags:
+  - safe

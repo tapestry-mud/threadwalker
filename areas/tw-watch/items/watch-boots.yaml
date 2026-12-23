@@ -1,0 +1,19 @@
+id: 'tapestry-mud-threadwalker:watch-boots'
+name: the Boots of Flying
+type: item
+tags:
+  - equippable
+keywords:
+  - boots
+  - flying
+properties:
+  slot: feet
+  weight: 2
+  value: 30
+  rarity: uncommon
+  description: You can feel the sky tugging at the soles.
+modifiers:
+  - stat: maxMovement
+    value: 120
+  - stat: dexterity
+    value: 1

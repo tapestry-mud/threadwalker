@@ -1,0 +1,13 @@
+oracle_table:
+  kind: landmarks
+  entries:
+    - { w: 10, id: "lm-0", name: "shift bell", desc: "A bell hangs low enough to touch. A brass figure taps it three times with a small hammer. In the pause that follows, a voice inside the bell whispers your name. A plate on the rim reads, \"Silence the keeper to open the cutting room.\"" }
+    - { w: 10, id: "afar-0-0", name: "shift bell", desc: "Three bright notes ring out." }
+    - { w: 10, id: "afar-0-1", name: "shift bell", desc: "A hammer strikes brass three times." }
+    - { w: 10, id: "afar-0-2", name: "shift bell", desc: "The third note of a bell hangs in the air." }
+    - { w: 10, id: "boss-0", name: "the bell keeper", desc: "A brass apprentice guards the bell. Each finger ends in a little hammer." }
+    - { w: 10, id: "lm-1", name: "cutting room", desc: "A pair of shears opens over a living thread. You recognize the frayed end in your palm. Pinned beneath the blades is a note in the Weaver's hand. \"I cut myself free. Who tied me back in?\"" }
+    - { w: 10, id: "afar-1-0", name: "cutting room", desc: "Steel slides against steel." }
+    - { w: 10, id: "afar-1-1", name: "cutting room", desc: "A blade snaps shut and the floor shivers." }
+    - { w: 10, id: "afar-1-2", name: "cutting room", desc: "You hear a thread pulled tight enough to sing." }
+    - { w: 10, id: "boss-1", name: "the cutter", desc: "An empty coat works the shears." }

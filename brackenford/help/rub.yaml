@@ -1,0 +1,6 @@
+id: rub
+title: Stone rubbing
+role: player
+category: world
+brief: Stone rubbing in Brackenford.
+body: '<tw.command>SAY WORK</tw.command> to Merrin. Walk north twice, then east twice and <tw.command>RUB STONE</tw.command> at the cemetery. Bring the rubbing back.'

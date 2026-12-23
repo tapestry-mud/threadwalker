@@ -1,0 +1,14 @@
+id: 'tapestry-mud-threadwalker:hush-side'
+area: tw-hush
+name: The Watchmaker's Stair
+description: Every tread is a clock face with one hand. On the landing a blind watchmaker is filing teeth into a wedding ring.
+exits:
+  west: 'tapestry-mud-threadwalker:hush-fork'
+  north: 'tapestry-mud-threadwalker:hush-relay'
+  east: 'tapestry-mud-threadwalker:hush-trail1'
+  south: 'tapestry-mud-threadwalker:hush-trail5'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:hush-watchmaker'
+    count: 1

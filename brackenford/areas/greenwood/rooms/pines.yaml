@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:pines'
+area: greenwood
+name: The Split Pines
+description: An old sword stands upright between two trees. Its leather grip has rotted away. A broad grey shape moves between you and the clearing.
+exits:
+  south: 'tapestry-mud-threadwalker:ridge'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:greyback'
+    count: 1

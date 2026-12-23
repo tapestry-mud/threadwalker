@@ -1,0 +1,49 @@
+id: 'tapestry-mud-threadwalker:watch-guard'
+name: a semaphore guard
+type: npc
+tags:
+  - no_regen
+  - active_xp
+base_disposition: hostile
+behavior: stationary
+keywords:
+  - guard
+  - semaphore
+stats:
+  strength: 11
+  dexterity: 19
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 166
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 25
+  xp_value: 54
+  gold_min: 5
+  gold_max: 11
+  description: The flags have been sewn to her wrists.
+  damage_dice: 2d5+5
+  combat_name: flagstaff
+  swell_early_whiff: Your guard is already falling when the blow lands.
+  swell_window: threadwalker-counter
+  swell_tell: shape
+  swell_baseline_gap_ticks: 32
+  swell_jitter_ticks: 5
+  swell_telegraph_ticks: 24
+  swell_window_ticks: 55
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line1_tell_shape: The red flag sweeps low across the bridge.
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_line2_tell_shape: Both flags climb above the parapet.
+  swell_chunk_pct: 42
+  swell_whiff_pct: 20
+  swell_weather_pct: 23
+  swell_narration_countered: The thread snaps back against your foe.
+  swell_narration_whiffed: You read the movement wrong. The blow gets through.
+  swell_narration_weathered: The opening closes. You take the full weight of the blow.

@@ -1,0 +1,12 @@
+id: tug
+title: The white cord
+category: combat
+role: player
+keywords: [cord, support]
+brief: Extend a friend's opening from a side room in a shared hunt.
+body: |
+  Use <tw.command>MAP</tw.command> to find the white cord. Wait for the signal, then <tw.command>TUG</tw.command>.
+  When the cord is quiet, pull it to hear a fragment of the past.
+  Each blow allows one pull. This gives the target two more seconds.
+  Stay at the cord until the fight ends to share the memory.
+see_also: [chronicle, counters, ring]

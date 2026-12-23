@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:tide-trail3'
+area: tw-tide
+name: A Pocket of Air
+description: 'A message runs along the ceiling in short, wet strokes. ALL 103 ACCOUNTED FOR. Below it a woman has added THANK YOU in lipstick.'
+exits:
+  south: 'tapestry-mud-threadwalker:tide-trail2'
+  east: 'tapestry-mud-threadwalker:tide-arsenal'
+properties:
+  terrain: indoors

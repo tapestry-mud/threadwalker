@@ -108,9 +108,9 @@ function wardBossIfPresent(roomId) {
         tapestry.world.addTag(mobId, "req_ward_dispel");
         tapestry.world.setProperty(mobId, "description", WARD_BOSS_DESC);
         var name = npcs[i].name && npcs[i].name.trim() !== "" ? npcs[i].name : "something here";
-        tapestry.world.setProperty(mobId, "swell_line1_tell_full", name + " winds up a heavy STRIKE - sidestep it!\r\n");
+        tapestry.world.setProperty(mobId, "swell_line1_tell_full", name + " winds up a heavy <danger>STRIKE</danger> - <tw.command>sidestep</tw.command> it!\r\n");
         tapestry.world.setProperty(mobId, "swell_line1_tell_shape", name + " winds up for something heavy.\r\n");
-        tapestry.world.setProperty(mobId, "swell_line2_tell_full", name + " rears back for a crushing SLAM - brace for it!\r\n");
+        tapestry.world.setProperty(mobId, "swell_line2_tell_full", name + " rears back for a crushing <danger>SLAM</danger> - <tw.command>brace</tw.command> for it!\r\n");
         tapestry.world.setProperty(mobId, "swell_line2_tell_shape", name + " rears back for something crushing.\r\n");
         tapestry.world.setProperty(mobId, "swell_tell_hidden", name + " gathers some dark energy.\r\n");
         tapestry.world.setProperty(mobId, "swell_narration_countered", "Clean read. Your counter lands and " + name + " staggers.");

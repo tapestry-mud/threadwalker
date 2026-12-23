@@ -1,0 +1,15 @@
+id: 'tapestry-mud-threadwalker:marker'
+name: a low stone marker
+type: item
+tags:
+  - fixture
+  - no_get
+  - readable
+keywords:
+  - marker
+  - stone
+properties:
+  weight: 0
+  value: 0
+  description: A few shallow letters survive under the moss.
+  text: "Only the last three letters are legible.\r\n\r\n   ...REN\r\n\r\nA bead of milk wells from the cut stem of a wildflower."

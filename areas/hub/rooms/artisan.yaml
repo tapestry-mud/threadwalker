@@ -1,0 +1,12 @@
+id: "tapestry-mud-threadwalker:artisan"
+area: hub
+name: "Artisan Row"
+description: "A hammer strikes twice, rests a beat and strikes twice again. Three apprentices hurry along the pavement, carrying a single length of glowing wire between them. Follow the sound south to the smithy, go north to the square, east to the Exchange or west to Spindle Alley."
+tags: [safe]
+exits:
+  north: "tapestry-mud-threadwalker:hub-entry"
+  south: "tapestry-mud-threadwalker:smithy"
+  east: "tapestry-mud-threadwalker:exchange"
+  west: "tapestry-mud-threadwalker:alley"
+properties:
+  terrain: city

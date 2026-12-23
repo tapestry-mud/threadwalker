@@ -1,0 +1,24 @@
+id: 'tapestry-mud-threadwalker:tide-medallion'
+name: a heart-shaped medallion
+type: item
+tags:
+  - equippable
+keywords:
+  - medallion
+  - heart
+  - shaped
+properties:
+  slot: neck
+  weight: 2
+  value: 20
+  rarity: uncommon
+  description: There is a lock of red hair behind the glass.
+modifiers:
+  - stat: strength
+    value: 1
+  - stat: luck
+    value: 3
+  - stat: wisdom
+    value: 2
+  - stat: constitution
+    value: 1

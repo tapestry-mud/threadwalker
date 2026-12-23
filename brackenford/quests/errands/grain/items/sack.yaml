@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:sack'
+name: a sack of barley
+type: item
+tags: []
+keywords:
+  - sack
+properties:
+  weight: 1
+  value: 0
+  description: Your father has stitched his name into the seam.

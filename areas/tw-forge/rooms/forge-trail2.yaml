@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:forge-trail2'
+area: tw-forge
+name: The Chain Hoist
+description: 'A crate marked LOW WATER hangs over a shaft. Inside, a hundred little brass bells rattle against one another.'
+exits:
+  south: 'tapestry-mud-threadwalker:forge-trail1'
+  north: 'tapestry-mud-threadwalker:forge-trail3'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:forge-minder'
+    count: 1

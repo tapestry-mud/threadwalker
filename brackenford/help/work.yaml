@@ -1,0 +1,8 @@
+id: work
+title: Asking for work
+category: world
+role: player
+brief: Ask a local about their errand.
+body: |
+  Try <tw.command>SAY WORK</tw.command> at the inn, smithy, green or lodge.
+  At the barn, <tw.command>LIFT SACK</tw.command> to help your father. <tw.command>QUESTS</tw.command> shows your errands.

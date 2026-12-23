@@ -1,0 +1,28 @@
+id: 'tapestry-mud-threadwalker:forge-bender'
+name: a rail bender
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - bender
+  - rail
+stats:
+  strength: 10
+  dexterity: 12
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 36
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 8
+  xp_value: 32
+  gold_min: 2
+  gold_max: 5
+  description: A blue tattoo marks the hand that tests the heat.
+  damage_dice: 1d6+2
+  combat_name: iron bar

@@ -1,0 +1,27 @@
+id: 'tapestry-mud-threadwalker:adder'
+name: a copper adder
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - adder
+stats:
+  strength: 10
+  dexterity: 10
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 24
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 3
+  xp_value: 42
+  gold_min: 1
+  gold_max: 5
+  description: It has coiled itself around a nest of eggs.
+  damage_dice: 1d5
+  combat_name: fang

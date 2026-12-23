@@ -1,0 +1,9 @@
+area:
+  id: greenwood
+  name: The Old Forest
+  level_range:
+    - 1
+    - 8
+  reset_interval: 900
+  occupied_modifier: 1
+  flags: []

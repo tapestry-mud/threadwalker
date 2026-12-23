@@ -1,0 +1,54 @@
+id: 'tapestry-mud-threadwalker:tide-vessa'
+name: Vessa the fare collector
+type: npc
+tags:
+  - no_regen
+  - manual_loot
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - vessa
+  - fare
+  - collector
+stats:
+  strength: 10
+  dexterity: 16
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 250
+  max_resource: 0
+  max_movement: 100
+equipment:
+  - 'tapestry-mud-threadwalker:tide-robe'
+properties:
+  mob_level: 17
+  xp_value: 76
+  gold_min: 3
+  gold_max: 7
+  description: Her uniform is dry above the waist. She counts to a hundred and three and begins again.
+  damage_dice: 2d6+3
+  swell_early_whiff: Your guard is already falling when the blow lands.
+  swell_window: threadwalker-counter
+  swell_tell: shape
+  swell_baseline_gap_ticks: 40
+  swell_jitter_ticks: 7
+  swell_telegraph_ticks: 24
+  swell_window_ticks: 64
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line1_tell_full: 'Vessa snaps the silver punch toward your ear. Wait for the opening, then <tw.command>SIDESTEP</tw.command>.'
+  swell_line1_tell_shape: Vessa snaps the silver punch toward your ear.
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_line2_tell_full: 'A wall of water climbs the windows behind Vessa. Wait for the opening, then <tw.command>BRACE</tw.command>.'
+  swell_line2_tell_shape: A wall of water climbs the windows behind Vessa.
+  swell_chunk_pct: 25
+  swell_whiff_pct: 27
+  swell_weather_pct: 30
+  swell_narration_countered: The thread snaps back against your foe.
+  swell_narration_whiffed: You read the movement wrong. The blow gets through.
+  swell_narration_weathered: The opening closes. You take the full weight of the blow.
+  combat_name: ticket punch

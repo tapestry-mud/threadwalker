@@ -1,0 +1,9 @@
+area:
+  id: tw-forge
+  name: The Fourth Knock
+  level_range:
+    - 6
+    - 11
+  reset_interval: 1200
+  occupied_modifier: 1
+  flags: []

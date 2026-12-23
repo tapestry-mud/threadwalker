@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:bloom-road'
+area: tw-bloom
+name: Windfall Lane
+description: A windfall rolls against your foot. In its glossy skin you catch the reflection of a girl in a torn red coat.
+exits:
+  north: 'tapestry-mud-threadwalker:bloom-fork'
+  west: 'tapestry-mud-threadwalker:bloom-gate'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:bloom-boar'
+    count: 1

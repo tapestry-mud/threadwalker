@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:hush-trail3'
+area: tw-hush
+name: The Last Address
+description: There is a stretch of pavement here just long enough for a tram. Three taps sound under your feet. The stones wait for a fourth.
+exits:
+  north: 'tapestry-mud-threadwalker:hush-trail2'
+  west: 'tapestry-mud-threadwalker:hush-arsenal'
+properties:
+  terrain: indoors

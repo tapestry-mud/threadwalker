@@ -1,0 +1,7 @@
+oracle_table:
+  kind: items
+  entries:
+    - { w: 10, id: "shuttle", name: "sharpened shuttle", desc: "A weaver has honed the point.", balance_ref: "weapon", rarity: "common" }
+    - { w: 10, id: "glove", name: "wire glove", desc: "Tiny loops of copper guard the fingers.", balance_ref: "armor", rarity: "common" }
+    - { w: 10, id: "knife", name: "selvedge knife", desc: "The handle fits your hand exactly.", balance_ref: "weapon", rarity: "uncommon" }
+    - { w: 10, id: "apron", name: "keeper apron", desc: "Hammer blows have burnished the brass scales.", balance_ref: "armor", rarity: "rare" }

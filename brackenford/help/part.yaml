@@ -1,0 +1,6 @@
+id: part
+title: Part Flowers
+role: player
+category: world
+brief: Use PART FLOWERS at the low marker in the Old Cemetery.
+body: Use <tw.command>PART FLOWERS</tw.command> at the low marker in the Old Cemetery when the story calls for it. <tw.command>QUESTS</tw.command> shows the current step.

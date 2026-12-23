@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:wrap'
+name: a woollen wrist wrap
+type: item
+tags:
+  - equippable
+keywords:
+  - wrap
+properties:
+  weight: 1
+  value: 9
+  slot: wrist
+  description: Lysa tied the ends with a slip knot.
+  rarity: common
+modifiers:
+  - stat: dexterity
+    value: 1

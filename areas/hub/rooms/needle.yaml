@@ -1,0 +1,15 @@
+id: "tapestry-mud-threadwalker:needle"
+area: hub
+name: "The Crooked Needle"
+description: "A fiddler plays with three strings. The fourth stretches across the bar, where the landlady hangs bills on it. One reads RUNNER WANTED. SPEAK TO NELL ABOUT WORK. A back door leads south."
+tags: [safe]
+exits:
+  north: "tapestry-mud-threadwalker:archives"
+  east: "tapestry-mud-threadwalker:hub-entry"
+  south: "tapestry-mud-threadwalker:alley"
+properties:
+  terrain: indoors
+spawns:
+  - mob: "tapestry-mud-threadwalker:nell"
+    count: 1
+    tags: [persistent]

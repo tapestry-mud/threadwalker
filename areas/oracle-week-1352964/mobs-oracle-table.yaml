@@ -1,0 +1,9 @@
+oracle_table:
+  kind: mobs
+  entries:
+    - { w: 10, id: "mb-skulker-moth", name: "lint moth", desc: "Two soft wings stir the dust.", balance_ref: "mob" }
+    - { w: 10, id: "mb-skulker-mouse", name: "spool mouse", desc: "Its tail unwinds as it runs.", balance_ref: "mob" }
+    - { w: 10, id: "mb-common-spider", name: "darning spider", desc: "A needle flashes at the end of each leg.", balance_ref: "mob" }
+    - { w: 10, id: "mb-common-sleeve", name: "stray sleeve", desc: "Its cuff opens and closes like a mouth.", balance_ref: "mob" }
+    - { w: 10, id: "mb-hunter-hound", name: "rag hound", desc: "It tracks the scent of warm wool.", balance_ref: "mob" }
+    - { w: 10, id: "mb-apex-tender", name: "loom tender", desc: "Its heavy wooden hands beat time.", balance_ref: "mob" }

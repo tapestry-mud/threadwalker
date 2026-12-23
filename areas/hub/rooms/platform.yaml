@@ -1,0 +1,13 @@
+id: "tapestry-mud-threadwalker:platform"
+area: hub
+name: "Platform Zero"
+description: "A brass bell hangs low enough for a child to reach. No tram waits here. The conductor still has his punch poised above a paper ticket. Stairs climb to the alley."
+tags: [safe]
+exits:
+  up: "tapestry-mud-threadwalker:alley"
+properties:
+  terrain: indoors
+spawns:
+  - mob: "tapestry-mud-threadwalker:conductor"
+    count: 1
+    tags: [persistent]

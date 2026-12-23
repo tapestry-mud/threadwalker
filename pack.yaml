@@ -12,7 +12,7 @@ name: "@tapestry-mud/threadwalker"
 version: "0.3.3"
 type: "world"
 display_name: "Threadwalker"
-description: "The Weaver's game -- a Tapestry-native world, empty and deployable, awaiting content."
+description: "Follow the missing Weaver through the Tapestry, beginning with The Last Shift."
 author: "Travis Haley"
 license: "MIT"
 
@@ -40,6 +40,8 @@ validation: strict
 tags: "tags.yml"
 
 content:
+  strings: "strings/**/*.yaml"
+  oracle: "areas/**/*-oracle-table.yaml"
   area_definitions: "areas/**/area.yaml"
   rooms: "areas/**/rooms/*.yaml"
   items: "areas/**/items/*.yaml"

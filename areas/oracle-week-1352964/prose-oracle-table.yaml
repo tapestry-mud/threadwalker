@@ -1,0 +1,67 @@
+oracle_table:
+  kind: prose
+  entries:
+    - { w: 10, id: "opener-0", name: "opener", desc: "Foot pedals rise and fall in empty stalls." }
+    - { w: 10, id: "opener-1", name: "opener", desc: "A single lamp swings over the benches." }
+    - { w: 10, id: "opener-2", name: "opener", desc: "Ropes sway in the draft." }
+    - { w: 10, id: "opener-3", name: "opener", desc: "The boards tremble with the work of a hundred feet." }
+    - { w: 10, id: "opener-4", name: "opener", desc: "Low beams bear the marks of old tools." }
+    - { w: 10, id: "opener-5", name: "opener", desc: "A web of bell cords hangs overhead." }
+    - { w: 10, id: "opener-6", name: "opener", desc: "Steam curls from a row of dye vats." }
+    - { w: 10, id: "opener-7", name: "opener", desc: "A narrow track runs through the dust." }
+    - { w: 10, id: "opener-8", name: "opener", desc: "A bent nail holds a ring of keys." }
+    - { w: 10, id: "opener-9", name: "opener", desc: "A pegged rail sags under rows of coats." }
+    - { w: 10, id: "opener-10", name: "opener", desc: "Bobbins clatter down a chute." }
+    - { w: 10, id: "opener-11", name: "opener", desc: "The floor slopes toward a bank of looms." }
+    - { w: 10, id: "opener-12", name: "opener", desc: "A rack of hammers rattles against the wall." }
+    - { w: 10, id: "opener-13", name: "opener", desc: "A timber wheel turns under the floor." }
+    - { w: 10, id: "opener-14", name: "opener", desc: "Brass shavings crunch beneath your boots." }
+    - { w: 10, id: "opener-15", name: "opener", desc: "Tall lockers stand open." }
+    - { w: 10, id: "opener-16", name: "opener", desc: "A cable hums under tension." }
+    - { w: 10, id: "opener-17", name: "opener", desc: "Pale strands cling to the joists." }
+    - { w: 10, id: "opener-18", name: "opener", desc: "A length of carpet unrolls ahead of you." }
+    - { w: 10, id: "opener-19", name: "opener", desc: "A dozen chairs face an empty desk." }
+    - { w: 10, id: "opener-20", name: "opener", desc: "A punch clock ticks twice to every heartbeat." }
+    - { w: 10, id: "opener-21", name: "opener", desc: "A loose drive belt slaps a wooden post." }
+    - { w: 10, id: "opener-22", name: "opener", desc: "A kettle whistles on an iron stove." }
+    - { w: 10, id: "opener-23", name: "opener", desc: "The wallpaper puckers around a hidden door." }
+    - { w: 10, id: "detail-24", name: "detail", desc: "Every time card bears the same name, yours." }
+    - { w: 10, id: "detail-25", name: "detail", desc: "A mug has left a wet ring on a ledger." }
+    - { w: 10, id: "detail-26", name: "detail", desc: "A bell rope is knotted just above your reach." }
+    - { w: 10, id: "detail-27", name: "detail", desc: "A chalk hand points at the words, \"Find the bell keeper.\"" }
+    - { w: 10, id: "detail-28", name: "detail", desc: "On a scrap of paper someone has practiced the Weaver's signature." }
+    - { w: 10, id: "detail-29", name: "detail", desc: "A row of little brass shoes waits for the shift to end." }
+    - { w: 10, id: "detail-30", name: "detail", desc: "Someone has scratched a tally into the wood." }
+    - { w: 10, id: "detail-31", name: "detail", desc: "A stool rocks on three good legs." }
+    - { w: 10, id: "atmosphere-32", name: "atmosphere", desc: "The air smells of wet wool." }
+    - { w: 10, id: "atmosphere-33", name: "atmosphere", desc: "Hot brass scents the air." }
+    - { w: 10, id: "atmosphere-34", name: "atmosphere", desc: "A tremor climbs your heels." }
+    - { w: 10, id: "atmosphere-35", name: "atmosphere", desc: "Somebody hums a tune you almost know." }
+    - { w: 10, id: "atmosphere-36", name: "atmosphere", desc: "You taste copper." }
+    - { w: 10, id: "atmosphere-37", name: "atmosphere", desc: "A pulley squeaks in time with your breathing." }
+    - { w: 10, id: "opener-38", name: "opener", desc: "Long strips of cloth hang like curtains." }
+    - { w: 10, id: "opener-39", name: "opener", desc: "A cold draft lifts the corners of the patterns." }
+    - { w: 10, id: "opener-40", name: "opener", desc: "Iron rails cross overhead." }
+    - { w: 10, id: "opener-41", name: "opener", desc: "Hundreds of cut ends curl underfoot." }
+    - { w: 10, id: "opener-42", name: "opener", desc: "A single thread holds two stone slabs together." }
+    - { w: 10, id: "opener-43", name: "opener", desc: "Scissors hang from hooks in the rafters." }
+    - { w: 10, id: "opener-44", name: "opener", desc: "The ceiling slopes low over a line of tables." }
+    - { w: 10, id: "opener-45", name: "opener", desc: "Narrow windows admit a sliver of moonlight." }
+    - { w: 10, id: "opener-46", name: "opener", desc: "A paper pattern rustles in the dark." }
+    - { w: 10, id: "opener-47", name: "opener", desc: "A cold light shines through the floorboards." }
+    - { w: 10, id: "opener-48", name: "opener", desc: "A heap of buttons shifts underfoot." }
+    - { w: 10, id: "opener-49", name: "opener", desc: "Long needles stand upright in a block of wax." }
+    - { w: 10, id: "detail-50", name: "detail", desc: "Each scrap has a different date stitched into the hem." }
+    - { w: 10, id: "detail-51", name: "detail", desc: "The word \"RETURNED\" is stamped on every bundle." }
+    - { w: 10, id: "detail-52", name: "detail", desc: "A paper pattern has the exact shape of your hand." }
+    - { w: 10, id: "detail-53", name: "detail", desc: "A sleeve twitches on a hook." }
+    - { w: 10, id: "detail-54", name: "detail", desc: "An order slip calls for one new Weaver." }
+    - { w: 10, id: "detail-55", name: "detail", desc: "A spool spins steadily on a steel pin." }
+    - { w: 10, id: "detail-56", name: "detail", desc: "A thimble rolls in a slow circle." }
+    - { w: 10, id: "detail-57", name: "detail", desc: "A trail of snipped knots ends at your feet." }
+    - { w: 10, id: "atmosphere-58", name: "atmosphere", desc: "Cold air numbs your fingertips." }
+    - { w: 10, id: "atmosphere-59", name: "atmosphere", desc: "A sharp smell of oil catches in your throat." }
+    - { w: 10, id: "atmosphere-60", name: "atmosphere", desc: "A faint tug travels up your wrist." }
+    - { w: 10, id: "atmosphere-61", name: "atmosphere", desc: "The floor feels as smooth as a blade." }
+    - { w: 10, id: "atmosphere-62", name: "atmosphere", desc: "The scrape of a whetstone sets your teeth on edge." }
+    - { w: 10, id: "atmosphere-63", name: "atmosphere", desc: "A needle drops with a tiny chime." }

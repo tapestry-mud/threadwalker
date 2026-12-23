@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:wall'
+area: greenwood
+name: The Moss Wall
+description: Birch trees grow out of the gaps in a wall built to keep out something much taller than you. Broken hazel branches point east.
+exits:
+  east: 'tapestry-mud-threadwalker:snare'
+  south: 'tapestry-mud-threadwalker:thorns'
+  west: 'tapestry-mud-threadwalker:ridge'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:boar'
+    count: 1

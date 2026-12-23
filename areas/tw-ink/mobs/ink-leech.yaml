@@ -1,0 +1,28 @@
+id: 'tapestry-mud-threadwalker:ink-leech'
+name: an ink leech
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - leech
+  - ink
+stats:
+  strength: 12
+  dexterity: 20
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 170
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 31
+  xp_value: 52
+  gold_min: 6
+  gold_max: 13
+  description: A signature pulses behind its pale skin.
+  damage_dice: 1d6+6
+  combat_name: bite

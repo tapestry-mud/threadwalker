@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:belt'
+name: a poacher's belt
+type: item
+tags:
+  - equippable
+keywords:
+  - belt
+properties:
+  weight: 1
+  value: 9
+  slot: waist
+  description: A silver wire is hidden between the layers.
+  rarity: rare
+modifiers:
+  - stat: maxHp
+    value: 12

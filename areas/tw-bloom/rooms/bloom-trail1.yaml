@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:bloom-trail1'
+area: tw-bloom
+name: The Pollination Walk
+description: An old woman walks between the hives in a veil of smoke. A hundred voices murmur the names of their streets.
+exits:
+  east: 'tapestry-mud-threadwalker:bloom-relay'
+  west: 'tapestry-mud-threadwalker:bloom-trail2'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:bloom-wisp'
+    count: 1

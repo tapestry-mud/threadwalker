@@ -1,0 +1,52 @@
+id: 'tapestry-mud-threadwalker:forge-harl'
+name: Foreman Harl
+type: npc
+tags:
+  - no_regen
+  - manual_loot
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - harl
+  - foreman
+stats:
+  strength: 10
+  dexterity: 14
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 170
+  max_resource: 0
+  max_movement: 100
+equipment:
+  - 'tapestry-mud-threadwalker:forge-maul'
+properties:
+  mob_level: 11
+  xp_value: 68
+  gold_min: 2
+  gold_max: 5
+  description: Bare soles black with scale, he keeps one heel on the track. A brass token glows under his hammer.
+  damage_dice: 2d5+2
+  swell_early_whiff: Your guard is already falling when the blow lands.
+  swell_window: threadwalker-counter
+  swell_tell: full
+  swell_baseline_gap_ticks: 42
+  swell_jitter_ticks: 7
+  swell_telegraph_ticks: 24
+  swell_window_ticks: 70
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line1_tell_full: 'The hammer swings in a flat arc at your ribs. Wait for the opening, then <tw.command>SIDESTEP</tw.command>.'
+  swell_line1_tell_shape: The hammer swings in a flat arc at your ribs.
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_line2_tell_full: 'Harl grips the haft with both hands and lifts it high. Wait for the opening, then <tw.command>BRACE</tw.command>.'
+  swell_line2_tell_shape: Harl grips the haft with both hands and lifts it high.
+  swell_chunk_pct: 28
+  swell_whiff_pct: 24
+  swell_weather_pct: 27
+  swell_narration_countered: The thread snaps back against your foe.
+  swell_narration_whiffed: You read the movement wrong. The blow gets through.
+  swell_narration_weathered: The opening closes. You take the full weight of the blow.

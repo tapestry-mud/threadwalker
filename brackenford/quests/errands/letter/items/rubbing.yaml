@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:rubbing'
+name: a charcoal rubbing
+type: item
+tags: []
+keywords:
+  - rubbing
+properties:
+  weight: 1
+  value: 0
+  description: Three letters and the faint impression of a thumb.

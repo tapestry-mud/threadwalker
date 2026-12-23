@@ -1,0 +1,18 @@
+id: 'tapestry-mud-threadwalker:sword'
+name: a short iron sword
+type: item
+tags:
+  - equippable
+keywords:
+  - sword
+  - iron
+properties:
+  weight: 1
+  value: 9
+  slot: wield
+  description: An iron nail driven crooked through the grip gives your thumb a rest.
+  rarity: common
+  damage_dice: 2d5+1
+modifiers:
+  - stat: strength
+    value: 1

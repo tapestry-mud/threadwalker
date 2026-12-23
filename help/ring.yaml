@@ -1,0 +1,15 @@
+id: ring
+title: Ring the Shift Bell
+category: combat
+role: player
+keywords: [bell, shift]
+brief: Help a friend counter the cutter from another room.
+body: |
+  In the shared school, defeat the bell keeper. Stay at the Shift Bell
+  while a friend fights the cutter. Each time you hear "The bell hums",
+  type <tw.command>RING BELL</tw.command>. You can ring during the warning or while the counter
+  is still open. Once the fighter answers, wait for the next hum.
+  One ring adds two seconds to this opening only. Stay at the bell to
+  help again or go join the fight. Either station earns credit on victory.
+  Agree who will <tw.command>GET NOTES FROM CORPSE</tw.command> before you <tw.command>LEAVE</tw.command>.
+see_also: [counters, map]

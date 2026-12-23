@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:road'
+area: brackenford
+name: The Northern Road
+description: Through a gap in the stone fence you can see the roof of your father's barn. A loose rail rests against the post. You promised to fix that before the dance.
+exits:
+  north: 'tapestry-mud-threadwalker:lodge'
+  south: 'tapestry-mud-threadwalker:green'
+  west: 'tapestry-mud-threadwalker:field'
+properties:
+  terrain: outdoors
+tags:
+  - safe

@@ -1,0 +1,6 @@
+modules: []
+packs:
+  '@tapestry/core':
+    enabled: true
+  '@tapestry-mud/threadwalker':
+    enabled: true

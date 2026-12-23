@@ -1,0 +1,6 @@
+id: lift
+title: Lending a hand
+role: player
+category: world
+brief: Use LIFT RAIL beside the fence on the Northern Road.
+body: At the barn, <tw.command>LIFT SACK</tw.command> to help your father. Use <tw.command>LIFT RAIL</tw.command> beside the fence on the Northern Road when the story calls for it. <tw.command>QUESTS</tw.command> shows the current step.

@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:forge-road'
+area: tw-forge
+name: Rail Mill
+description: 'Two bars glow orange on the rollers. They twist into rails, still joined like the legs of a tuning fork.'
+exits:
+  east: 'tapestry-mud-threadwalker:forge-fork'
+  north: 'tapestry-mud-threadwalker:forge-gate'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:forge-bender'
+    count: 1
