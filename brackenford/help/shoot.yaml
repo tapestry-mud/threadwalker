@@ -1,0 +1,6 @@
+id: shoot
+title: Festival archery
+role: player
+category: world
+brief: Festival archery in Brackenford.
+body: 'At the field west of the Northern Road, <tw.command>SHOOT</tw.command> to begin. <tw.command>SHOOT LEFT</tw.command>, <tw.command>SHOOT MIDDLE</tw.command> or <tw.command>SHOOT RIGHT</tw.command> at the red crow. Two consecutive hits win a ribbon. Each archer has their own targets.'

@@ -1,0 +1,48 @@
+id: 'tapestry-mud-threadwalker:poacher'
+name: a wire poacher
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - poacher
+stats:
+  strength: 10
+  dexterity: 12
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 56
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 6
+  xp_value: 60
+  gold_min: 1
+  gold_max: 8
+  description: The wire has worn deep grooves into both hands. He keeps checking his pocket for a silver whistle.
+  damage_dice: 2d4+1
+  combat_name: snare
+  swell_window: threadwalker-counter
+  swell_tell: full
+  swell_baseline_gap_ticks: 38
+  swell_jitter_ticks: 6
+  swell_telegraph_ticks: 22
+  swell_window_ticks: 66
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_chunk_pct: 36
+  swell_whiff_pct: 18
+  swell_weather_pct: 20
+  swell_early_whiff: You move too soon. The blow catches you off balance.
+  swell_line1_tell_shape: A loop of wire skims sideways at your ankles.
+  swell_line1_tell_full: 'A loop of wire skims sideways at your ankles. Wait for the opening, then <tw.command>SIDESTEP</tw.command>.'
+  swell_line2_tell_shape: The poacher lifts a heavy branch overhead.
+  swell_line2_tell_full: 'The poacher lifts a heavy branch overhead. Wait for the opening, then <tw.command>BRACE</tw.command>.'
+equipment:
+  - 'tapestry-mud-threadwalker:belt'

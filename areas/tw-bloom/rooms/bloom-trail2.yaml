@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:bloom-trail2'
+area: tw-bloom
+name: The White Hives
+description: 'Every box has a house number. At number nine, bees have made a tiny brass knocker out of wax.'
+exits:
+  east: 'tapestry-mud-threadwalker:bloom-trail1'
+  west: 'tapestry-mud-threadwalker:bloom-trail3'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:bloom-sentinel'
+    count: 1

@@ -1,0 +1,8 @@
+id: 'tapestry-mud-threadwalker:forge-relay'
+area: tw-forge
+name: The Great Bellows
+description: A catwalk ends at the long leather lungs of the forge. A white cord leads from the bellows to the hammer arm.
+exits:
+  west: 'tapestry-mud-threadwalker:forge-side'
+properties:
+  terrain: indoors

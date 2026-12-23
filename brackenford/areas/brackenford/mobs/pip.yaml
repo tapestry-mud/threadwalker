@@ -1,0 +1,24 @@
+id: 'tapestry-mud-threadwalker:pip'
+name: Pip the cook
+type: npc
+tags:
+  - no_kill
+  - persistent
+base_disposition: friendly
+behavior: stationary
+keywords:
+  - pip
+script: mobs/village.js
+stats:
+  strength: 10
+  dexterity: 10
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 90
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 1
+  description: There is a long line of little burns up one forearm.

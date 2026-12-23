@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:watch-entry'
+area: tw-watch
+name: The Kite Mooring
+description: A rope ladder ends in thin air. You step off onto a fort held aloft by thousands of paper kites. Someone has drawn the same little girl on every one.
+tags:
+  - safe
+exits:
+  north: 'tapestry-mud-threadwalker:watch-fork'
+properties:
+  terrain: indoors

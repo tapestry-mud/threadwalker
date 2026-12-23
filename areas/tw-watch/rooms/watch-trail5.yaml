@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:watch-trail5'
+area: tw-watch
+name: A Narrow Spar
+description: A row of little bells runs along the spar. One of them rings four times and a voice far below shouts Ready!
+exits:
+  east: 'tapestry-mud-threadwalker:watch-arsenal'
+  north: 'tapestry-mud-threadwalker:watch-gate'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:watch-jackal'
+    count: 1

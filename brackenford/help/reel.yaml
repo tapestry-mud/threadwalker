@@ -1,0 +1,10 @@
+id: reel
+title: The first dance
+role: player
+category: world
+brief: The first dance in Brackenford.
+body: |
+  Win the archery ribbon and choose an apprenticeship in either order.
+  <tw.command>TRADECRAFT</tw.command> shows what you still need. Wearing the ribbon is optional.
+  From the green go south twice to the Bent Spoon, then east.
+  Type <tw.command>REEL</tw.command> to dance. You can return to the forest afterward.

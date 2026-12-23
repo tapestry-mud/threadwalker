@@ -1,0 +1,22 @@
+id: tapestry
+title: Destinations from Selvedge
+category: movement
+role: player
+keywords: [selvedge, city, town, square]
+brief: Find a hunt or get back to the city.
+body: |
+  <tw.command>RECALL</tw.command> returns you to the Academy until you earn your first
+  thread from The Last Shift. Then it brings you to Waystone Square.
+  From the Academy go south twice to the square. West is the tavern.
+  East is the market. South twice takes you to the smithy.
+  <tw.command>LIST</tw.command> shows stock. Try <tw.command>BUY CAP</tw.command> at the smithy.
+
+  North of the square is Tapestry Hall. Type <tw.command>TAPESTRY</tw.command> for destinations.
+  <tw.command>ENTER SHIFT</tw.command> joins the shared school. <tw.command>ENTER TEAR</tw.command> follows your progress.
+  Go north again for the Academy and <tw.command>ATTACK DUMMY</tw.command> for practice.
+  <tw.command>LEAVE</tw.command> returns from the school to the First Door.
+  <tw.command>ENTER CITY</tw.command> from there brings you back to Tapestry Hall.
+  After the Cutter, try <tw.command>ENTER FORGE</tw.command> in the Hall. Follow the
+  fourth knock through six shared hunts. <tw.command>CHRONICLE</tw.command> records progress,
+  routes, boss signals and rare equipment. Friends can join any hunt.
+see_also: [map, shift, counters, chronicle]

@@ -1,0 +1,17 @@
+id: "tapestry-mud-threadwalker:bash-folio"
+name: "a field manual titled Driving the Spike"
+type: item
+tags: [readable, consumable]
+keywords: [manual, book, folio, bash]
+properties:
+  weight: 1
+  value: 18
+  rarity: rare
+  consume_method: read
+  charges: 1
+  grants_ability: bash
+  grants_proficiency: 55
+  field_study: true
+  study_gain: 9
+  description: "A creased field manual on Bash. <tw.command>READ MANUAL</tw.command> to study it once."
+  text: "Set one boot behind the other. Drop your shoulder and drive through the far side of the target. The hammer is your whole body."

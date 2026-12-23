@@ -1,5 +1,8 @@
 import * as tapestry from "@tapestry/engine";
+import { enterHunt } from "../hunts/route.js";
 import { findPortalInRoom, enterThreadPortal, enterHubPortal } from "../portal.js";
+
+import { HALL, SCHOOL_DOOR, ACADEMY } from "../frontier.js";
 
 // enter (override) - portals first, keyword exits second.
 //
@@ -30,6 +33,21 @@ tapestry.commands.register({
             return;
         }
 
+        if (enterHunt(actor, keyword)) { return; }
+        if (keyword === "city" && (roomId === SCHOOL_DOOR || roomId === ACADEMY)) {
+            if (tapestry.world.teleportEntity(actor.entityId, HALL)) {
+                tapestry.world.sendRoomDescription(actor.entityId);
+            }
+            return;
+        }
+        if (roomId === HALL && (keyword === "shift" || keyword === "hard")) {
+            // Use the same fixture, key checks and public run as the walk-in route.
+            const door = findPortalInRoom(SCHOOL_DOOR, "door");
+            if (door) { enterThreadPortal(actor, door, keyword); }
+            else { actor.send("The school thread has gone slack.\r\n"); }
+            return;
+        }
+
         var portal = findPortalInRoom(roomId, keyword);
         if (portal) {
             var kind = tapestry.world.getProperty(portal.id, "portal_kind");
@@ -37,7 +55,7 @@ tapestry.commands.register({
                 enterHubPortal(actor, portal);
                 return;
             }
-            enterThreadPortal(actor, portal);
+            enterThreadPortal(actor, portal, keyword);
             return;
         }
 

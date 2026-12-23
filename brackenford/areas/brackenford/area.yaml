@@ -1,0 +1,10 @@
+area:
+  id: brackenford
+  name: Brackenford
+  level_range:
+    - 1
+    - 5
+  reset_interval: 0
+  occupied_modifier: 1
+  flags:
+    - safe

@@ -1,0 +1,23 @@
+id: harvest
+title: The Harvest Festival
+role: player
+category: world
+keywords: [brackenford, village, apprentice, festival]
+brief: Find work, fight safely and choose a trade.
+body: |
+  <tw.command>RECALL</tw.command> returns you to the green. <tw.command>MAP</tw.command> gives directions.
+  <tw.command>SAY WORK</tw.command> at the smithy, lodge, green, barn or inn.
+  <tw.command>QUESTS</tw.command> tracks errands. <tw.command>TRADECRAFT</tw.command> shows your options.
+  Earn level 5 with errands, archery, sparring and hunting.
+  Win the red ribbon at archery and choose a trade in either order.
+  From the green go south twice, then east. Type <tw.command>REEL</tw.command> to dance.
+
+  <tw.command>WEAR KNIFE</tw.command> first. Go east twice from the green and <tw.command>ATTACK DUMMY</tw.command>.
+  Wait for An opening! Sidestep a charge or brace under a heavy blow.
+  An early answer costs the opening. The dummy cannot hurt you.
+  Head north four times from the green and <tw.command>ATTACK STOAT</tw.command>.
+  <tw.command>LOOK FOX</tw.command> to scout. After a kill <tw.command>GET ALL FROM CORPSE</tw.command>.
+  <tw.command>REST</tw.command> to heal and <tw.command>STAND</tw.command> to continue.
+  The poacher sometimes pockets a silver whistle. Hunters can try <tw.command>PEEK POACHER</tw.command>.
+  <tw.command>LIST</tw.command> on Market Row shows gear and healing draughts.
+  <tw.command>FLEE</tw.command> if hurt. The forest restocks every 90 seconds.

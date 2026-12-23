@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:den'
+area: greenwood
+name: A Burrow Under the Bank
+description: A trail of eggshell leads to a jumble of roots. Something has lined its nest with the ribbons from last year's dance.
+exits:
+  east: 'tapestry-mud-threadwalker:ridge'
+  south: 'tapestry-mud-threadwalker:ford'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:badger'
+    count: 1

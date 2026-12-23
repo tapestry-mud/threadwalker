@@ -1,0 +1,16 @@
+id: "tapestry-mud-threadwalker:winter-cloak"
+name: "a cloak of winter blue"
+type: item
+tags: [equippable]
+keywords: [cloak, winter, blue]
+properties:
+  slot: cloak
+  weight: 1
+  value: 36
+  rarity: uncommon
+  description: "A hundred tiny swallows fly along the hem."
+modifiers:
+  - stat: wisdom
+    value: 1
+  - stat: maxHp
+    value: 14

@@ -1,0 +1,27 @@
+id: 'tapestry-mud-threadwalker:wolf'
+name: a lean wolf
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - wolf
+stats:
+  strength: 10
+  dexterity: 11
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 32
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 4
+  xp_value: 48
+  gold_min: 1
+  gold_max: 6
+  description: There is a snare mark around its neck.
+  damage_dice: 1d6+1
+  combat_name: bite

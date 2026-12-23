@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:forge-side'
+area: tw-forge
+name: Quench Tank
+description: A belt hangs over the lip of a tank. Under the water a hand closes around the buckle and pulls it back.
+exits:
+  west: 'tapestry-mud-threadwalker:forge-fork'
+  east: 'tapestry-mud-threadwalker:forge-relay'
+  north: 'tapestry-mud-threadwalker:forge-trail6'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:forge-diver'
+    count: 1

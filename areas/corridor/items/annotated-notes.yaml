@@ -1,0 +1,18 @@
+id: "tapestry-mud-threadwalker:annotated-notes"
+name: "the red-stitched notes of the cutter"
+type: item
+tags: [readable, consumable]
+keywords: [notes, notebook, manual, book, cutter]
+properties:
+  weight: 1
+  value: 40
+  rarity: rare
+  consume_method: "read"
+  charges: 1
+  grants_ability: "kick"
+  grants_proficiency: 55
+  field_study: true
+  study_gain: 7
+  study_bonus_skill: "parry"
+  description: "A pocket notebook of close fighting drills. <tw.command>READ NOTES</tw.command> to study it once."
+  text: "Eleven boot prints cross the page. The twelfth is a scuff. Here, the cutter writes, is where you turn your heel. In red ink, a second hand has drawn a blade sliding past a wrist. Turn it. Never catch it."

@@ -1,0 +1,27 @@
+id: 'tapestry-mud-threadwalker:mink'
+name: a black mink
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - mink
+stats:
+  strength: 10
+  dexterity: 10
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 19
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 2
+  xp_value: 36
+  gold_min: 1
+  gold_max: 4
+  description: A row of silver scales gleams on its nose.
+  damage_dice: 1d4
+  combat_name: claw

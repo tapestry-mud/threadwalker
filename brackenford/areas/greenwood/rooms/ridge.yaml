@@ -1,0 +1,14 @@
+id: 'tapestry-mud-threadwalker:ridge'
+area: greenwood
+name: The Windbreak
+description: Saplings grow thick around a ring of black stones. A low growl comes from the pines to the north. The ground to the east has been torn up by tusks.
+exits:
+  north: 'tapestry-mud-threadwalker:pines'
+  east: 'tapestry-mud-threadwalker:wall'
+  south: 'tapestry-mud-threadwalker:oak'
+  west: 'tapestry-mud-threadwalker:den'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:wolf'
+    count: 1

@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:ford'
+area: greenwood
+name: The Fox Ford
+description: 'The water is shallow. Something with four toes has crossed here twice, and a reed basket lies overturned in the mud. A russet tail flicks between the stones.'
+exits:
+  north: 'tapestry-mud-threadwalker:den'
+  east: 'tapestry-mud-threadwalker:oak'
+  west: 'tapestry-mud-threadwalker:pool'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:fox'
+    count: 1

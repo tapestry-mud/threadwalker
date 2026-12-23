@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:bloom-lair'
+area: tw-bloom
+name: The Mother Tree
+description: A single apple shines among bare branches. In the curve of its skin you can see the night sky over a city that has no children.
+exits:
+  east: 'tapestry-mud-threadwalker:bloom-gate'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:bloom-briar'
+    count: 1

@@ -1,0 +1,11 @@
+id: greyback
+title: Reading Greyback's attacks
+role: player
+category: combat
+brief: Learn when to sidestep or brace against Greyback.
+body: |
+  Watch the wolf, then wait for "An opening!" before typing.
+  Low lunge at your knee - <tw.command>SIDESTEP</tw.command>
+  Rears up with paws spread - <tw.command>BRACE</tw.command>
+  Type just the counter once. An early move costs you that opening.
+  To practice safely, go east twice from the green and <tw.command>ATTACK DUMMY</tw.command>.

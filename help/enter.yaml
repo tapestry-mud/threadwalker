@@ -1,0 +1,16 @@
+id: enter
+override: true
+title: Enter
+category: movement
+role: player
+keywords: [portal, gateway, passage, tear, door]
+brief: Step through a portal or named passage.
+body: |
+  In the Tapestry Hall, type <tw.command>ENTER TEAR</tw.command> to reach your next door.
+  At the First Door, type <tw.command>ENTER DOOR</tw.command> to start the thread. To visit
+  the guide first, go <tw.command>UP</tw.command>. Go <tw.command>DOWN</tw.command> to return to the door.
+
+  Carrying a thread through its own door starts the harder Unraveling.
+  Leave that thread behind for a normal run.
+
+  For other named passages, type <tw.command>ENTER</tw.command> followed by the passage name.

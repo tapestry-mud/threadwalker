@@ -1,0 +1,52 @@
+id: 'tapestry-mud-threadwalker:watch-oris'
+name: Captain Oris
+type: npc
+tags:
+  - no_regen
+  - manual_loot
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - oris
+  - captain
+stats:
+  strength: 11
+  dexterity: 20
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 460
+  max_resource: 0
+  max_movement: 100
+equipment:
+  - 'tapestry-mud-threadwalker:watch-spear'
+properties:
+  mob_level: 29
+  xp_value: 92
+  gold_min: 5
+  gold_max: 11
+  description: His hand keeps going to the empty pocket over his heart. A few short red fibres cling to the seam.
+  damage_dice: 3d5+4
+  swell_early_whiff: Your guard is already falling when the blow lands.
+  swell_window: threadwalker-counter
+  swell_tell: shape
+  swell_baseline_gap_ticks: 36
+  swell_jitter_ticks: 7
+  swell_telegraph_ticks: 24
+  swell_window_ticks: 55
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line1_tell_full: 'One white feather drifts sideways against the wind. Wait for the opening, then <tw.command>SIDESTEP</tw.command>.'
+  swell_line1_tell_shape: One white feather drifts sideways against the wind.
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_line2_tell_full: 'Above the captain the stars go out all at once. Wait for the opening, then <tw.command>BRACE</tw.command>.'
+  swell_line2_tell_shape: Above the captain the stars go out all at once.
+  swell_chunk_pct: 21
+  swell_whiff_pct: 33
+  swell_weather_pct: 36
+  swell_narration_countered: The thread snaps back against your foe.
+  swell_narration_whiffed: You read the movement wrong. The blow gets through.
+  swell_narration_weathered: The opening closes. You take the full weight of the blow.

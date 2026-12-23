@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:ink-trail1'
+area: tw-ink
+name: The Index of Children
+description: You pull out the drawer marked ORIS. A brass spring snaps it shut on a scrap of red wool.
+exits:
+  north: 'tapestry-mud-threadwalker:ink-fork'
+  south: 'tapestry-mud-threadwalker:ink-trail2'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:ink-spider'
+    count: 1

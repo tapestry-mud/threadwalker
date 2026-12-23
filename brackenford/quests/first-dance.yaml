@@ -1,0 +1,32 @@
+id: 'tapestry-mud-threadwalker:first-dance'
+name: A Place in the First Dance
+type: main
+repeatable: false
+abandonable: false
+stages:
+  - id: harvest
+    description: Someone signed you up for the first dance. Only apprentices with a red harvest ribbon get the floor. Do these in either order.
+    hint: First, help Garrick fit the mill cart wheel. He needs a fighter to check the Windbreak. Wear your sword, kill the wolf and GET PELT FROM CORPSE. Use BASH when its opening appears. Sell the pelt to Pella for coin. Errands and hunts both earn experience toward level 5. Then choose a trade and shoot the red crow at the archery field.
+    objectives:
+      - id: pelt
+        type: collect
+        target: 'tapestry-mud-threadwalker:pelt'
+        description: Hunt the wolf at the Windbreak and bring back its pelt. Wear your sword. From the green go NORTH five times. GET PELT FROM CORPSE.
+      - id: market
+        type: visit
+        target: 'tapestry-mud-threadwalker:market'
+        description: Sell the pelt to Pella on Market Row and look at her gear. From the green go NORTH, then EAST. SELL PELT and LIST.
+      - id: archery
+        type: milestone
+        description: Win the ribbon. NORTH then WEST from the green. SHOOT and hit the red crow twice in a row.
+      - id: trade
+        type: milestone
+        description: Take an apprenticeship at level 5. TRADECRAFT lists the teachers and their jobs.
+  - id: invitation
+    description: The fiddler is tuning up. Time to find out who signed your name.
+    hint: From the green go SOUTH twice to the Bent Spoon, then EAST. Type REEL on the Lantern Floor.
+    objectives:
+      - id: reel
+        type: milestone
+        description: Dance the first reel. From the green go SOUTH twice, then EAST and type REEL.
+rewards: {}

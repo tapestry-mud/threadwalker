@@ -1,0 +1,46 @@
+id: 'tapestry-mud-threadwalker:practice-dummy'
+name: a spring-loaded practice dummy
+type: npc
+tags:
+  - counter_trainer
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - dummy
+  - practice
+  - target
+stats:
+  strength: 1
+  dexterity: 1
+  constitution: 10
+  intelligence: 1
+  wisdom: 1
+  luck: 1
+  max_hp: 100
+  max_resource: 0
+  max_movement: 0
+properties:
+  mob_level: 1
+  xp_value: 0
+  description: Garrick has wrapped a wooden hammer in old aprons. <tw.command>ATTACK DUMMY</tw.command> to try a real counter without taking damage.
+  swell_early_whiff: 'The padded hammer taps your ribs. ''You moved on the wind-up,'' Garrick says. ''Wait for An opening!'''
+  swell_window: threadwalker-counter
+  swell_tell: full
+  swell_baseline_gap_ticks: 1
+  swell_jitter_ticks: 0
+  swell_telegraph_ticks: 30
+  swell_window_ticks: 90
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line1_tell_full: 'The dummy swings sideways for a <danger>STRIKE</danger>. Garrick calls, ''Wait for the opening, then type <tw.command>SIDESTEP</tw.command> to slip past the hammer.'''
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_line2_tell_full: 'The dummy raises its hammer for a <danger>SLAM</danger>. Garrick calls, ''Wait for the opening, then type <tw.command>BRACE</tw.command> to hold your ground.'''
+  swell_chunk_pct: 100
+  swell_whiff_pct: 0
+  swell_weather_pct: 0
+  swell_narration_countered: 'You turn the hammer back on the dummy. The spring snaps shut and the dummy folds in half. [0 HP] ''Right on the beat!'' Garrick cheers.'
+  swell_narration_whiffed: 'The padded hammer bumps your shoulder. ''Good timing,'' Garrick says. ''<tw.command>SIDESTEP</tw.command> a strike. <tw.command>BRACE</tw.command> a slam.'''
+  swell_narration_weathered: 'The hammer brushes your sleeve. ''Watch for An opening! Then type the word in brackets,'' Garrick says.'

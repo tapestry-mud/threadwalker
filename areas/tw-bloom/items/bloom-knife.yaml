@@ -1,0 +1,15 @@
+id: 'tapestry-mud-threadwalker:bloom-knife'
+name: a honey knife
+type: item
+tags:
+  - equippable
+keywords:
+  - knife
+  - honey
+properties:
+  slot: wield
+  weight: 2
+  value: 32
+  rarity: rare
+  damage_dice: 4d6+4
+  description: A bead of amber hangs from the tip.

@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:gate'
+area: brackenford
+name: The Old Forest Gate
+description: 'The gate was hung long before anyone cleared these fields. There''s no wall on either side. Beyond it, the trail splits at a fallen oak.'
+exits:
+  north: 'tapestry-mud-threadwalker:oak'
+  south: 'tapestry-mud-threadwalker:lodge'
+properties:
+  terrain: outdoors
+tags:
+  - safe

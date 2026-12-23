@@ -1,0 +1,22 @@
+id: 'tapestry-mud-threadwalker:green'
+area: brackenford
+name: The Village Green
+description: 'Somebody has run red ribbons between the oaks. Small children jump for them with muddy hands. Merrin peels an apple by the well, taking bets on who will fall in first. <tw.command>READ BOARD</tw.command> for the festival notices.'
+exits:
+  north: 'tapestry-mud-threadwalker:road'
+  east: 'tapestry-mud-threadwalker:smithy'
+  south: 'tapestry-mud-threadwalker:market'
+  west: 'tapestry-mud-threadwalker:bridge'
+properties:
+  terrain: outdoors
+tags:
+  - safe
+  - recall_point
+  - entry_point
+spawns:
+  - mob: 'tapestry-mud-threadwalker:merrin'
+    count: 1
+    tags:
+      - persistent
+fixtures:
+  - 'tapestry-mud-threadwalker:board'

@@ -1,0 +1,22 @@
+server:
+  name: "Threadwalker - Brackenford"
+  telnet_port: 40891
+  websocket_port: 40892
+  max_connections: 12
+  tick_rate_ms: 100
+game:
+  spawn_room: "tapestry-mud-threadwalker:green"
+  look_on_creation: false
+llm:
+  provider: none
+telemetry:
+  enabled: false
+persistence:
+  save_path: "./data/saves"
+  connections_path: "./data/connections"
+  rooms_path: "./data/areas"
+  autosave_interval: 3000
+  max_login_attempts: 5
+admin:
+  handle: "TODO"
+

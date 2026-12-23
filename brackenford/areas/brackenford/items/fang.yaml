@@ -1,0 +1,19 @@
+id: 'tapestry-mud-threadwalker:fang'
+name: the silver fang of Greyback
+type: item
+tags:
+  - equippable
+keywords:
+  - fang
+  - silver
+properties:
+  weight: 1
+  value: 9
+  slot: neck
+  description: A bright tooth on a leather cord. It hums when you face north.
+  rarity: rare
+modifiers:
+  - stat: maxHp
+    value: 18
+  - stat: strength
+    value: 1

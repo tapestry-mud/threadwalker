@@ -1,0 +1,19 @@
+id: "tapestry-mud-threadwalker:platform-key"
+name: "the Key to Platform Zero"
+type: item
+tags: [equippable, readable]
+keywords: [key, brass, platform, zero]
+properties:
+  slot: held
+  weight: 1
+  value: 1
+  rarity: epic
+  description: "A toothless brass key on a length of violet thread. Tiny letters stand out along its spine."
+  text: "There is a door on the far side of the Loom. When you come for me, bring everyone.\r\nFour small notches follow the words. The last is still warm."
+modifiers:
+  - stat: maxHp
+    value: 20
+  - stat: luck
+    value: 2
+  - stat: wisdom
+    value: 2

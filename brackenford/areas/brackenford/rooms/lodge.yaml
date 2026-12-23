@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:lodge'
+area: brackenford
+name: The Hunter's Lodge
+description: A hide dries on a frame outside. Lysa is picking burrs out of a hound's ear and whispering terrible things about the fox. <tw.command>SAY WORK</tw.command> to lend a hand.
+exits:
+  north: 'tapestry-mud-threadwalker:gate'
+  south: 'tapestry-mud-threadwalker:road'
+properties:
+  terrain: outdoors
+tags:
+  - safe
+spawns:
+  - mob: 'tapestry-mud-threadwalker:lysa'
+    count: 1
+    tags:
+      - persistent

@@ -1,0 +1,6 @@
+id: track
+title: Casting a print
+role: player
+category: world
+brief: Casting a print in Brackenford.
+body: <tw.command>SAY WORK</tw.command> at the lodge. Go north twice then west and <tw.command>TRACK</tw.command> at the ford. Return the cast to Lysa.

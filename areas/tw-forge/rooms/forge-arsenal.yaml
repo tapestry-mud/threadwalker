@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:forge-arsenal'
+area: tw-forge
+name: The Rivet Pit
+description: A tram stands on its side. Someone is riveting iron plates over the windows from outside.
+exits:
+  north: 'tapestry-mud-threadwalker:forge-trail4'
+  south: 'tapestry-mud-threadwalker:forge-trail6'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:forge-riveter'
+    count: 1

@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:tide-cable'
+area: tw-tide
+name: A Coil of Cable
+description: A silver ticket punch is wedged in the hook. Its jaws are just the width of the holes in the roof.
+exits:
+  south: 'tapestry-mud-threadwalker:tide-wire'
+  north: 'tapestry-mud-threadwalker:tide-roof'
+properties:
+  terrain: indoors

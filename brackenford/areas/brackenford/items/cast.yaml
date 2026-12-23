@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:cast'
+name: a clay paw print
+type: item
+tags: []
+keywords:
+  - cast
+properties:
+  weight: 1
+  value: 0
+  description: 'Four toes, a nick in the left pad.'

@@ -1,0 +1,17 @@
+id: "tapestry-mud-threadwalker:kick-folio"
+name: "a field manual titled Footwork on a Moving Tram"
+type: item
+tags: [readable, consumable]
+keywords: [manual, book, folio, kick]
+properties:
+  weight: 1
+  value: 18
+  rarity: rare
+  consume_method: read
+  charges: 1
+  grants_ability: kick
+  grants_proficiency: 55
+  field_study: true
+  study_gain: 9
+  description: "A creased field manual on Kick. <tw.command>READ MANUAL</tw.command> to study it once."
+  text: "Watch the brass loops overhead. When they swing your way, let the sway of the car carry your heel into the next seat."

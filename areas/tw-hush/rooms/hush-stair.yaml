@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:hush-stair'
+area: tw-hush
+name: The Back of the Sign
+description: The lost street sign reads HOME on the back. Your reflection in the shop glass moves a moment before you do.
+exits:
+  down: 'tapestry-mud-threadwalker:hush-road'
+  west: 'tapestry-mud-threadwalker:hush-attic'
+properties:
+  terrain: indoors

@@ -1,0 +1,9 @@
+id: "tapestry-mud-threadwalker:departures"
+name: "a chalkboard of departures"
+type: item
+tags: [readable, fixture, no_get]
+keywords: [chalkboard, board, departures]
+properties:
+  weight: 0
+  value: 0
+  text: "The Last Shift: <tw.command>ENTER SHIFT</tw.command> for the school.\r\nThe Missing Street: follow the fourth knock with <tw.command>ENTER FORGE</tw.command>.\r\n<tw.command>TAPESTRY</tw.command> lists departures. <tw.command>CHRONICLE</tw.command> records your hunts."

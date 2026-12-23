@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:bloom-side'
+area: tw-bloom
+name: The Grafting Beds
+description: Among the broken pots a green eye opens. A line of blue thread runs from the pupil to the irrigation pump.
+exits:
+  south: 'tapestry-mud-threadwalker:bloom-fork'
+  west: 'tapestry-mud-threadwalker:bloom-relay'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:bloom-pruner'
+    count: 1

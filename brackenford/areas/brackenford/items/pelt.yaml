@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:pelt'
+name: a russet pelt
+type: item
+tags:
+  - equippable
+keywords:
+  - pelt
+properties:
+  weight: 1
+  value: 9
+  slot: cloak
+  description: The tips of the ears are black.
+  rarity: common
+modifiers:
+  - stat: maxHp
+    value: 6

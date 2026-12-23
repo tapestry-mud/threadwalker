@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:boots'
+name: a pair of field boots
+type: item
+tags:
+  - equippable
+keywords:
+  - boots
+properties:
+  weight: 1
+  value: 9
+  slot: feet
+  description: 'Double soles, made to last a winter.'
+  rarity: common
+modifiers:
+  - stat: maxHp
+    value: 8

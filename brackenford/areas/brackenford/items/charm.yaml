@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:charm'
+name: a slate charm
+type: item
+tags:
+  - equippable
+keywords:
+  - charm
+properties:
+  weight: 1
+  value: 9
+  slot: neck
+  description: A little slate meant to carry a single name.
+  rarity: common
+modifiers:
+  - stat: wisdom
+    value: 1

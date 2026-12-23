@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:tide-lair'
+area: tw-tide
+name: Carriage Nine
+description: A single dry seat faces the sea. Vessa is counting passengers by holding a mirror up to the empty seats.
+exits:
+  south: 'tapestry-mud-threadwalker:tide-gate'
+  up: 'tapestry-mud-threadwalker:tide-roof'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:tide-vessa'
+    count: 1

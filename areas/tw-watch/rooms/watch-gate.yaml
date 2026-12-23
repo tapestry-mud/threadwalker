@@ -1,0 +1,14 @@
+id: 'tapestry-mud-threadwalker:watch-gate'
+area: tw-watch
+name: The Night Battery
+description: The guns all point down. There is a drawing inside one barrel of a man in uniform holding hands with a child.
+exits:
+  west: 'tapestry-mud-threadwalker:watch-road'
+  north: 'tapestry-mud-threadwalker:watch-lair'
+  east: 'tapestry-mud-threadwalker:watch-trail1'
+  south: 'tapestry-mud-threadwalker:watch-trail5'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:watch-ram'
+    count: 1

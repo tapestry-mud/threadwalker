@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:ink-lair'
+area: tw-ink
+name: The Registry Seal
+description: 'A brass seal the size of a millstone hangs over the desk. Beneath it lies the first order, dated the night the thread snapped.'
+exits:
+  east: 'tapestry-mud-threadwalker:ink-slot'
+  south: 'tapestry-mud-threadwalker:ink-gate'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:ink-nim'
+    count: 1

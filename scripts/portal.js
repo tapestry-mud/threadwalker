@@ -1,14 +1,12 @@
 import * as tapestry from "@tapestry/engine";
 import { startRun, heldThreadFor } from "@tapestry/oracle";
-import { frontierRoomFor } from "./frontier.js";
+import { beginSchoolRun } from "./oracle/school-book.js";
+import { frontierRoomFor, graduated, SCHOOL_TEMPLATE, HALL, SCHOOL_DOOR } from "./frontier.js";
+import { enterHunt, nextChapter } from "./hunts/route.js";
 
 // portal.js - what happens when you walk into a portal fixture (spec 4).
 //
-// ONE PORTAL PER THREAD, TWO BEHAVIORS (spec 4.1): holding that thread's key takes
-// you to the Unraveling; not holding it takes you to the normal run. If you want
-// the normal run again after earning the thread, leave the thread in the hub. No
-// prompt, no menu, and the rule explains itself the first time somebody tries it.
-//
+// School entry is public by default. Only ENTER HARD selects its private replay.
 // WHY A FIXTURE AND NOT A KEYWORD EXIT: keyword exits are invisible in the room
 // render (ApiMessaging.SendRoomDescription builds its exits line from directional
 // exits only), which is exactly the invisible-command failure this design deletes.
@@ -57,8 +55,8 @@ function numberProp(itemId, name, fallback) {
 
 /** Walk a thread portal. Returns nothing; every failure path messages the actor
  *  and leaves them standing where they were. */
-export function enterThreadPortal(actor, portal) {
-    var templateId = String(tapestry.world.getProperty(portal.id, "template_id") || "");
+export function enterThreadPortal(actor, portal, keyword) {
+    var templateId = String(tapestry.world.getProperty(portal.id, "thread_template_id") || "");
     if (templateId === "" || templateId === "REPLACE_AT_BAKE") {
         actor.send("This door is not finished. Nothing is behind it yet.\r\n");
         return;
@@ -68,19 +66,31 @@ export function enterThreadPortal(actor, portal) {
         max: numberProp(portal.id, "band_max", 1),
         unravelingBoost: numberProp(portal.id, "unraveling_boost", 0)
     };
-    // Holding the thread keyed to THIS template takes you to the Unraveling. A
-    // thread from a different week is not this door's key and does nothing here
-    // (spec 7.4's second binding), which self-enforces the level gate: to hold
-    // week twenty's thread you must have cleared week twenty's normal run.
-    var mode = heldThreadFor(actor.entityId, templateId) ? "unraveling" : "normal";
+    var school = templateId === SCHOOL_TEMPLATE;
+    var keyed = heldThreadFor(actor.entityId, templateId);
+    if (school && keyword === "hard" && !keyed) {
+        actor.send("Carry the thread of The Last Shift to <tw.command>ENTER HARD</tw.command>. <tw.command>ENTER DOOR</tw.command> joins the shared school.\r\n");
+        return;
+    }
+    var mode = keyed && (!school || keyword === "hard") ? "unraveling" : "normal";
     if (mode === "unraveling") {
         actor.send("The thread in your hand goes taut, and the door opens onto something older and much less kind.\r\n");
     }
-    startRun(actor, templateId, band, mode, actor.roomId);
+    var returnRoom = school && actor.roomId === HALL ? SCHOOL_DOOR : actor.roomId;
+    var started = startRun(actor, templateId, band, mode, returnRoom, school && mode === "normal");
+    if (started && templateId === SCHOOL_TEMPLATE) {
+        beginSchoolRun(actor.entityId);
+    }
 }
 
 /** Walk the hub's Tapestry. frontier.js owns where that lands. */
 export function enterHubPortal(actor, portal) {
+    if (actor.roomId === HALL && graduated(actor.entityId)) {
+        const next = nextChapter(actor.entityId);
+        if (next) { enterHunt(actor, next.key); }
+        else { actor.send("The street is whole. Choose a hunt with <tw.command>TAPESTRY</tw.command>.\r\n"); }
+        return;
+    }
     var target = frontierRoomFor(actor.entityId);
     tapestry.world.sendToRoomExcept(actor.roomId, actor.entityId,
         actor.name + " steps into the weave and is gone.\r\n");

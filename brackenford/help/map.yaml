@@ -1,0 +1,6 @@
+id: map
+title: Walking directions
+role: player
+category: world
+brief: Walking directions in Brackenford.
+body: <tw.command>MAP</tw.command> lists walking routes from here. <tw.command>MAP LOCAL</tw.command> draws the nearby streets. <tw.command>MINIMAP</tw.command> toggles the diagram.

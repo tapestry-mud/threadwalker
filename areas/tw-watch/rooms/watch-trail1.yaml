@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:watch-trail1'
+area: tw-watch
+name: The Windlass
+description: A small cage rises out of the orchard. Its sole passenger is a paper bird with a note tied to its leg.
+exits:
+  west: 'tapestry-mud-threadwalker:watch-gate'
+  east: 'tapestry-mud-threadwalker:watch-trail2'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:watch-viper'
+    count: 1

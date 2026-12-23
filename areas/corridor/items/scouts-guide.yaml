@@ -1,0 +1,17 @@
+id: "tapestry-mud-threadwalker:scouts-guide"
+name: "a scout's pocket guide"
+type: item
+tags: [readable, consumable]
+keywords: [guide, scout, pocket]
+properties:
+  weight: 1
+  value: 40
+  rarity: rare
+  consume_method: "read"
+  charges: 1
+  grants_ability: "peek"
+  grants_proficiency: 65
+  field_study: true
+  study_gain: 10
+  description: "Sketches of cuffs, seams and hidden pockets. <tw.command>READ GUIDE</tw.command> to study Peek."
+  text: "An empty pocket lies flat. Watch the cloth when the wearer turns. Try <tw.command>PEEK KEEPER</tw.command> to check what the bell keeper carries."

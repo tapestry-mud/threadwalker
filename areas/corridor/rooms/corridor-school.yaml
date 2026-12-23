@@ -1,7 +1,7 @@
 id: "tapestry-mud-threadwalker:corridor-school"
 area: corridor
 name: "The First Door"
-description: "The weave thins here into something a person could step through, if a person were fool enough. It is the oldest thread on the wall and the shortest, and somebody has worn the floor smooth in front of it. The hall runs back up toward the near end, and on, deeper, into threads you have not earned."
+description: "Someone has worn the stone smooth in front of this door. You hear a hammer on brass. Three quick taps, a pause, then the snap of a thread. Go <tw.command>UP</tw.command> to the guide. <tw.command>ATTACK DUMMY</tw.command> there to learn counters, or <tw.command>SAY NEXT</tw.command> after a victory. <tw.command>ENTER DOOR</tw.command> joins the shared Last Shift. Anyone can follow. <tw.command>HELP SHIFT</tw.command> explains the hunt. Carry its thread and <tw.command>ENTER HARD</tw.command> for the private Unraveling. <tw.command>ENTER CITY</tw.command> returns to Tapestry Hall."
 tags: [safe]
 exits:
   up: "tapestry-mud-threadwalker:corridor-hall"

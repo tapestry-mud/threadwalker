@@ -1,6 +1,6 @@
 import * as tapestry from "@tapestry/engine";
 
-// A fellow threadwalker resting in the Waystone Hall. World-fiction only:
+// A fellow threadwalker resting in Waystone Square. World-fiction only:
 // what a threadwalker is, the missing Weaver. Never explains mechanics.
 tapestry.mobs.registerScript("tapestry-mud-threadwalker:hub-wanderer", {
     onSay: function(mob, player, text) {

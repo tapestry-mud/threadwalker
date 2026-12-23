@@ -1,9 +1,10 @@
 import * as tapestry from "@tapestry/engine";
-import { syncFrontier } from "../frontier.js";
+import { beginTips } from "../commands/tips.js";
+import { syncRecall, ACADEMY } from "../frontier.js";
 
 // The Weaver first-login opener (spec "The Story", the inciting incident;
 // output-cadence-cutscenes spec, slice 2). Plays once, before a brand-new
-// player is ever handed control, then drops them at the hub. Plants the
+// player is ever handed control, then drops them at the Academy. Plants the
 // mystery the whole game investigates (where is the Weaver, what happened
 // to the Loom) and ties it directly to the player's own threadwalker gift:
 // the same rupture that took the Weaver is what pulled the player in and
@@ -14,7 +15,7 @@ import { syncFrontier } from "../frontier.js";
 // opener stages the Weaver. The keeper also says the Loom itself is
 // undiscovered ("I have never found the door") - so this opener never
 // claims the player wakes up IN the Loom, only that they wake up back at
-// the hub (the Waystone Hall) after being swept through the weave. Do not
+// the Academy after being swept through the weave. Do not
 // contradict that line in any future rewrite of this file.
 //
 // Beat text is data, not hardcoded engine prose (the engine owns pacing;
@@ -24,39 +25,20 @@ import { syncFrontier } from "../frontier.js";
 //
 // ASCII only; braces on all control flow.
 
-var HUB_ENTRY_ROOM_ID = "tapestry-mud-threadwalker:hub-entry";
 var OPENER_SEEN_PROPERTY = "weaver_opener_seen";
 var STARTER_BLADE = "tapestry-mud-threadwalker:starter-blade";
 
-// The recall point is the player's corridor frontier (spec 3.3), not the hub.
-// `recall_room_id` is registered by @tapestry/core (properties.yml) and honoured
-// by both core's recall verb and its death handler; when it is unset both fall
-// back to tapestry-core:recall, which in this world is a two-room pocket with no
-// exit back to the hub. frontier.js's syncFrontier resolves it to the first
-// thread door this player has not yet earned (school, for a brand-new
-// character), so recall always lands them at the near edge of their own
-// progress instead of the hub they are about to leave via the opener's own
-// teleport below. Set it on every connect (not just in the opener's
-// onComplete) so a character that reaches the world by any other path - an
-// admin seed, a future login route - still has a working way home. Idempotent:
-// syncFrontier is safe to call often.
-function ensureRecallRoom(entityId) {
-    if (!entityId) { return; }
-    syncFrontier(entityId);
-}
-
 var WEAVER_OPENER_BEATS = [
-    { text: "The Weaver stands at the Tapestry, working the threads like a loom no one else can see.", pauseAfter: 35 },
-    { text: "You are close enough to watch. You have watched before. This looks the same as always.", pauseAfter: 30 },
-    { text: "Then a thread snaps, and white light tears open where it broke.", pauseAfter: 15 },
-    { text: "The Weaver turns toward the tear, reaching for it, calling out one word you cannot catch.", pauseAfter: 15 },
-    { text: "The light takes them whole.", pauseAfter: 10 },
-    { text: "You run for the tear before you decide to. Your hand closes on it as it starts to close.", pauseAfter: 12 },
-    { text: "The world unravels into thread. You are inside the weave now, and it is moving.", pauseAfter: 15 },
-    { text: "Colors that are not colors. A rush of pattern, too fast to read, dragging you somewhere.", pauseAfter: 15 },
-    { text: "Then, all at once, stillness.", pauseAfter: 25 },
-    { text: "You are on your knees on cold stone, alone. The Tapestry hums quietly nearby, mending itself thread by thread. The Weaver is nowhere.", pauseAfter: 30 },
-    { text: "Your hand still remembers the shape of the tear. Something in you changed when you touched it. You are a threadwalker now, whether you asked to be or not.", pauseAfter: 0 }
+    { text: "At the <tw.heading>Tapestry</tw.heading>, the Weaver works a single <tw.weave>violet thread</tw.weave>.", pauseAfter: 25 },
+    { text: "You know the rhythm by heart. Over, under, pull.", pauseAfter: 22 },
+    { text: "<tw.weave>Snap.</tw.weave>", pauseAfter: 12 },
+    { text: "White light spills through the tear. The Weaver cries out.", pauseAfter: 18 },
+    { text: "You reach for their hand. Your fingers close on the <tw.weave>thread</tw.weave>.", pauseAfter: 17 },
+    { text: "<tw.weave>The whole world comes loose.</tw.weave>", pauseAfter: 27 },
+    { text: "\r\nYour knees hit the scuffed floor of the <tw.heading>Academy</tw.heading>.", pauseAfter: 18 },
+    { text: "Behind you the Tapestry hums. The Weaver is gone.", pauseAfter: 21 },
+    { text: "Under your skin, a <tw.weave>violet thread</tw.weave> pulses in time with your heart.", pauseAfter: 16 },
+    { text: "You are a <tw.gift>threadwalker</tw.gift>.", pauseAfter: 0 }
 ];
 
 function hasSeenOpener(entityId) {
@@ -82,27 +64,20 @@ function playWeaverOpener(entityId) {
         // connect, and it lands in the fiction: you come to holding something.
         var blade = tapestry.items.spawnToInventory(STARTER_BLADE, entityId);
         if (blade) {
-            tapestry.world.send(entityId, "Your hand is closed around a plain shortsword. You do not remember picking it up.\r\n");
+            tapestry.world.send(entityId, "\r\nYou find a <item>shortsword</item> in your hand. Type <tw.command>WEAR SWORD</tw.command> to ready it.\r\n");
         }
-        tapestry.world.teleportEntity(entityId, HUB_ENTRY_ROOM_ID);
+        tapestry.world.teleportEntity(entityId, ACADEMY);
         tapestry.world.sendRoomDescription(entityId);
+        beginTips(entityId);
     });
 }
 
 function maybeStartOpener(entityId) {
     if (!entityId) { return; }
-    if (hasSeenOpener(entityId)) { return; }
+    if (hasSeenOpener(entityId)) { beginTips(entityId); return; }
     if (tapestry.cutscene.isActive(entityId)) { return; }
 
-    // Defer exactly one tick past this handler. FinalizeCreating (new character) and
-    // CompleteLogin (existing character) both unconditionally enqueue their own "motd"
-    // and "look" commands right after publishing the event this hook listens on, and
-    // those commands are still queued and run on the very next tick no matter what this
-    // hook does. Waiting one tick lets that engine-native welcome/motd/room-look settle
-    // first, so the opener's own beats never interleave with it - the cutscene starts
-    // clean, immediately after, instead of racing it. This is the one narrow, deliberate
-    // use of schedule in this file; it defers the START by a tick, it does not pace the
-    // cutscene itself (CutsceneManager/CutscenePulse own that tick-by-tick).
+    // Let the queued MOTD finish before the first beat. We show the Academy on arrival.
     var handle = tapestry.schedule.every(1, function () {
         try {
             tapestry.schedule.cancel(handle);
@@ -118,7 +93,7 @@ function maybeStartOpener(entityId) {
 // connect" hook for a brand-new player.
 tapestry.events.on("character.created", function (evt) {
     try {
-        ensureRecallRoom(evt && evt.sourceEntityId);
+        syncRecall(evt && evt.sourceEntityId);
         maybeStartOpener(evt && evt.sourceEntityId);
     } catch (err) {
         // graceful: never throw into the engine loop.
@@ -130,7 +105,7 @@ tapestry.events.on("character.created", function (evt) {
 // above, where character.created already fired once but never got to completion.
 tapestry.events.on("player.login", function (evt) {
     try {
-        ensureRecallRoom(evt && evt.sourceEntityId);
+        syncRecall(evt && evt.sourceEntityId);
         maybeStartOpener(evt && evt.sourceEntityId);
     } catch (err) {
         // graceful: never throw into the engine loop.

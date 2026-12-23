@@ -1,0 +1,19 @@
+id: 'tapestry-mud-threadwalker:grain'
+name: A Father's Favor
+type: side
+giver: 'tapestry-mud-threadwalker:father'
+repeatable: false
+stages:
+  - id: errand
+    description: Take the sack north twice to the watermill.
+    hint: Take the sack north twice to the watermill. GIVE SACK TO MILLER.
+    objectives:
+      - id: home
+        type: deliver
+        npc: 'tapestry-mud-threadwalker:miller'
+        target: 'tapestry-mud-threadwalker:sack'
+        description: GIVE SACK TO MILLER
+rewards:
+  gold: 5
+  items:
+    - 'tapestry-mud-threadwalker:boots'

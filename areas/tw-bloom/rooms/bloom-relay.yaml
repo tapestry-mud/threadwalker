@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:bloom-relay'
+area: tw-bloom
+name: Irrigation Wheel
+description: A great wheel turns underground rain into sap. A white cord can reverse the flow for a moment.
+exits:
+  east: 'tapestry-mud-threadwalker:bloom-side'
+  south: 'tapestry-mud-threadwalker:bloom-graft'
+  west: 'tapestry-mud-threadwalker:bloom-trail1'
+properties:
+  terrain: indoors

@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:bloom-trail6'
+area: tw-bloom
+name: Cider Run
+description: Pips rush through a wooden gutter. A hand has wedged a piece of tram glass in the sluice to let the children cross.
+exits:
+  west: 'tapestry-mud-threadwalker:bloom-arsenal'
+  east: 'tapestry-mud-threadwalker:bloom-graft'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:bloom-wasp'
+    count: 1

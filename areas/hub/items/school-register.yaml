@@ -1,0 +1,9 @@
+id: "tapestry-mud-threadwalker:school-register"
+name: "a school register"
+type: item
+tags: [readable, fixture, no_get]
+keywords: [register, school]
+properties:
+  weight: 0
+  value: 0
+  text: "Bell practice, last shift.\r\nKick: a thin manual west of the entrance. Further lessons in the cutter's notes.\r\nParry: red stitching marks the annotated edition.\r\nPeek: a scout's guide sometimes turns up in the coat.\r\nAt the bottom, in a child's hand: Who rang the bell after we all left?"

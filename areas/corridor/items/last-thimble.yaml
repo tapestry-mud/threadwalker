@@ -1,0 +1,18 @@
+id: "tapestry-mud-threadwalker:last-thimble"
+name: "the Last Thimble"
+type: item
+tags: [equippable]
+keywords: [thimble, last, ring]
+properties:
+  weight: 1
+  value: 250
+  rarity: artifact
+  slot: finger
+  description: "The silver has worn paper-thin. Inside the rim, in a dozen different hands, someone has scratched the same name."
+modifiers:
+  - stat: wisdom
+    value: 5
+  - stat: luck
+    value: 1
+  - stat: maxHp
+    value: 12

@@ -1,0 +1,28 @@
+id: 'tapestry-mud-threadwalker:tide-crab'
+name: a turnstile crab
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - crab
+  - turnstile
+stats:
+  strength: 10
+  dexterity: 14
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 63
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 11
+  xp_value: 37
+  gold_min: 3
+  gold_max: 7
+  description: It has collected a small fortune in loose change.
+  damage_dice: 1d6+3
+  combat_name: pincer

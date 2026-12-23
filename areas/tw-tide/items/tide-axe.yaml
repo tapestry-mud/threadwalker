@@ -1,0 +1,15 @@
+id: 'tapestry-mud-threadwalker:tide-axe'
+name: a boarding axe
+type: item
+tags:
+  - equippable
+keywords:
+  - axe
+  - boarding
+properties:
+  slot: wield
+  weight: 2
+  value: 24
+  rarity: rare
+  damage_dice: 3d6+4
+  description: A notch in the blade fits a tram window catch.

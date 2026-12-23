@@ -1,0 +1,15 @@
+id: 'tapestry-mud-threadwalker:hush-tuning'
+name: a tuning fork
+type: item
+tags:
+  - equippable
+keywords:
+  - fork
+  - tuning
+properties:
+  slot: wield
+  weight: 2
+  value: 56
+  rarity: rare
+  damage_dice: 6d6+8
+  description: The two prongs sing a fourth note between them.

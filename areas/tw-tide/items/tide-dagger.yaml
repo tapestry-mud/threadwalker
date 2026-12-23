@@ -1,0 +1,22 @@
+id: 'tapestry-mud-threadwalker:tide-dagger'
+name: a dagger carved with Golden Hawks
+type: item
+tags:
+  - equippable
+keywords:
+  - dagger
+  - carved
+  - golden
+  - hawks
+properties:
+  slot: wield
+  weight: 2
+  value: 350
+  rarity: artifact
+  damage_dice: 5d6+6
+  description: The hawks chase one another down the blade.
+modifiers:
+  - stat: dexterity
+    value: 1
+  - stat: strength
+    value: 2

@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:forge-lair'
+area: tw-forge
+name: The Token Anvil
+description: 'Harl works barefoot to feel the rhythm of the crowd through the plates. There is a small round hollow in the anvil, just the size of a coin.'
+exits:
+  south: 'tapestry-mud-threadwalker:forge-gate'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:forge-harl'
+    count: 1

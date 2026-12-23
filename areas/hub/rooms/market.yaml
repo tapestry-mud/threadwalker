@@ -1,0 +1,15 @@
+id: "tapestry-mud-threadwalker:market"
+area: hub
+name: "Market Street"
+description: "Pella's cart is wedged between a knife grinder and a man selling tiny, furious crabs. A red hand marks each of her bottles. A woman in a smith's apron buys two and drinks one on the spot."
+tags: [safe]
+exits:
+  west: "tapestry-mud-threadwalker:hub-entry"
+  north: "tapestry-mud-threadwalker:hub-trophy-nook"
+  south: "tapestry-mud-threadwalker:exchange"
+properties:
+  terrain: city
+spawns:
+  - mob: "tapestry-mud-threadwalker:pella"
+    count: 1
+    tags: [persistent]

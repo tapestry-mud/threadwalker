@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:thorns'
+area: greenwood
+name: Blackthorn Lane
+description: 'The thorns have caught scraps of wool, a child''s blue scarf and a long strip of leather punched with square holes.'
+exits:
+  north: 'tapestry-mud-threadwalker:wall'
+  west: 'tapestry-mud-threadwalker:oak'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:adder'
+    count: 1

@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:forge-trail3'
+area: tw-forge
+name: The Hoist Brake
+description: A boot jammed between two cogs holds the chain in place. The leather is beginning to tear.
+exits:
+  south: 'tapestry-mud-threadwalker:forge-trail2'
+  east: 'tapestry-mud-threadwalker:forge-trail4'
+properties:
+  terrain: indoors

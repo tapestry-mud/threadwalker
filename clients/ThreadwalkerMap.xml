@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE MudletPackage>
+<MudletPackage version="1.001">
+  <ScriptPackage>
+    <Script isActive="yes" isFolder="no">
+      <name>ThreadwalkerMap</name>
+      <packageName></packageName>
+      <script><![CDATA[
+-- Tapestry sends string room IDs and an object for each exit.
+-- Only map known Threadwalker locations. Never clear an existing map.
+local fixed = {
+  ["hub-entry"] = {"Waystone Hall",0,0,0},
+  ["hub-tapestry-hall"] = {"Waystone Hall",0,1,0},
+  ["hub-trophy-nook"] = {"Waystone Hall",1,0,0},
+  ["corridor-hall"] = {"The Corridor",0,0,1},
+  ["corridor-school"] = {"The Corridor",0,0,0}
+}
+local function position(key)
+  local place = fixed[key:match("^tapestry%-mud%-threadwalker:(.+)$")]
+  if place then return unpack(place) end
+  local tail = key:match("^oracle%-run:oracle%-run%-1352964%-%x+%-(.+)$")
+  if not tail then return end
+  if tail == "entry" then return "The Last Shift",0,0,0 end
+  local x,y,z = tail:match("^(%-?%d+)_(%-?%d+)_(%-?%d+)$")
+  if x then return "The Last Shift",tonumber(x),tonumber(y),tonumber(z) end
+end
+
+local function room(key, name)
+  if type(key) ~= "string" then return end
+  local zone,x,y,z = position(key)
+  if not zone then return end
+  local areaName = "Threadwalker - " .. zone
+  local area = getAreaTable()[areaName] or addAreaName(areaName)
+  if not area or area < 1 then return end
+  -- Runs share geometry across characters for this school seed.
+  local hash = "threadwalker:" .. zone .. ":" .. x .. ":" .. y .. ":" .. z
+  local id = getRoomIDbyHash(hash)
+  if not id or id < 1 then
+    id = createRoomID()
+    if not addRoom(id) then return end
+    setRoomIDbyHash(id, hash)
+  end
+  setRoomArea(id, area)
+  setRoomCoordinates(id, x, y, z)
+  if type(name) == "string" and name ~= "" then setRoomName(id, name) end
+  return id
+end
+
+local directions = {n=true,s=true,e=true,w=true,u=true,d=true}
+function ThreadwalkerMap()
+  local info = gmcp and gmcp.Room and gmcp.Room.Info
+  if not info then return end
+  local here = room(info.num, info.name)
+  if not here then return end
+  for dir, target in pairs(info.exits or {}) do
+    if directions[dir] and type(target) == "table" then
+      local dest = room(target.id, target.name)
+      if dest then setExit(here, dest, dir) end
+    end
+  end
+  centerview(here)
+end
+]]></script>
+      <eventHandlerList><string>gmcp.Room.Info</string></eventHandlerList>
+    </Script>
+  </ScriptPackage>
+</MudletPackage>

@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:watch-road'
+area: tw-watch
+name: Signal Bridge
+description: On the far side of the bridge a soldier dips a flag. In the square below a whole street goes dark.
+exits:
+  west: 'tapestry-mud-threadwalker:watch-fork'
+  east: 'tapestry-mud-threadwalker:watch-gate'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:watch-guard'
+    count: 1

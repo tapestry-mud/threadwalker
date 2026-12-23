@@ -1,0 +1,30 @@
+id: 'tapestry-mud-threadwalker:forge-diver'
+name: a rivet diver
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - diver
+  - rivet
+stats:
+  strength: 10
+  dexterity: 12
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 36
+  max_resource: 0
+  max_movement: 100
+equipment:
+  - 'tapestry-mud-threadwalker:forge-belt'
+properties:
+  mob_level: 8
+  xp_value: 32
+  gold_min: 2
+  gold_max: 5
+  description: A weighted belt keeps the diver below the boiling surface.
+  damage_dice: 1d6+2
+  combat_name: hook

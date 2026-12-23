@@ -1,0 +1,11 @@
+id: "tapestry-mud-threadwalker:alley"
+area: hub
+name: "Spindle Alley"
+description: "Wet sheets slap together overhead. Beneath them, a tram rail runs straight into a brick wall. A line of damp footprints stops at a flight of stairs leading down. The tavern is north and Artisan Row is east."
+tags: [safe]
+exits:
+  north: "tapestry-mud-threadwalker:needle"
+  east: "tapestry-mud-threadwalker:artisan"
+  down: "tapestry-mud-threadwalker:platform"
+properties:
+  terrain: city

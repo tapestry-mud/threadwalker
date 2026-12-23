@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:bloom-gate'
+area: tw-bloom
+name: The Glasshouse
+description: Rain taps the roof from below. A row of little red coats hangs from pegs all the way up to the ridge.
+exits:
+  east: 'tapestry-mud-threadwalker:bloom-road'
+  west: 'tapestry-mud-threadwalker:bloom-lair'
+  north: 'tapestry-mud-threadwalker:bloom-graft'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:bloom-bat'
+    count: 1

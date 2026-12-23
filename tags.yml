@@ -1,8 +1,11 @@
 # Tag declarations for this pack.
 tags:
   thread_portal:
-    description: "A fixture that walks the player into a thread run; its properties carry the wiring (template_id, band_min, band_max, unraveling_boost)"
+    description: "A fixture that walks the player into a thread run; its properties carry the wiring (thread_template_id, band_min, band_max, unraveling_boost)"
     applies_to: [item]
   hub_portal:
     description: "A fixture that walks the player from the hub into the corridor, landing at their frontier"
     applies_to: [item]
+  counter_trainer:
+    description: "A nonlethal sparring target that resets after one swell"
+    applies_to: [npc]

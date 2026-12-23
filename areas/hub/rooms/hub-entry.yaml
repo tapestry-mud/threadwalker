@@ -1,13 +1,15 @@
 id: "tapestry-mud-threadwalker:hub-entry"
 area: hub
-name: "The Waystone Hall"
-description: "A quiet stone hall where threadwalkers gather between threads. Worn flagstones cover the floor, and cool air drifts in from unseen halls. An archway to the north opens onto the Tapestry. A smaller doorway east leads to a trophy nook."
+name: "Waystone Square"
+description: "A tram bell rings on a street that vanished years ago. Under the great stone needle a dozen people turn to look, then go back to haggling. A boy shoulders a tray of hot rolls through the crowd. The smell follows him west to the Crooked Needle. North, the high doors of Tapestry Hall stand open."
 tags: [safe, recall_point, entry_point]
 exits:
   north: "tapestry-mud-threadwalker:hub-tapestry-hall"
-  east: "tapestry-mud-threadwalker:hub-trophy-nook"
+  east: "tapestry-mud-threadwalker:market"
+  south: "tapestry-mud-threadwalker:artisan"
+  west: "tapestry-mud-threadwalker:needle"
 properties:
-  terrain: indoors
+  terrain: city
 spawns:
   - mob: "tapestry-mud-threadwalker:hub-wanderer"
     count: 1

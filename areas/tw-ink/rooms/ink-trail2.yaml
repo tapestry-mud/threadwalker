@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:ink-trail2'
+area: tw-ink
+name: The Marbling Bath
+description: Black ink floats on water. A pen trails a line across the surface and your wrist begins to move against your will.
+exits:
+  north: 'tapestry-mud-threadwalker:ink-trail1'
+  south: 'tapestry-mud-threadwalker:ink-trail3'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:ink-squid'
+    count: 1

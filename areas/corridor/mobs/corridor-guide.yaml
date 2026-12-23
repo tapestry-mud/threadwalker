@@ -19,4 +19,4 @@ stats:
 properties:
   mob_level: 1
   xp_value: 0
-  description: "Someone who stands at the near end of the hall and answers questions. Nothing about them suggests they carry anything worth taking."
+  description: "The guide balances a wooden hammer on one palm. <tw.command>ATTACK DUMMY</tw.command> to try a timed counter. <tw.command>SAY NEXT</tw.command> for directions."

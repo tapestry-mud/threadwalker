@@ -1,0 +1,8 @@
+id: 'tapestry-mud-threadwalker:tide-relay'
+area: tw-tide
+name: Brake House
+description: The line goes taut when the carriage rocks. A wet white cord runs through a pulley over the emergency brake.
+exits:
+  north: 'tapestry-mud-threadwalker:tide-side'
+properties:
+  terrain: indoors

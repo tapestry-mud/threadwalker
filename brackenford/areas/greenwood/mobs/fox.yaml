@@ -1,0 +1,29 @@
+id: 'tapestry-mud-threadwalker:fox'
+name: a russet fox
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - fox
+stats:
+  strength: 10
+  dexterity: 10
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 22
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 2
+  xp_value: 36
+  gold_min: 1
+  gold_max: 4
+  description: A nick divides the pad of its left forepaw.
+  damage_dice: 1d4
+  combat_name: bite
+equipment:
+  - 'tapestry-mud-threadwalker:pelt'

@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:tide-hatch'
+area: tw-tide
+name: The Luggage Hatch
+description: Suitcases float in a shaft of sunlight. Each is big enough for one small passenger. A ladder leads up to a maintenance rail.
+exits:
+  west: 'tapestry-mud-threadwalker:tide-side'
+  up: 'tapestry-mud-threadwalker:tide-rail'
+properties:
+  terrain: indoors

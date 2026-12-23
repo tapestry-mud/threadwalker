@@ -1,0 +1,4 @@
+oracle_table:
+  kind: template
+  entries:
+    - { w: 10, id: "oracle-week-1352964", name: "The Last Shift", desc: "{\"templateId\":\"oracle-week-1352964\",\"name\":\"The Last Shift\",\"seed\":20261220,\"bandFloor\":1,\"bandCap\":1,\"sizeBand\":\"school\",\"bakedSetId\":\"last-shift\",\"state\":\"open\",\"deathMode\":\"grind\"}" }

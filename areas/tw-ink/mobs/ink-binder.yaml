@@ -1,0 +1,49 @@
+id: 'tapestry-mud-threadwalker:ink-binder'
+name: the binder
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - binder
+stats:
+  strength: 12
+  dexterity: 21
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 213
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 33
+  xp_value: 66
+  gold_min: 6
+  gold_max: 13
+  description: The spine of each finger is stitched in red.
+  damage_dice: 2d5+6
+  combat_name: saw
+  swell_early_whiff: Your guard is already falling when the blow lands.
+  swell_window: threadwalker-counter
+  swell_tell: shape
+  swell_baseline_gap_ticks: 32
+  swell_jitter_ticks: 5
+  swell_telegraph_ticks: 24
+  swell_window_ticks: 51
+  swell_mode: stretch
+  swell_line1_id: strike
+  swell_line1_counter: sidestep
+  swell_line1_tell_shape: The saw skates across the bench toward your ribs.
+  swell_line2_id: slam
+  swell_line2_counter: brace
+  swell_line2_tell_shape: The binder raises a heavy stack of ledgers over you.
+  swell_chunk_pct: 42
+  swell_whiff_pct: 20
+  swell_weather_pct: 23
+  swell_narration_countered: The thread snaps back against your foe.
+  swell_narration_whiffed: You read the movement wrong. The blow gets through.
+  swell_narration_weathered: The opening closes. You take the full weight of the blow.
+equipment:
+  - 'tapestry-mud-threadwalker:ink-saw'

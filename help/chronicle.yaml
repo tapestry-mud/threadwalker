@@ -1,0 +1,25 @@
+id: chronicle
+title: The Missing Street
+role: player
+category: world
+keywords: [memories, hunts, forge, tide, bloom, watch, ink, hush]
+brief: Read your recovered memories and scout the six shared hunts.
+body: |
+  <tw.command>CHRONICLE</tw.command> shows your progress, or clues for the hunt you are in.
+  <tw.command>CHRONICLE TIDE</tw.command> shows a specific hunt and any recovered memory.
+  <tw.command>CHRONICLE STORY</tw.command> reads recovered memories in order.
+  <tw.command>CHRONICLE END</tw.command> revisits the ending once you have all six memories.
+  When the last car comes home, go west from Waystone Square and
+  <tw.command>SAY LAST CAR</tw.command> to Nell for your keepsake.
+
+  Travel from Tapestry Hall, north of Waystone Square. Try <tw.command>ENTER FORGE</tw.command>.
+  Each hunt is shared. Allies can join you even after the fight starts.
+  Use <tw.command>MAP</tw.command> for the boss and side trails. Take the side trail for gear.
+  <tw.command>LOOK</tw.command> at a living boss to check for a rare artifact before attacking.
+  Defeated enemies return on a two-minute cycle. Living bosses keep their gear.
+
+  After 90 seconds without input, hostile sentries stop giving you XP.
+  Fighters and their group in the room earn the memory on the first kill.
+  A friend who extends an opening with <tw.command>TUG</tw.command> can stay at the cord for credit.
+  Share the corpse by agreement. Use <tw.command>LEAVE</tw.command> to return to the Hall.
+see_also: [tapestry, tug, map, counters]

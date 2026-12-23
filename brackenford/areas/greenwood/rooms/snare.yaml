@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:snare'
+area: greenwood
+name: The Poacher's Camp
+description: A fire still smoulders. Silver wire runs from the kettle handle to a snare. A single word is cut deep into the stump. RUN.
+exits:
+  west: 'tapestry-mud-threadwalker:wall'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:poacher'
+    count: 1

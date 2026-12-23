@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:watch-side'
+area: tw-watch
+name: The Boot Locker
+description: A sign warns recruits to tie both boots to the bench before undoing their laces.
+exits:
+  east: 'tapestry-mud-threadwalker:watch-fork'
+  north: 'tapestry-mud-threadwalker:watch-relay'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:watch-quartermaster'
+    count: 1

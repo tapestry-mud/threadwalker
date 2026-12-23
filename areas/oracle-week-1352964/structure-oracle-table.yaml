@@ -1,0 +1,4 @@
+oracle_table:
+  kind: structure
+  entries:
+    - { w: 10, id: "target-rooms", name: "target_rooms", desc: "22" }

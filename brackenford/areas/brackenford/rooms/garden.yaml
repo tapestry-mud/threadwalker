@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:garden'
+area: brackenford
+name: The Herb Garden
+description: Bees work their way along tidy rows of late lavender. A thin hand has tied a label to the cat. CAT. DO NOT BOIL.
+exits:
+  north: 'tapestry-mud-threadwalker:smithy'
+  east: 'tapestry-mud-threadwalker:hut'
+  south: 'tapestry-mud-threadwalker:dance'
+  west: 'tapestry-mud-threadwalker:market'
+properties:
+  terrain: outdoors
+tags:
+  - safe

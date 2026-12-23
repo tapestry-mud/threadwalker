@@ -1,0 +1,9 @@
+id: 'tapestry-mud-threadwalker:bloom-trail4'
+area: tw-bloom
+name: Number Nine
+description: 'A child has hung a red sleeve from the garden gate. On its cuff, in blue cross stitch, is ADA ORIS.'
+exits:
+  north: 'tapestry-mud-threadwalker:bloom-trail3'
+  east: 'tapestry-mud-threadwalker:bloom-arsenal'
+properties:
+  terrain: indoors

@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:bridge'
+area: brackenford
+name: The Plank Bridge
+description: From here you can hear the hammer to the east and the mill to the west. Once every dozen blows they strike together.
+exits:
+  north: 'tapestry-mud-threadwalker:field'
+  east: 'tapestry-mud-threadwalker:green'
+  south: 'tapestry-mud-threadwalker:orchard'
+  west: 'tapestry-mud-threadwalker:mill'
+properties:
+  terrain: outdoors
+tags:
+  - safe

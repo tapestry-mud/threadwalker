@@ -1,0 +1,17 @@
+id: 'tapestry-mud-threadwalker:mill'
+area: brackenford
+name: Inside the Watermill
+description: Every turn of the wheel rattles the cups on the shelf. A cart with one bare axle lists against the flour bins. The miller motions you closer.
+exits:
+  north: 'tapestry-mud-threadwalker:pond'
+  east: 'tapestry-mud-threadwalker:bridge'
+  south: 'tapestry-mud-threadwalker:farm'
+properties:
+  terrain: outdoors
+tags:
+  - safe
+spawns:
+  - mob: 'tapestry-mud-threadwalker:miller'
+    count: 1
+    tags:
+      - persistent

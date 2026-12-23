@@ -1,0 +1,18 @@
+theme:
+  tw.command: { fg: cyan }
+  tw.heading: { fg: bright-cyan }
+  tw.weave: { fg: bright-magenta }
+  tw.gift: { fg: bright-green }
+  tw.discovery: { fg: bright-yellow }
+
+  # Core uses highlight for room names and general emphasis, including speech.
+  highlight: { fg: bright-white, override: true }
+  title: { fg: bright-cyan, override: true }
+  heading: { fg: bright-cyan, override: true }
+  subtle: { fg: bright-black, override: true }
+  player: { fg: bright-green, override: true }
+  hp: { fg: bright-red, override: true }
+  mana: { fg: bright-cyan, override: true }
+  mv: { fg: bright-green, override: true }
+  danger: { fg: bright-red, override: true }
+  combat_incoming: { fg: bright-red, override: true }

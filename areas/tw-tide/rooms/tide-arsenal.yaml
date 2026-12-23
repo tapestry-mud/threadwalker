@@ -1,0 +1,12 @@
+id: 'tapestry-mud-threadwalker:tide-arsenal'
+area: tw-tide
+name: The Salvage Barge
+description: A block and tackle lifts a shining rectangle out of the flood. In the glass a child on dry land waves at you.
+exits:
+  west: 'tapestry-mud-threadwalker:tide-trail3'
+  east: 'tapestry-mud-threadwalker:tide-trail5'
+properties:
+  terrain: indoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:tide-salvor'
+    count: 1

@@ -1,0 +1,21 @@
+id: 'tapestry-mud-threadwalker:watch-plates'
+name: the Plates of Kanas
+type: item
+tags:
+  - equippable
+keywords:
+  - plates
+  - kanas
+properties:
+  slot: arms
+  weight: 2
+  value: 350
+  rarity: artifact
+  description: Your forearms feel lighter than air inside the heavy plates.
+modifiers:
+  - stat: maxHp
+    value: 35
+  - stat: maxMovement
+    value: 35
+  - stat: dexterity
+    value: 1

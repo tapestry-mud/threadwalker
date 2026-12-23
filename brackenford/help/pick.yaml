@@ -1,0 +1,6 @@
+id: pick
+title: Picking apples
+role: player
+category: world
+brief: Picking apples in Brackenford.
+body: <tw.command>SAY WORK</tw.command> at the inn. Go north and west and <tw.command>PICK APPLES</tw.command>. Take them back to Pip.

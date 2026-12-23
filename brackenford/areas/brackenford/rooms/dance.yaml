@@ -1,0 +1,11 @@
+id: 'tapestry-mud-threadwalker:dance'
+area: brackenford
+name: The Lantern Floor
+description: Paper lanterns sway over a floor made of borrowed barn doors. Someone chalked your name on the first dance. <tw.command>REEL</tw.command> when you're ready.
+exits:
+  north: 'tapestry-mud-threadwalker:garden'
+  west: 'tapestry-mud-threadwalker:inn'
+properties:
+  terrain: outdoors
+tags:
+  - safe

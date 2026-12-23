@@ -1,0 +1,10 @@
+id: 'tapestry-mud-threadwalker:hoop'
+name: a broken iron hoop
+type: item
+tags: []
+keywords:
+  - hoop
+properties:
+  weight: 1
+  value: 0
+  description: 'Two square holes, one crooked nail.'

@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:barn'
+area: brackenford
+name: Your Father's Barn
+description: One last sack of barley leans against the gate. Your father holds his back when he thinks you aren't looking. <tw.command>SAY WORK</tw.command> before he tries lifting it.
+exits:
+  north: 'tapestry-mud-threadwalker:farm'
+  east: 'tapestry-mud-threadwalker:home'
+properties:
+  terrain: outdoors
+tags:
+  - safe
+spawns:
+  - mob: 'tapestry-mud-threadwalker:father'
+    count: 1
+    tags:
+      - persistent

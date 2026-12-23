@@ -1,0 +1,16 @@
+id: 'tapestry-mud-threadwalker:ribbon'
+name: a red harvest ribbon
+type: item
+tags:
+  - equippable
+keywords:
+  - ribbon
+properties:
+  weight: 1
+  value: 9
+  slot: head
+  description: Two crows in gold thread on the tail.
+  rarity: common
+modifiers:
+  - stat: luck
+    value: 1

@@ -1,0 +1,14 @@
+id: 'tapestry-mud-threadwalker:oak'
+area: greenwood
+name: The Fallen Oak
+description: A single pad print in the moss is broader than your palm. A smaller trail of prints leads west to the ford. Claw marks score the trunk to the north.
+exits:
+  north: 'tapestry-mud-threadwalker:ridge'
+  east: 'tapestry-mud-threadwalker:thorns'
+  south: 'tapestry-mud-threadwalker:gate'
+  west: 'tapestry-mud-threadwalker:ford'
+properties:
+  terrain: outdoors
+spawns:
+  - mob: 'tapestry-mud-threadwalker:stoat'
+    count: 1

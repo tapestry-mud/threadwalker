@@ -1,0 +1,9 @@
+id: "tapestry-mud-threadwalker:silver-plaque"
+name: "a silver plaque"
+type: item
+tags: [readable, fixture, no_get]
+keywords: [plaque, silver]
+properties:
+  weight: 0
+  value: 0
+  text: "The Last Thimble. Recovered three times. Stolen four.\r\nThe cutter wears it on a finger. <tw.command>LOOK CUTTER</tw.command> before you draw.\r\nIf the silver is there, agree who takes it before you fight."

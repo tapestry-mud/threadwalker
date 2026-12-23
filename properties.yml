@@ -1,4 +1,24 @@
 properties:
+  platform_key_claimed:
+    description: "Nell handed this traveler the toothless key after The Missing Street"
+    type: bool
+    applies_to: [player]
+  selvedge_chapters:
+    description: "Comma-separated stable chapter keys for recovered street memories"
+    type: string
+    applies_to: [player]
+  academy_tips:
+    description: "Explicit preference for periodic tips. Unset follows graduation."
+    type: bool
+    applies_to: [player]
+  academy_tip_index:
+    description: "Next tip in the character's rotation"
+    type: int
+    applies_to: [player]
+  selvedge_minimap:
+    description: "Show a local ASCII diagram following room descriptions"
+    type: bool
+    applies_to: [player]
   quest_grant:
     description: "Quest ID granted when player enters this room"
     type: string
@@ -34,4 +54,29 @@ properties:
   unraveling_boost:
     description: "Levels added on top of the normal band when this portal's Unraveling variant mints"
     type: int
+    applies_to: [item]
+  thread_template_id:
+    description: "Oracle thread to start, separate from the fixture's own template_id"
+    type: string
+    applies_to: [item]
+  grants_ability:
+    description: "Ability learned by reading this manual"
+    type: string
+    applies_to: [item]
+  grants_proficiency:
+    description: "Initial proficiency granted by the manual"
+    type: int
+    applies_to: [item]
+
+  study_gain:
+    description: "Base proficiency points on further study"
+    type: int
+    applies_to: [item]
+  study_bonus_skill:
+    description: "Additional technique in an annotated edition"
+    type: string
+    applies_to: [item]
+  field_study:
+    description: "Allows mastery through use with Wisdom-based initial study"
+    type: bool
     applies_to: [item]

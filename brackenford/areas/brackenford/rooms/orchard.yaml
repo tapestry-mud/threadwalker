@@ -1,0 +1,13 @@
+id: 'tapestry-mud-threadwalker:orchard'
+area: brackenford
+name: The Cider Orchard
+description: Your mother says you can't make a pie with these apples. Your father says that's why he planted them. The branches are heavy over the path.
+exits:
+  north: 'tapestry-mud-threadwalker:bridge'
+  east: 'tapestry-mud-threadwalker:market'
+  south: 'tapestry-mud-threadwalker:home'
+  west: 'tapestry-mud-threadwalker:farm'
+properties:
+  terrain: outdoors
+tags:
+  - safe

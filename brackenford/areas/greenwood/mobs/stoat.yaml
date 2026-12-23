@@ -1,0 +1,27 @@
+id: 'tapestry-mud-threadwalker:stoat'
+name: a white-tailed stoat
+type: npc
+tags:
+  - no_regen
+base_disposition: neutral
+behavior: stationary
+keywords:
+  - stoat
+stats:
+  strength: 10
+  dexterity: 9
+  constitution: 10
+  intelligence: 10
+  wisdom: 10
+  luck: 10
+  max_hp: 13
+  max_resource: 0
+  max_movement: 100
+properties:
+  mob_level: 1
+  xp_value: 30
+  gold_min: 1
+  gold_max: 3
+  description: It has a mouthful of someone else's dinner.
+  damage_dice: 1d3
+  combat_name: bite

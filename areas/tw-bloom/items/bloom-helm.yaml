@@ -1,0 +1,21 @@
+id: 'tapestry-mud-threadwalker:bloom-helm'
+name: the Helm of the Eye
+type: item
+tags:
+  - equippable
+keywords:
+  - helm
+  - eye
+properties:
+  slot: head
+  weight: 2
+  value: 25
+  rarity: uncommon
+  description: The green eye follows the flight of every seed.
+modifiers:
+  - stat: maxHp
+    value: 15
+  - stat: maxResource
+    value: 15
+  - stat: constitution
+    value: 2
