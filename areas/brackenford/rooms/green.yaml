@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:green'
 area: brackenford
 name: The Village Green
-description: 'Somebody has run red ribbons between the oaks. Small children jump for them with muddy hands. Merrin peels an apple by the well, taking bets on who will fall in first. <tw.command>READ BOARD</tw.command> for the festival notices.'
+description: 'Four paths meet at a stone well in a broad oval of grass ringed by thatched cottages. Somebody has run red ribbons between the oaks. Small children jump for them with muddy hands. Merrin peels an apple by the well, taking bets on who will fall in first. <tw.command>READ BOARD</tw.command> for the festival notices.'
 exits:
   north: 'tapestry-mud-threadwalker:road'
   east: 'tapestry-mud-threadwalker:smithy'

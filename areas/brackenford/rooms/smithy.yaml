@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:smithy'
 area: brackenford
 name: Garrick's Smithy
-description: Garrick is trying to hold two ends of a hot horseshoe with one pair of tongs. A spare pair hangs above the charcoal bin.
+description: The forge is open to the green on one side and the yard on the other. A black anvil sits on an elm stump between them. Garrick is trying to hold two ends of a hot horseshoe with one pair of tongs. A spare pair hangs above the charcoal bin.
 exits:
   east: 'tapestry-mud-threadwalker:yard'
   west: 'tapestry-mud-threadwalker:green'

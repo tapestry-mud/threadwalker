@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:orchard'
 area: brackenford
 name: The Cider Orchard
-description: Your mother says you can't make a pie with these apples. Your father says that's why he planted them. A ladder lies in the grass, one rung short.
+description: Rows of squat apple trees step down the slope below Market Row. The boughs bend low under the fruit. Your mother says you can't make a pie with these apples. Your father says that's why he planted them. A ladder lies in the grass, one rung short.
 exits:
   east: 'tapestry-mud-threadwalker:market'
 properties:

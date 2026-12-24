@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:mill'
 area: brackenford
 name: Inside the Watermill
-description: Every turn of the wheel rattles the cups on the shelf. A cart with one bare axle lists against the flour bins. Beside it lies a wheel with a split iron rim. The miller tallies sacks in a ledger.
+description: Past the low beam, flour dust hangs in shafts of light above the millstones. Every turn of the wheel rattles the cups on the shelf. A cart with one bare axle lists against the flour bins. Beside it lies a wheel with a split iron rim. The miller tallies sacks in a ledger.
 exits:
   east: 'tapestry-mud-threadwalker:bridge'
   south: 'tapestry-mud-threadwalker:farm'

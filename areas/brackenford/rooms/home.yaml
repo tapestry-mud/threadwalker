@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:home'
 area: brackenford
 name: Home
-description: 'Your mother has put a clean shirt on your bed. There''s a note pinned to the cuff. If you get blood on this one, wash it cold. Supper is under a cloth on the table.'
+description: 'A long pine table takes up most of the kitchen. Behind the hearth, a patchwork curtain screens off the beds. Your mother has put a clean shirt on your bed. There''s a note pinned to the cuff. If you get blood on this one, wash it cold. Supper is under a cloth on the table.'
 exits:
   east: 'tapestry-mud-threadwalker:barn'
 properties:

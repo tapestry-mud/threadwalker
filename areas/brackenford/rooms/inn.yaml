@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:inn'
 area: brackenford
 name: The Bent Spoon
-description: Fiddle music spills through the east door and out into the gardens beyond the dance floor. Pip beats time on a saucepan while the fiddler tunes up. An empty basket hangs above a stack of cold pie tins.
+description: The ceiling beams are black with smoke. A pewter spoon bent double hangs over the long oak bar. Fiddle music spills through the east door and out into the gardens beyond the dance floor. Pip beats time on a saucepan while the fiddler tunes up. An empty basket hangs above a stack of cold pie tins.
 exits:
   north: 'tapestry-mud-threadwalker:market'
   east: 'tapestry-mud-threadwalker:dance'

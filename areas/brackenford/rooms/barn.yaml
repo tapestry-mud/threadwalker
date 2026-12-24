@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:barn'
 area: brackenford
 name: Your Father's Barn
-description: One last sack of barley leans against the gate. Your father rubs the small of his back when he thinks you aren't looking. You could beat him to it. <tw.command>LIFT SACK</tw.command>.
+description: The red tile roof comes down almost to your shoulder over the lamb pen. The big doors stand open to the fields. One last sack of barley leans against the gate. Your father rubs the small of his back when he thinks you aren't looking. You could beat him to it. <tw.command>LIFT SACK</tw.command>.
 exits:
   north: 'tapestry-mud-threadwalker:farm'
   west: 'tapestry-mud-threadwalker:home'

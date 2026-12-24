@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:graves'
 area: brackenford
 name: The Old Cemetery
-description: The newer stones face the sunrise. One small marker faces the forest. The ground around it is worn smooth. Someone has left fresh wildflowers here.
+description: Rows of grey headstones climb a grassy knoll to the edge of the pines. The newer stones face the sunrise. One small marker faces the forest. The ground around it is worn smooth. Someone has left fresh wildflowers here.
 exits:
   west: 'tapestry-mud-threadwalker:lane'
 properties:

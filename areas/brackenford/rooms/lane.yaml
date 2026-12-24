@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:lane'
 area: brackenford
 name: The Yew Walk
-description: There is a new name on the gate every autumn. You remember climbing the yew to watch your first funeral because nobody would let you in.
+description: Yew branches knit together over the path, low enough to brush your hair. At the east end stands a gate of pale, unpainted boards. There is a new name on the gate every autumn. You remember climbing the yew to watch your first funeral because nobody would let you in.
 exits:
   east: 'tapestry-mud-threadwalker:graves'
   west: 'tapestry-mud-threadwalker:lodge'

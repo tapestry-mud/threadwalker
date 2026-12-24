@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:field'
 area: brackenford
 name: The Archery Field
-description: 'Three painted crows bob on a line. A borrowed bow hangs on the peg. The rules read <tw.command>SHOOT LEFT</tw.command>, <tw.command>SHOOT MIDDLE</tw.command> or <tw.command>SHOOT RIGHT</tw.command>. Hit the red crow twice in a row for a ribbon. <tw.command>SHOOT</tw.command> to take the line.'
+description: 'Across a strip of close-cropped turf, straw bales stand two deep against the bank. Three painted crows bob on a line. A borrowed bow hangs on the peg. The rules read <tw.command>SHOOT LEFT</tw.command>, <tw.command>SHOOT MIDDLE</tw.command> or <tw.command>SHOOT RIGHT</tw.command>. Hit the red crow twice in a row for a ribbon. <tw.command>SHOOT</tw.command> to take the line.'
 exits:
   east: 'tapestry-mud-threadwalker:road'
 properties:

@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:market'
 area: brackenford
 name: Market Row
-description: A woman tosses you a windfall. You catch it one-handed and hope somebody saw. Pella unfolds a <tw.command>LIST</tw.command> beside her red cart. She buys hides and sells healing draughts and winter cloaks. The inn is south. The scent of sharp green apples comes from the west.
+description: Striped awnings almost meet over the narrow lane. A woman tosses you a windfall. You catch it one-handed and hope somebody saw. Pella unfolds a <tw.command>LIST</tw.command> beside her red cart. She buys hides and sells healing draughts and winter cloaks. The inn is south. The scent of sharp green apples comes from the west.
 exits:
   north: 'tapestry-mud-threadwalker:green'
   south: 'tapestry-mud-threadwalker:inn'

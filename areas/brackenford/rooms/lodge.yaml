@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:lodge'
 area: brackenford
 name: The Hunter's Lodge
-description: The Yew Walk leads east to the cemetery. A hide dries on a frame outside. Lysa is picking burrs out of a hound's ear and whispering terrible things about the fox.
+description: From the long porch of the lodge you can see the old gate to the north. The Yew Walk leads east to the cemetery. A hide dries on a frame outside. Lysa is picking burrs out of a hound's ear and whispering terrible things about the fox.
 exits:
   north: 'tapestry-mud-threadwalker:gate'
   east: 'tapestry-mud-threadwalker:lane'

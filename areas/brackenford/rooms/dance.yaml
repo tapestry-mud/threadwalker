@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:dance'
 area: brackenford
 name: The Lantern Floor
-description: Paper lanterns sway over a floor made of borrowed barn doors. Someone chalked your name on the first dance. <tw.command>REEL</tw.command> when you're ready.
+description: The back yard of the inn is just wide enough for two lines of dancers. Steps lead down to the garden on the south side. Paper lanterns sway over a floor made of borrowed barn doors. Someone chalked your name on the first dance. <tw.command>REEL</tw.command> when you're ready.
 exits:
   south: 'tapestry-mud-threadwalker:garden'
   west: 'tapestry-mud-threadwalker:inn'

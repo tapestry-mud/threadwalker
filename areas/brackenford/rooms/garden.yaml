@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:garden'
 area: brackenford
 name: The Herb Garden
-description: Bees work their way along tidy rows of late lavender. A thin hand has tied a label to the cat. CAT. DO NOT BOIL.
+description: Narrow brick paths divide the herb beds into squares. A blue schoolhouse door opens onto the eastern path. Bees work their way along tidy rows of late lavender. A thin hand has tied a label to the cat. CAT. DO NOT BOIL.
 exits:
   north: 'tapestry-mud-threadwalker:dance'
   east: 'tapestry-mud-threadwalker:hut'

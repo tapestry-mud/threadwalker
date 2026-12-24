@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:hut'
 area: brackenford
 name: The Old Schoolhouse
-description: Merrin's pupils are long gone for the day. Up on the slate in a child's careful hand is a drawing of a flower with more roots than petals.
+description: Six desks face a wall of black slate. The blue paint on the garden door is worn bare just below the latch. Merrin's pupils are long gone for the day. Up on the slate in a child's careful hand is a drawing of a flower with more roots than petals.
 exits:
   west: 'tapestry-mud-threadwalker:garden'
 properties:

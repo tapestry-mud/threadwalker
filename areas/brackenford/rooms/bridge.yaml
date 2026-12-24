@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:bridge'
 area: brackenford
 name: The Plank Bridge
-description: The millstream runs white between the planks. On the far bank a cart track leads south to the barley fields. You can hear the hammer to the east and the mill to the west. Once every dozen blows they strike together.
+description: Rough planks cross two oak logs. Only one side has a rail. The millstream runs white between the planks. On the far bank a cart track leads south to the barley fields. You can hear the hammer to the east and the mill to the west. Once every dozen blows they strike together.
 exits:
   east: 'tapestry-mud-threadwalker:green'
   west: 'tapestry-mud-threadwalker:mill'

@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:yard'
 area: brackenford
 name: The Training Yard
-description: A wooden soldier has your old winter coat on. <tw.command>ATTACK DUMMY</tw.command> to spar safely. Wait for An opening! before answering. A move during the wind-up costs the attempt.
+description: A ring of trampled earth lies behind the smithy, fenced in on three sides with split oak. A wooden soldier has your old winter coat on. <tw.command>ATTACK DUMMY</tw.command> to spar safely. Wait for An opening! before answering. A move during the wind-up costs the attempt.
 exits:
   west: 'tapestry-mud-threadwalker:smithy'
 properties:
