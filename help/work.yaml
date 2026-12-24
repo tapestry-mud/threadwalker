@@ -1,8 +1,11 @@
 id: work
-title: Asking for work
+title: Odd jobs in Brackenford
 category: world
 role: player
-brief: Ask a local about their errand.
+brief: Lend a hand before the dance.
 body: |
-  Try <tw.command>SAY WORK</tw.command> at the inn, smithy, green or lodge.
+  On the green, <tw.command>SHARE APPLE</tw.command> with Merrin.
+  At the smithy, <tw.command>HOLD TONGS</tw.command> for Garrick.
+  At the lodge, <tw.command>PET HOUND</tw.command> while Lysa picks burrs.
+  At the Bent Spoon, <tw.command>TAKE BASKET</tw.command> for Pip.
   At the barn, <tw.command>LIFT SACK</tw.command> to help your father. <tw.command>QUESTS</tw.command> shows your errands.

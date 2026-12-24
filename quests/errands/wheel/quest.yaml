@@ -2,27 +2,27 @@ id: wheel
 name: A Crooked Nail
 giver: garrick
 offer:
-  say: work
-  tell: "'Mill cart threw a wheel. The iron hoop round the rim split clean through. Fetch it for me? Half the dance floor's still on that cart.'"
+  verb: hold tongs
+  tell: "You grip the tongs while Garrick taps the shoe true. 'Mill cart threw a wheel. The iron hoop round the rim split clean through. Fetch it for me? Half the dance floor's still on that cart.'"
   after: "'Heard the cart go by just now,' Garrick says. 'Didn't squeak once.'"
 stages:
   - id: errand
     description: The mill cart broke down with the dance floor boards still on it. Garrick needs the iron rim to fix the wheel.
-    hint: 'At the mill two rooms west of the green, SAY WHEEL. Return and GIVE HOOP TO GARRICK.'
+    hint: 'MAP MILL leads to the cart. PRY HOOP. Return and GIVE HOOP TO GARRICK.'
     objectives:
       - id: hoop
-        type: respond
-        npc: miller
-        say: wheel
+        type: act
+        room: mill
+        verb: pry hoop
         if: { lacks_item: hoop }
         do:
           - give_item: hoop
           - tell:
-              - "The miller kicks a sack aside. A broken iron hoop rolls out on edge."
-              - "You catch it just before it goes down the millrace."
+              - "You wedge the miller's bar under the split rim and lean on it."
+              - "The hoop springs loose. You catch it a foot from the millrace."
               - "'Good hands. Tell Garrick I need the cart by supper.'"
               - "At the smithy, <tw.command>GIVE HOOP TO GARRICK</tw.command>."
-        description: At the watermill, SAY WHEEL.
+        description: At the watermill, PRY HOOP from the broken wheel.
       - id: home
         type: deliver
         npc: garrick

@@ -8,7 +8,6 @@ base_disposition: friendly
 behavior: stationary
 keywords:
   - miller
-script: mobs/village.js
 stats:
   strength: 10
   dexterity: 10

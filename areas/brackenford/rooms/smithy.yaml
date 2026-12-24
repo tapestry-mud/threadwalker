@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:smithy'
 area: brackenford
 name: Garrick's Smithy
-description: Garrick is trying to hold two ends of a hot horseshoe with one pair of tongs.
+description: Garrick is trying to hold two ends of a hot horseshoe with one pair of tongs. A spare pair hangs above the charcoal bin.
 exits:
   east: 'tapestry-mud-threadwalker:yard'
   west: 'tapestry-mud-threadwalker:green'

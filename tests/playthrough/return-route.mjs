@@ -13,7 +13,7 @@ const { hero, name, step, walk, arrive, comeBack, done } = await openRoute("Wren
 async function expectMidErrand() {
     const quests = await hero.ask("quests");
     if (!/A Place in the First Dance/.test(quests)) { throw new Error("The main chapter is gone:\n" + quests); }
-    if (!/\[done\] At the watermill, SAY WHEEL/.test(quests)) { throw new Error("The hoop step is not remembered:\n" + quests); }
+    if (!/\[done\] At the watermill, PRY HOOP/.test(quests)) { throw new Error("The hoop step is not remembered:\n" + quests); }
     if (!/\[0\/1\] GIVE HOOP TO GARRICK/.test(quests)) { throw new Error("The delivery step is wrong:\n" + quests); }
     if ((quests.match(/A Place in the First Dance  \(main\)/g) || []).length !== 1) { throw new Error("The chapter is listed twice:\n" + quests); }
 }
@@ -22,9 +22,9 @@ if (!returning) {
     await step("a new character takes the wheel errand and fetches the hoop", async () => {
         await arrive();
         await walk("e");
-        await hero.say("say work", /New Quest: A Crooked Nail/);
+        await hero.say("hold tongs", /New Quest: A Crooked Nail/);
         await walk("w", "w", "w");
-        await hero.say("say wheel", /GIVE HOOP TO GARRICK/i);
+        await hero.say("pry hoop", /GIVE HOOP TO GARRICK/i);
         await expectMidErrand();
     });
 
@@ -55,7 +55,7 @@ await step("the errand still pays out after the restart", async () => {
     await walk("e", "e", "e");
     await hero.say("give hoop to garrick", questDone("A Crooked Nail"));
     if (!/105 XP/.test(hero.recent)) { throw new Error("The reward is wrong after a restart:\n" + hero.recent); }
-    const after = await hero.ask("say work");
+    const after = await hero.ask("hold tongs");
     if (/New Quest/.test(after)) { throw new Error("The finished errand was offered again:\n" + after); }
 });
 

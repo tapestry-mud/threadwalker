@@ -28,15 +28,15 @@ await step("a new character arrives and is handed the first chapter", async () =
     await hero.say("wear knife", /wield|wear|ready/i);
 });
 
-await step("Garrick offers the wheel errand on SAY WORK", async () => {
+await step("Garrick offers the wheel errand on HOLD TONGS", async () => {
     await walk("e");
-    await hero.say("say work", /New Quest: A Crooked Nail/);
+    await hero.say("hold tongs", /New Quest: A Crooked Nail/);
     if (!/Mill cart threw a wheel/.test(hero.recent)) { throw new Error("Garrick's offer line is missing."); }
 });
 
-await step("the miller hands over the hoop on SAY WHEEL", async () => {
+await step("PRY HOOP frees the iron rim", async () => {
     await walk("w", "w", "w");
-    await hero.say("say wheel", /GIVE HOOP TO GARRICK/i);
+    await hero.say("pry hoop", /GIVE HOOP TO GARRICK/i);
 });
 
 await step("giving the hoop to Garrick pays the sword, gold and experience", async () => {

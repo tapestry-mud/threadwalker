@@ -5,12 +5,12 @@ abandonable: false
 stages:
   - id: errands
     description: Someone has put your name down for the first dance. You have three days to earn a trade and a red ribbon.
-    hint: SAY WORK with Merrin on the green, Garrick east or Lysa north twice. Try SHOOT at the archery field.
+    hint: SHARE APPLE on the green, HOLD TONGS at the smithy or PET HOUND at the lodge. Try SHOOT at the archery field.
     objectives:
       - id: ready
         type: check
         if: { level: { combat: 3 } }
-        description: Reach level 3. SAY WORK with the villagers. MAP shows the barn, lodge and smithy. Try the dummy east twice from the green.
+        description: Reach level 3. Help the villagers. HELP WORK lists odd jobs. MAP shows the way. Try the dummy east twice from the green.
   - id: pen
     description: Your sister's lamb, Button, is missing. Kill the wolf before it comes back for the rest of the flock.
     tell:

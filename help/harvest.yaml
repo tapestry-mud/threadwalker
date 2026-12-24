@@ -6,7 +6,7 @@ keywords: [brackenford, village, apprentice, festival]
 brief: Find work, fight safely and choose a trade.
 body: |
   <tw.command>RECALL</tw.command> returns you to the green. <tw.command>MAP</tw.command> gives directions.
-  <tw.command>LIFT SACK</tw.command> at the barn. <tw.command>SAY WORK</tw.command> at the smithy, lodge, green or inn.
+  <tw.command>LIFT SACK</tw.command> at the barn. <tw.command>HELP WORK</tw.command> lists other errands.
   <tw.command>QUESTS</tw.command> tracks errands. <tw.command>TRADECRAFT</tw.command> shows your options.
   Earn level 3 with errands, archery and sparring. Check <tw.command>QUESTS</tw.command> for the hunt.
   <tw.command>ATTACK WOLF</tw.command> at the Windbreak starts combat. You keep swinging automatically.

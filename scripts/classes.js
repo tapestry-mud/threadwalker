@@ -14,13 +14,13 @@ tapestry.races.register({
 // What each trade is. How a trade is offered, gated, granted and taught lives in
 // quests/trades: one quest per trade, sharing the "apprenticeship" choice.
 export const trades = [
-    { key:"fighter", name:"Fighter", mentor:"Garrick", room:"smithy", task:"wheel", skill:"bash", passive:"parry",
+    { key:"fighter", name:"Fighter", mentor:"Garrick", room:"smithy", task:"wheel", start:"hold tongs", skill:"bash", passive:"parry",
       invitation:"Garrick grins. 'Ready to trade that hammer for a sword, Crooked Nail?'",
       oath:"Garrick banks the fire and takes two ash swords down from the rafters." },
-    { key:"hunter", name:"Hunter", mentor:"Lysa", room:"lodge", task:"trail", skill:"peek", passive:"dodge",
+    { key:"hunter", name:"Hunter", mentor:"Lysa", room:"lodge", task:"trail", start:"pet hound", skill:"peek", passive:"dodge",
       invitation:"Lysa nods at the woods. 'Time I showed you what the hound misses.'",
       oath:"Lysa whistles once. The hound comes to sit beside you." },
-    { key:"scholar", name:"Scholar", mentor:"Merrin", room:"green", task:"letter", skill:"cure_light", passive:"shield",
+    { key:"scholar", name:"Scholar", mentor:"Merrin", room:"green", task:"letter", start:"share apple", skill:"cure_light", passive:"shield",
       invitation:"Merrin pats the bench. 'Three letters were enough. Come study with me.'",
       oath:"Merrin turns his notebook over. Half the pages are blank." }
 ];
@@ -46,10 +46,6 @@ tapestry.events.on("room.described", evt => {
         if (option.status === "open") {
             say(id, trade.invitation + "\r\n" + cmd("say " + option.say) +
                 " to become a " + trade.name + ". This choice is permanent.");
-        } else if (option.status === "locked" && !tapestry.quests.isCompleted(id, prefix + trade.task)) {
-            if (!tapestry.quests.getState(id)?.active.some(q => q.questId === prefix + trade.task)) {
-                say(id, trade.mentor + " could use a hand. " + cmd("say work") + " to help.");
-            }
         }
         return;
     }
@@ -62,13 +58,14 @@ tapestry.commands.register({
         const level = tapestry.progression.getLevel(id,"combat");
         const current = tapestry.world.getProperty(id,"class");
         const lines = ["<tw.heading>Brackenford apprenticeships</tw.heading>   " + current + "   Level " + level];
+        const active = tapestry.quests.getState(id)?.active || [];
         for (const option of tapestry.quests.getChoice(id,prefix + "apprenticeship")) {
             const t = trades.find(trade => prefix + trade.key === option.id);
             if (!t) { continue; }
             const worked = tapestry.quests.isCompleted(id,prefix + t.task);
             const status = {
                 open: cmd("say " + option.say),
-                locked: worked ? "Ready at level 5" : cmd("say work"),
+                locked: worked ? "Ready at level 5" : active.some(q => q.questId === prefix + t.task) ? cmd("quests") : cmd(t.start),
                 active: "Your trade", done: "Your trade", closed: ""
             }[option.status] || "";
             lines.push(t.name + " - " + t.mentor + " at " + tapestry.world.getRoomName(prefix + t.room),

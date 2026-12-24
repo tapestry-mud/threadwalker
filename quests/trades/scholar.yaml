@@ -9,7 +9,7 @@ offer:
 prereqs:
   level: { combat: 5 }
   quests_completed: [letter]
-  refuse: "Finish Merrin's work and reach level 5 first. <tw.command>SAY WORK</tw.command>."
+  refuse: "Finish Merrin's work and reach level 5 first. <tw.command>TRADECRAFT</tw.command> shows your progress."
 on_accept:
   - class: scholar
   - learn: { cure_light: 72, shield: 55 }

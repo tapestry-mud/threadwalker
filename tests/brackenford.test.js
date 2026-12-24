@@ -212,7 +212,7 @@ describe("the trades", () => {
         commands: { register: def => { command = def; } },
         progression: { getLevel: () => 5 },
         world: { send, getProperty: () => "villager", getRoomName: id => id },
-        quests: { getChoice: () => options, isCompleted: () => true }
+        quests: { getChoice: () => options, getState: () => ({ active: [] }), isCompleted: () => true }
     };
     const source = read("scripts/classes.js").replace(/^import .*;$/gm, "").replace(/^export /gm, "");
     const { trades } = vm.runInNewContext(source + "\n({trades})", { tapestry });
@@ -226,6 +226,7 @@ describe("the trades", () => {
             expect(accept.class).toBe(trade.key);
             expect(Object.keys(accept.learn).sort()).toEqual([trade.skill, trade.passive].sort());
             expect(classes[trade.key].path.map(step => step.ability_id).sort()).toEqual([trade.skill, trade.passive].sort());
+            expect(quests.find(q => q.id === trade.task).offer.verb).toBe(trade.start);
             expect(quest.offer.say).toBe("accept " + trade.key);
             expect(quest.prereqs.quests_completed).toEqual([trade.task]);
             expect(quest.prereqs.level).toEqual({ combat: 5 });
@@ -246,23 +247,26 @@ describe("the trades", () => {
         }
     });
 
-    test("Garrick offers work only before the errand and stops recruiting after a choice", () => {
-        const look = () => events["room.described"]({ sourceEntityId: "p", roomId: full("smithy") });
+    test("the mentor leaves errand prompts to contextual interactions", () => {
         send.mockClear();
-        options = [{ id: full("fighter"), status: "locked" }];
-        const completed = jest.spyOn(tapestry.quests, "isCompleted").mockReturnValue(false);
-        tapestry.quests.getState = () => ({ active: [] });
-        look();
-        expect(send).toHaveBeenCalledWith("p", expect.stringContaining("SAY WORK"));
-        send.mockClear();
-        tapestry.quests.getState = () => ({ active: [{ questId: full("wheel") }] });
-        look();
-        completed.mockRestore();
         for (const status of ["locked", "active", "done", "closed"]) {
-            options[0].status = status;
-            look();
+            options = [{ id: full("fighter"), status }];
+            events["room.described"]({ sourceEntityId: "p", roomId: full("smithy") });
         }
         expect(send).not.toHaveBeenCalled();
+    });
+
+    test("TRADECRAFT gives the local action until the errand is underway", () => {
+        options = trades.map(t => ({ id: full(t.key), status: "locked" }));
+        const completed = jest.spyOn(tapestry.quests, "isCompleted").mockReturnValue(false);
+        jest.spyOn(tapestry.quests, "getState").mockReturnValueOnce({ active: [{ questId: full("wheel") }] });
+        command.handler({ entityId: "p", send: text => sent.push(text) });
+        completed.mockRestore();
+        tapestry.quests.getState.mockRestore();
+        const lines = sent.at(-1).split("\r\n");
+        expect(lines.find(line => line.includes("bash"))).toContain("QUESTS");
+        expect(lines.find(line => line.includes("peek"))).toContain("PET HOUND");
+        expect(lines.find(line => line.includes("cure light"))).toContain("SHARE APPLE");
     });
 
     test("TRADECRAFT shows the words for an open trade and nothing for a closed one", () => {

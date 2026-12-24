@@ -2,8 +2,8 @@ id: pies
 name: Sharp Enough
 giver: pip
 offer:
-  say: work
-  tell: "Pip slides a basket across the bar. 'Your mother says our cider apples would turn a pie inside out. Eighteen gold for a basketful. She gets the first slice.'"
+  verb: take basket
+  tell: "You slip the basket off its peg. Pip stops drumming. 'Your mother says our cider apples would turn a pie inside out. Eighteen gold for a basketful. She gets the first slice.'"
   after: "Pip slaps a floury hand over the pie. 'Your mother gets the first slice. Save your feet for the dance.'"
 stages:
   - id: errand
@@ -15,7 +15,7 @@ stages:
         verb: pick apples
         room: orchard
         feedback:
-          before: "A little wooden sign swings from the branch. 'Saved for Pip. Ask at the Bent Spoon.' Try <tw.command>SAY WORK</tw.command> there."
+          before: "A little wooden sign swings from the branch. 'Saved for Pip. Ask at the Bent Spoon.' Try <tw.command>TAKE BASKET</tw.command> there."
           blocked: "You've picked the lower branches clean. The apples in your pack knock together as you stretch for one more. <tw.command>GIVE APPLES TO PIP</tw.command> at the Bent Spoon."
           after: "The lower branches have been picked clean. High above you, a blackbird takes a single bite out of a perfectly good apple."
         if: { lacks_item: apples }

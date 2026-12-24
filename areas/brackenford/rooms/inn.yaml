@@ -1,7 +1,7 @@
 id: 'tapestry-mud-threadwalker:inn'
 area: brackenford
 name: The Bent Spoon
-description: Fiddle music spills through the east door and out into the gardens beyond the dance floor. Pip beats time on a saucepan while the fiddler tunes up. A stack of cold pie tins sits on the sill. <tw.command>SAY WORK</tw.command> to find out what's missing.
+description: Fiddle music spills through the east door and out into the gardens beyond the dance floor. Pip beats time on a saucepan while the fiddler tunes up. An empty basket hangs above a stack of cold pie tins.
 exits:
   north: 'tapestry-mud-threadwalker:market'
   east: 'tapestry-mud-threadwalker:dance'

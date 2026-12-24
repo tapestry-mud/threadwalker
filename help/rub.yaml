@@ -3,4 +3,9 @@ title: Stone rubbing
 role: player
 category: world
 brief: Stone rubbing in Brackenford.
-body: '<tw.command>SAY WORK</tw.command> to Merrin. Walk north twice, then east twice and <tw.command>RUB STONE</tw.command> at the cemetery. Bring the rubbing back.'
+body: |
+  <tw.command>SHARE APPLE</tw.command> with Merrin on the green.
+  <tw.command>READ MARKER</tw.command> in the cemetery. Need a hint? Share another apple.
+  <tw.command>BORROW PAPER</tw.command> at the mill and <tw.command>TAKE CHARCOAL</tw.command> at the smithy.
+  <tw.command>QUESTS</tw.command> tracks both supplies. Return to the cemetery and <tw.command>RUB STONE</tw.command>.
+  <tw.command>GIVE RUBBING TO MERRIN</tw.command> on the green.

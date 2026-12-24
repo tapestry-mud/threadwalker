@@ -2,9 +2,14 @@ id: trail
 name: Four Toes
 giver: lysa
 offer:
-  say: work
-  tell: "'There's a fox after the hens. I stitched up a vixen's paw last winter. If it's her, I'd rather move the hens.' Lysa hands you a lump of soft clay. 'Bring me a print from the ford.'"
+  verb: pet hound
+  tell: "The hound leans against your knee. 'He wants to go after the fox,' Lysa says. 'So do I, but there's something I'd like to know first.'"
   after: "A hen peers out of the lodge window. Lysa says, 'Don't start.'"
+on_accept:
+  - tell:
+      - "'Last winter I stitched up a vixen's paw. If she's the one coming"
+      - "after my hens, I'll move the hens.'"
+      - "Lysa presses soft clay into your hand. 'Bring me a print from the ford.'"
 stages:
   - id: errand
     description: Lysa wants to know if the fox raiding the henhouse is the one she nursed through the winter. Find a print at the Fox Ford.

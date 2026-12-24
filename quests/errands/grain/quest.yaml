@@ -3,7 +3,6 @@ name: A Father's Favor
 giver: father
 offer:
   verb: lift sack
-  say: work
   tell: "You get a hand under the sack just as your father takes hold of the other end."
   after: "Your father nudges your shoulder. 'Go on. I'll finish the fence.'"
 on_accept:

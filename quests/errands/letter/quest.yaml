@@ -2,13 +2,49 @@ id: letter
 name: Three Letters
 giver: merrin
 offer:
-  say: work
-  tell: "'Fresh flowers on that little grave again. I could only make out two letters last autumn.' Merrin offers you paper and charcoal. 'See if you can do better.'"
+  verb: share apple
+  tell: "Merrin gives you the bigger half. 'Have you seen the flowers on the little grave by the yews? Someone changes them every morning.'"
   after: "Merrin has the two sheets spread across his knees. 'Come back next autumn. Bring more paper.'"
+on_accept:
+  - tell:
+      - "'Last autumn I could still read the end of the name. E and N.'"
+      - "He squints at you. 'How good are those young eyes of yours?'"
 stages:
+  - id: inscription
+    description: Find the little grave in the old cemetery. Can you make out the name?
+    hint: MAP CEMETERY shows the way. READ MARKER by the flowers.
+    objectives:
+      - id: inscription
+        type: act
+        command: read
+        item: marker
+        description: READ MARKER in the Old Cemetery.
+  - id: supplies
+    tell:
+      - "You could tell Merrin it might be an R. He'd want to see for himself."
+      - "Or you could find a way to take the letters home."
+    description: Find something to lay over the carving and something to bring out the letters.
+    hint: "Merrin turns his knife sideways. 'Lay paper over the stone. Rub it with the flat of a charcoal stick. Try the mill for paper and the smithy for charcoal.'"
+    objectives:
+      - id: paper
+        type: act
+        room: mill
+        verb: borrow paper
+        do:
+          - tell: "The miller tears two leaves from the back of his ledger. 'One for when you put your thumb through the first.' You fold them inside your coat."
+        description: Find a blank sheet where the grain is weighed.
+      - id: charcoal
+        type: act
+        room: smithy
+        verb: take charcoal
+        do:
+          - tell: "Garrick fishes a stick of willow charcoal out of the bin. 'Try it.' One stroke leaves a broad black stripe across your palm."
+        description: Find something that leaves a dark mark near the forge.
   - id: errand
-    description: Someone keeps leaving flowers on a grave in the old cemetery. Merrin wants a rubbing of the name. MAP CEMETERY shows the way.
-    hint: 'From the green go north twice, then east twice. At the cemetery RUB STONE. GIVE RUBBING TO MERRIN.'
+    tell:
+      - "A sheet of paper and a stick of charcoal. Time to try the stone again."
+    description: Make a rubbing at the cemetery and show it to Merrin on the green.
+    hint: RUB STONE at the cemetery, then GIVE RUBBING TO MERRIN.
     objectives:
       - id: rubbing
         type: act
@@ -18,11 +54,11 @@ stages:
         do:
           - give_item: rubbing
           - tell:
-              - "You lay the paper over the stone and rub it with the flat of the coal."
+              - "You lay the paper over the stone and rub it with the side of the charcoal."
               - "Three letters stand out in white. R E N."
-              - "Beside them is a small thumbprint. You check your hands. Too big."
+              - "A child's thumbprint shows white beside the R. You feel for it on the stone. Smooth."
               - "On the green, <tw.command>GIVE RUBBING TO MERRIN</tw.command>."
-        description: READ MARKER and RUB STONE at the cemetery.
+        description: RUB STONE at the cemetery.
       - id: home
         type: deliver
         npc: merrin
@@ -33,6 +69,7 @@ rewards:
     - "Merrin lays last year's rubbing beside yours. EN. Now REN."
     - "'I've spent forty years watching names wear off those stones.'"
     - "He holds the pages up to the light. 'First one I've seen grow back.'"
+    - "You point to the thumbprint. Merrin turns last year's sheet over. There it is again."
     - "He slips you a slate charm. 'Save room for the rest.' <tw.command>WEAR CHARM</tw.command>."
     - "\nAt level 5, <tw.command>SAY ACCEPT SCHOLAR</tw.command> here. Your choice is permanent."
   gold: 5

@@ -27,7 +27,7 @@ await step("LIFT SACK starts the barley errand, and the miller pays for it", asy
 
 await step("TRACK works only at the ford, and only once", async () => {
     await walk("e", "e", "n", "n");
-    await hero.say("say work", /New Quest: Four Toes/);
+    await hero.say("pet hound", /New Quest: Four Toes/);
     const early = await hero.ask("track");
     if (/GIVE CAST TO LYSA/i.test(early)) { throw new Error("TRACK worked at the lodge:\n" + early); }
     await walk("n", "n", "w");
@@ -45,8 +45,16 @@ await step("Lysa refuses a Hunter below level 5", async () => {
 
 await step("RUB STONE at the cemetery, and Merrin pays for the rubbing", async () => {
     await walk("s", "s");
-    await hero.say("say work", /New Quest: Three Letters/);
+    await hero.say("share apple", /New Quest: Three Letters/);
     await walk("n", "n", "e", "e");
+    await hero.say("read marker", /take the letters home/i);
+    await walk("w", "w", "s", "s");
+    await hero.say("share apple", /Lay paper/i);
+    await walk("e");
+    await hero.say("take charcoal", /willow charcoal/i);
+    await walk("w", "w", "w");
+    await hero.say("borrow paper", /Time to try the stone/i);
+    await walk("e", "e", "n", "n", "e", "e");
     await hero.say("rub stone", /GIVE RUBBING TO MERRIN/i);
     await walk("w", "w", "s", "s");
     hero.send("give rubbing to merrin");
@@ -55,7 +63,7 @@ await step("RUB STONE at the cemetery, and Merrin pays for the rubbing", async (
 
 await step("PICK APPLES at the orchard, and Pip pays eighteen gold", async () => {
     await walk("s", "s");
-    await hero.say("say work", /New Quest: Sharp Enough/);
+    await hero.say("take basket", /New Quest: Sharp Enough/);
     // Typed as one chained line, the way a player who knows the route would.
     await walk("n");
     await hero.say("w;pick apples", /GIVE APPLES TO PIP/i);
@@ -63,7 +71,7 @@ await step("PICK APPLES at the orchard, and Pip pays eighteen gold", async () =>
     await walk("e", "s");
     hero.send("give apples to pip");
     await expectQuestDone("Sharp Enough", /18 gold/);
-    const after = await hero.ask("say work");
+    const after = await hero.ask("take basket");
     if (!/Save your feet for the dance/.test(after)) { throw new Error("Pip has no line for finished work:\n" + after); }
 });
 

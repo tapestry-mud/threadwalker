@@ -21,7 +21,7 @@ repeatable: false           # default false.
 choice: apprenticeship      # optional. Makes this quest one option of a pick-one choice.
 
 offer:                      # how the quest starts. Leave it out for chapters and for
-  say: work                 #   quests another quest hands out.
+  say: accept fighter                 #   quests another quest hands out.
   verb: lift sack           # type this action beside the giver to accept without speaking
   enter: yard               # or: starts when the player walks into a room
   tell: "'Mill cart threw a wheel.'"        # said when it starts
@@ -40,18 +40,18 @@ on_accept:                  # effects, run once when the quest starts
 stages:
   - id: errand
     description: West three times to the watermill.
-    hint: SAY WHEEL to the miller.
+    hint: PRY HOOP at the watermill.
     tell: Said once, when this stage begins.
     objectives:
       - id: hoop
-        type: respond
-        npc: miller
-        say: wheel
+        type: act
+        room: mill
+        verb: pry hoop
         if: { lacks_item: hoop }
         do:
           - give_item: hoop
-          - tell: You pack the hoop.
-        description: SAY WHEEL to the miller.
+          - tell: The hoop springs loose.
+        description: PRY HOOP at the watermill.
       - id: home
         type: deliver
         npc: garrick

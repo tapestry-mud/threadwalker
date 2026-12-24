@@ -8,7 +8,7 @@ Connect to localhost on Telnet 41091 or WebSocket 41092. Start a new character. 
 
 ## The harvest
 
-Wear the knife. READ BOARD or SAY HELLO. MAP lists routes. MINIMAP toggles the diagram. QUESTS leads with the next story objective. LIFT SACK helps your father at the barn. SAY WORK starts jobs at the green, smithy, lodge and inn. A lost sack requires abandoning that errand and starting it again.
+Wear the knife. READ BOARD or SAY HELLO. MAP lists routes. MINIMAP toggles the diagram. QUESTS leads with the next story objective. LIFT SACK helps your father at the barn. HELP WORK lists the actions that start each errand. A lost sack requires abandoning that errand and starting it again.
 
 At level 3, follow the tracks north. ATTACK STOAT at the oak is optional. Go one more step north and ATTACK WOLF. GET PELT FROM CORPSE, RECALL and go south to Pella. Keep the hide or sell it. LIST shows her stock. Hunt and run errands until level 5. TRADECRAFT lists your teachers. The ribbon can be earned at any time.
 
