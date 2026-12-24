@@ -39,7 +39,11 @@ rewards:
   tell:
     - "Your father sits on the step beside you. You get as far as the wedding ring before he takes your hand."
     - "'When you were little you used to wake up crying because you couldn't give it back.'"
-    - "The bell in your pocket rings. Out of the dark comes a small, indignant bleat. Your sister counts to twelve."
+    - "The little brass bell jingles as you get to your feet."
+    - "A small, indignant bleat comes from the dark. Then a blur of wool"
+    - "hits your sister behind the knees and bowls her over."
+    - "'Button!' She's flat on her back in the straw, laughing."
+    - "'Twelve,' she says into the lamb's fleece."
     - "In your left pocket you find half a winter apple. The mare has been waiting very patiently."
     - "<tw.heading>End of the harvest playtest</tw.heading>   The forest and the ferry road remain open."
   xp: { combat: 145 }

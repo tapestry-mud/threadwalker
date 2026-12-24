@@ -24,7 +24,11 @@ stages:
         description: GIVE SACK TO MILLER
 rewards:
   tell:
-    - "The miller sets a pair of boots on the scales. 'Tell your dad I made good on our bet.' <tw.command>WEAR BOOTS</tw.command>."
+    - "The miller looks past you. 'Where's your dad? You carried that alone?'"
+    - "He sighs and reaches under the counter for a pair of field boots."
+    - "'Last spring I bet your dad a pair of boots you'd still need his help"
+    - "come harvest. He shook my hand and gave me your size.'"
+    - "<tw.command>WEAR BOOTS</tw.command> to try them on."
   gold: 5
   items: [boots]
   xp: { combat: 85 }

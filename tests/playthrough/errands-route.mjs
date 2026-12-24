@@ -29,11 +29,11 @@ await step("TRACK works only at the ford, and only once", async () => {
     await walk("e", "e", "n", "n");
     await hero.say("say work", /New Quest: Four Toes/);
     const early = await hero.ask("track");
-    if (/You pack the cast/.test(early)) { throw new Error("TRACK worked at the lodge:\n" + early); }
+    if (/GIVE CAST TO LYSA/i.test(early)) { throw new Error("TRACK worked at the lodge:\n" + early); }
     await walk("n", "n", "w");
-    await hero.say("track", /You pack the cast/);
+    await hero.say("track", /GIVE CAST TO LYSA/i);
     const again = await hero.ask("track");
-    if (/You pack the cast/.test(again)) { throw new Error("TRACK handed out a second cast:\n" + again); }
+    if (/GIVE CAST TO LYSA/i.test(again)) { throw new Error("TRACK handed out a second cast:\n" + again); }
     await walk("e", "s", "s");
     hero.send("give cast to lysa");
     await expectQuestDone("Four Toes", /110 XP/);
@@ -47,7 +47,7 @@ await step("RUB STONE at the cemetery, and Merrin pays for the rubbing", async (
     await walk("s", "s");
     await hero.say("say work", /New Quest: Three Letters/);
     await walk("n", "n", "e", "e");
-    await hero.say("rub stone", /You pack the rubbing/);
+    await hero.say("rub stone", /GIVE RUBBING TO MERRIN/i);
     await walk("w", "w", "s", "s");
     hero.send("give rubbing to merrin");
     await expectQuestDone("Three Letters", /90 XP/);
@@ -58,7 +58,7 @@ await step("PICK APPLES at the orchard, and Pip pays eighteen gold", async () =>
     await hero.say("say work", /New Quest: Sharp Enough/);
     // Typed as one chained line, the way a player who knows the route would.
     await walk("n");
-    await hero.say("w;pick apples", /You pack the apples/);
+    await hero.say("w;pick apples", /GIVE APPLES TO PIP/i);
     await hero.settle(300);
     await walk("e", "s");
     hero.send("give apples to pip");

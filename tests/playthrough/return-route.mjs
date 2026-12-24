@@ -24,7 +24,7 @@ if (!returning) {
         await walk("e");
         await hero.say("say work", /New Quest: A Crooked Nail/);
         await walk("w", "w", "w");
-        await hero.say("say wheel", /You pack the hoop/);
+        await hero.say("say wheel", /GIVE HOOP TO GARRICK/i);
         await expectMidErrand();
     });
 

@@ -12,11 +12,15 @@ stages:
         if: { level: { combat: 3 } }
         description: Reach level 3. SAY WORK with the villagers. MAP shows the barn, lodge and smithy. Try the dummy east twice from the green.
   - id: pen
-    description: A wolf has been taking lambs. Lysa found wool caught in the wire around its neck.
+    description: Your sister's lamb, Button, is missing. Kill the wolf before it comes back for the rest of the flock.
     tell:
-      - "\nYour sister counts the lambs twice. 'Eleven. I shut the gate myself.'"
-      - "She holds out the little brass bell you tied on the twelfth."
-      - "'Lysa tracked the wolf to the Windbreak. Take a friend if you can.'"
+      - "\nYour little sister finds you, out of breath, mud up to both knees."
+      - "'A wolf got into the pen. Eleven lambs left out of twelve. Button's gone.'"
+      - "'I shut the gate. I did.' She wipes her nose on her sleeve."
+      - "\n'Lysa tracked it to the Windbreak. Will you kill it before it comes back?'"
+      - "She presses a little brass bell into your hand. 'And if you see Button...'"
+      - "Last time you rang it, Button knocked her flat trying to get the bottle."
+      - "You slip the bell into your pocket. 'I'll ring it.'"
       - "\nCheck <tw.command>EQUIPMENT</tw.command>. Empty hand? <tw.command>WEAR KNIFE</tw.command>."
       - "Four north from the green, try <tw.command>ATTACK STOAT</tw.command>. You keep swinging automatically."
       - "If hurt, <tw.command>FLEE</tw.command>. Once safe, <tw.command>REST</tw.command>, then <tw.command>STAND</tw.command>."
@@ -28,8 +32,11 @@ stages:
         target: wolf
         description: Protect the lambs. NORTH five times from the green, ATTACK WOLF at the Windbreak.
   - id: proof
-    description: Lysa can tell a wolf by its tracks. Pella pays for the hide.
-    tell: "The wire has worn a white ring in the fur. <tw.command>GET PELT FROM CORPSE</tw.command>, then <tw.command>INV</tw.command> to check your pack."
+    description: The flock is safe. Button is still missing. Pella buys wolf hides at Market Row.
+    tell:
+      - "You ring the bell and wait. Only the wind in the pines answers."
+      - "A loop of snare wire has worn a white ring around the wolf's neck."
+      - "Pella pays for winter hides. <tw.command>GET PELT FROM CORPSE</tw.command>, then <tw.command>INV</tw.command>."
     hint: GET PELT FROM CORPSE at the Windbreak. If the corpse is gone, hunt the next lean wolf.
     objectives:
       - id: pelt
@@ -38,16 +45,18 @@ stages:
         description: Take the white-ringed wolf pelt. GET PELT FROM CORPSE at the Windbreak.
   - id: market
     description: Pella pays for winter hides. Her red cart is a good place to spend your earnings.
-    tell: "The wire matches the snare Lysa found by the pen. <tw.command>RECALL</tw.command> and go <tw.command>SOUTH</tw.command> to Pella."
+    tell: "You roll the pelt fur side in. <tw.command>RECALL</tw.command> and go <tw.command>SOUTH</tw.command> to Pella's cart."
     objectives:
       - id: cart
         type: visit
         target: market
         description: Visit Market Row, SOUTH of the green. LIST shows prices.
   - id: harvest
-    description: The wolf is gone. One lamb is still missing. Earn your apprenticeship and the ribbon in either order.
+    description: The wolf is gone. Button is still missing. Earn your apprenticeship and the ribbon in either order.
     tell:
-      - "Pella runs a thumb across the fur. 'I'd wear it till I could afford the blue one.'"
+      - "'Your dad's mending the pen,' Pella says. 'Wolf dug under the fence."
+      - "Tell your sister that gate was latched tight.'"
+      - "She runs a thumb across the fur. 'I'd wear it till I could afford the blue one.'"
       - "<tw.command>WEAR PELT</tw.command> for protection or <tw.command>SELL PELT</tw.command> for gold. <tw.command>LIST</tw.command> shows prices."
       - "<tw.command>BUY DRAUGHT</tw.command> and <tw.command>QUAFF DRAUGHT</tw.command> for healing. Saving up? <tw.command>BUY CLOAK</tw.command>, then <tw.command>WEAR CLOAK</tw.command> with an empty cloak slot."
       - "Hunt beyond the forest gate or finish village jobs to reach level 5. <tw.command>TRADECRAFT</tw.command> lists your choices."

@@ -3,11 +3,11 @@ name: Three Letters
 giver: merrin
 offer:
   say: work
-  tell: "'Someone's been leaving flowers on an unmarked grave. I'd like to know who they're for.'"
-  after: "'That's enough work. Save your feet for the dance.'"
+  tell: "'Fresh flowers on that little grave again. I could only make out two letters last autumn.' Merrin offers you paper and charcoal. 'See if you can do better.'"
+  after: "Merrin has the two sheets spread across his knees. 'Come back next autumn. Bring more paper.'"
 stages:
   - id: errand
-    description: From the green go north twice, then east twice. READ MARKER and RUB STONE.
+    description: Someone keeps leaving flowers on a grave in the old cemetery. Merrin wants a rubbing of the name. MAP CEMETERY shows the way.
     hint: 'From the green go north twice, then east twice. At the cemetery RUB STONE. GIVE RUBBING TO MERRIN.'
     objectives:
       - id: rubbing
@@ -17,8 +17,12 @@ stages:
         if: { lacks_item: rubbing }
         do:
           - give_item: rubbing
-          - tell: "You pack the rubbing. <tw.command>GIVE RUBBING TO MERRIN</tw.command>."
-        description: RUB STONE at the cemetery.
+          - tell:
+              - "You lay the paper over the stone and rub it with the flat of the coal."
+              - "Three letters stand out in white. R E N."
+              - "Beside them is a small thumbprint. You check your hands. Too big."
+              - "On the green, <tw.command>GIVE RUBBING TO MERRIN</tw.command>."
+        description: READ MARKER and RUB STONE at the cemetery.
       - id: home
         type: deliver
         npc: merrin
@@ -26,8 +30,10 @@ stages:
         description: GIVE RUBBING TO MERRIN
 rewards:
   tell:
-    - "'Just the last three letters.' Merrin opens a drawer full of older rubbings."
-    - "'That's one more than last year.' He slips you a slate charm. <tw.command>WEAR CHARM</tw.command>."
+    - "Merrin lays last year's rubbing beside yours. EN. Now REN."
+    - "'I've spent forty years watching names wear off those stones.'"
+    - "He holds the pages up to the light. 'First one I've seen grow back.'"
+    - "He slips you a slate charm. 'Save room for the rest.' <tw.command>WEAR CHARM</tw.command>."
     - "\nAt level 5, <tw.command>SAY ACCEPT SCHOLAR</tw.command> here. Your choice is permanent."
   gold: 5
   items: [charm]

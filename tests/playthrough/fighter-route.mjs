@@ -36,7 +36,7 @@ await step("Garrick offers the wheel errand on SAY WORK", async () => {
 
 await step("the miller hands over the hoop on SAY WHEEL", async () => {
     await walk("w", "w", "w");
-    await hero.say("say wheel", /You pack the hoop/);
+    await hero.say("say wheel", /GIVE HOOP TO GARRICK/i);
 });
 
 await step("giving the hoop to Garrick pays the sword, gold and experience", async () => {

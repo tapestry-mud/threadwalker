@@ -3,11 +3,11 @@ name: A Crooked Nail
 giver: garrick
 offer:
   say: work
-  tell: "'Mill cart threw a wheel. Bring me the hoop before the dancers start hauling boards.'"
-  after: "'That's enough work. Save your feet for the dance.'"
+  tell: "'Mill cart threw a wheel. The iron hoop round the rim split clean through. Fetch it for me? Half the dance floor's still on that cart.'"
+  after: "'Heard the cart go by just now,' Garrick says. 'Didn't squeak once.'"
 stages:
   - id: errand
-    description: At the mill two rooms west of the green, SAY WHEEL.
+    description: The mill cart broke down with the dance floor boards still on it. Garrick needs the iron rim to fix the wheel.
     hint: 'At the mill two rooms west of the green, SAY WHEEL. Return and GIVE HOOP TO GARRICK.'
     objectives:
       - id: hoop
@@ -17,7 +17,11 @@ stages:
         if: { lacks_item: hoop }
         do:
           - give_item: hoop
-          - tell: "You pack the hoop. <tw.command>GIVE HOOP TO GARRICK</tw.command>."
+          - tell:
+              - "The miller kicks a sack aside. A broken iron hoop rolls out on edge."
+              - "You catch it just before it goes down the millrace."
+              - "'Good hands. Tell Garrick I need the cart by supper.'"
+              - "At the smithy, <tw.command>GIVE HOOP TO GARRICK</tw.command>."
         description: At the watermill, SAY WHEEL.
       - id: home
         type: deliver
@@ -26,7 +30,11 @@ stages:
         description: GIVE HOOP TO GARRICK
 rewards:
   tell:
-    - "Garrick lets you swing the hammer. The last nail bends. 'Leave it. It'll hold.' He gives you a short iron sword. <tw.command>REMOVE KNIFE</tw.command>, <tw.command>WEAR SWORD</tw.command>. Try the dummy east of here."
+    - "Garrick welds the split shut. By the time the miller rolls the wheel in,"
+    - "the hoop is red hot. You help fit it over the rim and drive the nails."
+    - "The last one bends. 'Leave it, Crooked Nail. It'll hold.'"
+    - "He hands you a short iron sword. 'Let's see how you do with this.'"
+    - "<tw.command>REMOVE KNIFE</tw.command>, then <tw.command>WEAR SWORD</tw.command>. The practice dummy is east of here."
     - "\nAt level 5, <tw.command>SAY ACCEPT FIGHTER</tw.command> here. Your choice is permanent."
   gold: 5
   items: [sword]

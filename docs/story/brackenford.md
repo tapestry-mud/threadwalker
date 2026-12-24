@@ -16,7 +16,7 @@ The keeper at the arch is the part of him that stayed on duty. Leave the rest of
 
 The player wants to know who signed them up. Let them dawdle. Father says he can lift the barley. Garrick leaves a crooked nail in the wheel. The fourth boat at the pond is a family secret. No one calls the player a hero.
 
-At level three the player's little sister counts eleven lambs. She is afraid she left the pen open. Give the player her bell. The wolf is real and the wire on it is real. Leave the missing lamb unresolved. Coming home with a pelt settles the danger and gets the player to market. It does very little for a child who wants her lamb back.
+At level three the player's little sister comes looking for them. She counted eleven lambs and is afraid she left the pen open. Button comes running at the sound of the feeding bell, fast enough to knock her down. The player pockets it. Ringing it at the Windbreak gets no answer. Pella knows the wolf dug under the fence and the gate was latched. Save Button's return for the barn.
 
 At the dance, let the teacher notice the player. Then put the sister on the player's boots. Give her the punch line before the light appears. She sees it too.
 

@@ -3,11 +3,11 @@ name: Sharp Enough
 giver: pip
 offer:
   say: work
-  tell: "'Your mother bet me I couldn't make a pie with those apples. We're going halves.'"
-  after: "'That's enough work. Save your feet for the dance.'"
+  tell: "Pip slides a basket across the bar. 'Your mother says our cider apples would turn a pie inside out. Eighteen gold for a basketful. She gets the first slice.'"
+  after: "Pip slaps a floury hand over the pie. 'Your mother gets the first slice. Save your feet for the dance.'"
 stages:
   - id: errand
-    description: North then west from the inn. PICK APPLES.
+    description: Pip means to prove your mother wrong about cider apples. Bring him a basketful from the orchard west of Market Row.
     hint: North then west from the inn. PICK APPLES. Return and GIVE APPLES TO PIP.
     objectives:
       - id: apples
@@ -21,7 +21,11 @@ stages:
         if: { lacks_item: apples }
         do:
           - give_item: apples
-          - tell: "You pack the apples. <tw.command>GIVE APPLES TO PIP</tw.command>."
+          - tell:
+              - "You hook an elbow over the low branch and fill Pip's basket."
+              - "The reddest apple looks safe enough. One bite draws your cheeks in."
+              - "You tuck it under the others."
+              - "Back at the Bent Spoon, <tw.command>GIVE APPLES TO PIP</tw.command>."
         description: PICK APPLES at the orchard.
       - id: home
         type: deliver
@@ -30,6 +34,8 @@ stages:
         description: GIVE APPLES TO PIP
 rewards:
   tell:
-    - "Pip takes a bite. One eye closes. 'Good. Won't need the lemons.' Your share is eighteen gold."
+    - "Pip digs straight to the bottom and finds the tooth marks."
+    - "'You too, eh?' He bites the other side. One eye closes."
+    - "'Good. Won't need the lemons.' He counts out your eighteen gold."
   gold: 18
   xp: { combat: 80 }

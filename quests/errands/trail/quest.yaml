@@ -3,11 +3,11 @@ name: Four Toes
 giver: lysa
 offer:
   say: work
-  tell: "'If I wanted a dead fox I'd ask the hound. I want to know if it's the one I patched up.'"
-  after: "'That's enough work. Save your feet for the dance.'"
+  tell: "'There's a fox after the hens. I stitched up a vixen's paw last winter. If it's her, I'd rather move the hens.' Lysa hands you a lump of soft clay. 'Bring me a print from the ford.'"
+  after: "A hen peers out of the lodge window. Lysa says, 'Don't start.'"
 stages:
   - id: errand
-    description: North twice from the lodge, then west. TRACK at the ford.
+    description: Lysa wants to know if the fox raiding the henhouse is the one she nursed through the winter. Find a print at the Fox Ford.
     hint: 'North twice from the lodge, then west. TRACK at the ford. GIVE CAST TO LYSA.'
     objectives:
       - id: cast
@@ -17,7 +17,11 @@ stages:
         if: { lacks_item: cast }
         do:
           - give_item: cast
-          - tell: "You pack the cast. <tw.command>GIVE CAST TO LYSA</tw.command>."
+          - tell:
+              - "A line of fox tracks crosses the wet sand. You kneel by the clearest"
+              - "one and press the clay into it. When you peel it back, you can feel"
+              - "all four toes under your thumb. A deep nick splits the pad."
+              - "At the lodge, <tw.command>GIVE CAST TO LYSA</tw.command>."
         description: TRACK at the ford.
       - id: home
         type: deliver
@@ -26,7 +30,10 @@ stages:
         description: GIVE CAST TO LYSA
 rewards:
   tell:
-    - "'That nick there. That's my girl.' Lysa takes down the henhouse snare and ties a wrist wrap on your pack. <tw.command>WEAR WRAP</tw.command>."
+    - "Lysa fits her thumbnail into the nick. 'That's my girl.'"
+    - "She looks out at the henhouse. 'Well. I suppose they can sleep in here.'"
+    - "The hound lifts his head."
+    - "Lysa gives you a woollen wrist wrap. <tw.command>WEAR WRAP</tw.command>."
     - "\nAt level 5, <tw.command>SAY ACCEPT HUNTER</tw.command> here. Your choice is permanent."
   gold: 5
   items: [wrap]
