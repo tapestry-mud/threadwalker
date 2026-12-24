@@ -29,6 +29,6 @@ engine:
 # alone publishes a new pack that the droplet then declines to install - it
 # reports "up to date" against these pins and exits 0.
 dependencies:
-  '@tapestry-mud/threadwalker': '0.4.0'
+  '@tapestry-mud/threadwalker': '0.4.1'
   '@tapestry/core': '0.2.0'
 validation: strict
