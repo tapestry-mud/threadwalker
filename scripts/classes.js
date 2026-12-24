@@ -71,7 +71,7 @@ tapestry.commands.register({
             lines.push(t.name + " - " + t.mentor + " at " + tapestry.world.getRoomName(prefix + t.room),
                 "  " + t.skill.replace("_"," ") + " and " + t.passive + (status ? "   " + status : ""));
         }
-        if (current === "villager") { lines.push("Try any job. Accepting at your teacher chooses one class permanently for this playtest."); }
+        if (current === "villager") { lines.push("Try any job. Once you accept an apprenticeship, your class is permanent."); }
         lines.push("",cmd("quests") + " shows your next step.");
         actor.send(lines.join("\r\n") + "\r\n");
     }
